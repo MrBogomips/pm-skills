@@ -30,7 +30,7 @@ Jira and GitHub proposed as tools, read only unless you choose otherwise; `PROJE
 
 ### Migrate from pm-skills 0.x
 
-**Context:** `AGENTS.md` declares `- Team register: \`TEAMS.md\`` and the register has a `Sources:` line.
+**Context:** `AGENTS.md` declares `` - Team register: `TEAMS.md` `` and the register has a `Sources:` line.
 
 **Action:** Run `/pm-skills:project-setup`.
 
