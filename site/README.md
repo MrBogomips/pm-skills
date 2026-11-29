@@ -1,0 +1,89 @@
+# Documentation site
+
+The source of <https://mrbogomips.github.io/pm-skills/>, in English (at the root) and Italian (under `it/`),
+with a dark and a light theme.
+
+It is an Astro site on Starlight, themed and checked by the MrBogomips site harness: `@mrbogomips/theme` gives
+the look, the header and footer, the language switch and the theme toggles; `@mrbogomips/seo` gives the
+metadata, the sitemap, `llms.txt`, the Markdown copies and the gates. The site's URL, base path, languages,
+mark and inks come from its entry, `pm-skills`, in the harness's registry.
+
+## Build and preview
+
+Requirements: Node 24 and pnpm 11.
+
+```bash
+cd site
+pnpm install
+pnpm build                  # writes the generated pages, then astro build and the harness's build checks
+pnpm preview                # http://localhost:4321/pm-skills/
+pnpm check:sources          # writes the generated pages, then the source check, with Node alone
+pnpm test                   # unit tests of the site's scripts
+```
+
+The harness packages are private on GitHub Packages: a developer reads them with a classic token that has only
+`read:packages`, in the user-level `~/.npmrc`, never in the repository; the site's own `.npmrc` only names the
+registry of the `@mrbogomips` scope.
+
+## Gates
+
+```bash
+pnpm exec mrbogomips-seo check:static dist --site pm-skills
+pnpm exec mrbogomips-seo check:browser dist --site pm-skills    # needs: pnpm exec playwright install chromium
+pnpm exec mrbogomips-seo check:previews dist --site pm-skills
+```
+
+`check.mjs` adds what the gates do not see: every hand-written page exists in both languages, Italian pages link
+Italian pages (an English-only page at its Italian fallback URL), every link to a page or an anchor finds it,
+and no source carries AI attribution.
+
+## Generated pages
+
+The site keeps no second copy of what the repository already says. Before every build, `scripts/prepare.mjs`
+writes, from the repository's own files, pages that git ignores:
+
+| Page | Written from |
+| --- | --- |
+| `skills/<name>/` | `skills/<name>/README.md`: the summary becomes the description, the body the page |
+| `skills/` | The "Included components" section of `README.md` |
+| `start/` | The Installation, Quick start, Hooks, Requirements and Limitations sections of `README.md` |
+
+Relative links in a README point to the skill pages or to the repository on GitHub, and each page's edit link
+opens its README. The sidebar groups the skills by the first domain of each row in `README.md`'s components
+table (`src/lib/catalog.mjs`), so a new skill appears without touching the site; a skill directory missing from
+the table, or a row with no directory, fails the build. Generated pages are in English: the Italian site shows
+them as untranslated pages, with a notice and `noindex`.
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `astro.config.mjs` | One call to the harness's `defineSiteConfig`: title, sidebar, edit link, styles |
+| `src/content/docs/` | Hand-written pages: the home page and the agent pages, English at the root and Italian under `it/` |
+| `src/lib/catalog.mjs` | Reading the skills and their domains from `README.md`, with the domains' Italian labels |
+| `src/lib/markdown.mjs` | Telling fenced code from text, so that headings, rows and links in examples are left alone |
+| `src/styles/site.css` | The home page's sections, cards, lists and steps, on the harness's tokens |
+| `scripts/prepare.mjs` | Writes the generated pages before each build |
+| `check.mjs` | The source check |
+
+## Writing a page
+
+A hand-written page is a Markdown or MDX file with a `title` and a `description`. The gates want a full title
+(`<title> · pm-skills`) of 30 to 60 characters and a description of 70 to 160. Every hand-written page has an
+Italian twin with the same file name under `it/`.
+
+- **Headings** on the home page carry a fixed anchor before their text, the same in both languages:
+  `## <a id="get-started" />Get started`.
+- **Links** between pages are absolute paths with the base: `/pm-skills/start/` in English,
+  `/pm-skills/it/start/` in Italian, also for the English-only pages.
+- Italian pages use the terms of `shared/glossary/it.md`.
+
+Tone: a colleague explaining the plugin to a project manager. Exact, in full sentences, no marketing filler and no
+claim the READMEs, `DESIGN.md` or the agent files do not support. An agent page distills its file in
+`agents/` for a reader who uses the plugin; it does not repeat the agent's instructions.
+
+## Publishing
+
+`.github/workflows/pages.yml` writes the generated pages, checks the sources, builds the site with the harness's
+build checks, runs the browser and preview gates on every push to `main` that touches the site or the READMEs,
+and deploys `site/dist/` to GitHub Pages (the repository's Pages source must be "GitHub Actions").

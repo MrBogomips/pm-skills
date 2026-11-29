@@ -42,7 +42,7 @@ Without a declared register the skill starts by setting one up.
 
 ## Inputs and outputs
 
-- Reads and writes the register declared with `- Team register: \`<path>\`` in the Registers section of
+- Reads and writes the register declared with `` - Team register: `<path>` `` in the Registers section of
   `PROJECT.md`; by default `TEAMS.md` at the project root. The format is in
   [`shared/registers/teams.md`](../../shared/registers/teams.md).
 - Reads the project's `code` and `issues` tools through the `project-activity-scout` agent.
