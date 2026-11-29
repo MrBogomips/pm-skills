@@ -221,7 +221,14 @@ a.card:focus-visible {
   }
 }
 
-/* The home page's hero: a title sized for the docs column */
+/* The home page's hero: a title sized for the docs column. The hero has no image, so its text takes
+   the whole row instead of Starlight's text column of 7fr beside an empty image column. */
+.hero {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.hero .copy {
+  max-width: 52rem;
+}
 .hero h1 {
   font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
 }
