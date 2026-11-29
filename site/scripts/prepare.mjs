@@ -8,14 +8,17 @@
 //   paragraphs that follow it;
 // - src/content/docs/start.md, the install and quick start page, from the sections of README.md that
 //   say how to install and use the plugin.
-// The Italian site shows them as untranslated pages. A skill missing from README.md's components
-// table, or listed there with no directory, fails the run and names it.
+// Each page also gets its translation, from site/i18n/<lang>/ (scripts/i18n.mjs), while the translation
+// was made from the English text the page has now; otherwise the translated site shows the English page
+// as untranslated (Starlight's notice and noindex) and the run warns. A skill missing from README.md's
+// components table, or listed there with no directory, fails the run and names it.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseComponents } from "../src/lib/catalog.mjs";
 import { fencedLines, fencedRuns } from "../src/lib/markdown.mjs";
+import { localizeLinks, statusOf } from "./i18n.mjs";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = resolve(site, "..");
@@ -138,18 +141,23 @@ const frontMatter = (entries) =>
     "",
   ].join("\n");
 
+/** A generated page as data: `{ id, source, title, description, body }`, links already rewritten. */
+export function renderPage({ title, description, source, body }, lastUpdated) {
+  const front = frontMatter({ title, description, editUrl: `${REPO_URL}/edit/main/${source}`, lastUpdated });
+  return `${front}\n${body}\n`;
+}
+
+/** The content of a skill's page, from its README. */
+export function skillContent(name, readme) {
+  const source = `skills/${name}/README.md`;
+  const { fields, body } = bodyOf(readme, source);
+  if (!fields.summary) throw new Error(`${source}: no summary in the front matter`);
+  return { id: `skills/${name}`, source, title: `The ${name} skill`, description: describe(fields.summary, source), body: rewriteLinks(body, `skills/${name}`) };
+}
+
 /** The site page of a skill, from its README. */
 export function skillPage(name, readme, lastUpdated) {
-  const where = `skills/${name}/README.md`;
-  const { fields, body } = bodyOf(readme, where);
-  if (!fields.summary) throw new Error(`${where}: no summary in the front matter`);
-  const front = frontMatter({
-    title: `The ${name} skill`,
-    description: describe(fields.summary, where),
-    editUrl: `${REPO_URL}/edit/main/${where}`,
-    lastUpdated,
-  });
-  return `${front}\n${rewriteLinks(body, `skills/${name}`)}\n`;
+  return renderPage(skillContent(name, readme), lastUpdated);
 }
 
 /**
@@ -174,15 +182,19 @@ export function sections(markdown, where = "README.md") {
   return new Map([...out].map(([k, v]) => [k, v.join("\n").trim()]));
 }
 
-/** The install and quick start page, from README.md. */
-export function startPage(readme, lastUpdated) {
+/** The content of the install and quick start page, from README.md. */
+export function startContent(readme) {
   const found = sections(splitFrontMatter(readme).body);
   const parts = START_SECTIONS.map((name) => {
     if (!found.has(name)) throw new Error(`README.md: no '## ${name}' section`);
     return `## ${name}\n\n${found.get(name)}`;
   });
-  const front = frontMatter({ ...START_FRONT, editUrl: `${REPO_URL}/edit/main/README.md`, lastUpdated });
-  return `${front}\n${rewriteLinks(parts.join("\n\n"), "")}\n`;
+  return { id: "start", source: "README.md", ...START_FRONT, body: rewriteLinks(parts.join("\n\n"), "") };
+}
+
+/** The install and quick start page, from README.md. */
+export function startPage(readme, lastUpdated) {
+  return renderPage(startContent(readme), lastUpdated);
 }
 
 export const SKILLS_FRONT = Object.freeze({
@@ -191,12 +203,25 @@ export const SKILLS_FRONT = Object.freeze({
     "The skills of pm-skills, each with its performance domain and what it does: registers, plans, reports, meetings, metrics and forecasts.",
 });
 
-/** The list of skills: README.md's components section, its links pointing to the skill pages. */
-export function skillsIndexPage(readme, lastUpdated) {
+/** The content of the list of skills: README.md's components section, linking the skill pages. */
+export function skillsIndexContent(readme) {
   const found = sections(splitFrontMatter(readme).body);
   if (!found.has("Included components")) throw new Error("README.md: no '## Included components' section");
-  const front = frontMatter({ ...SKILLS_FRONT, editUrl: `${REPO_URL}/edit/main/README.md`, lastUpdated });
-  return `${front}\n${rewriteLinks(found.get("Included components"), "")}\n`;
+  return { id: "skills/index", source: "README.md", ...SKILLS_FRONT, body: rewriteLinks(found.get("Included components"), "") };
+}
+
+/** The list of skills: README.md's components section, its links pointing to the skill pages. */
+export function skillsIndexPage(readme, lastUpdated) {
+  return renderPage(skillsIndexContent(readme), lastUpdated);
+}
+
+/**
+ * The translated page of `page` in `lang`: the translation's title, description and body, its links
+ * sent to the pages of the same language, and the edit link of the English source.
+ */
+export function translatedPage(page, translation, lang, lastUpdated) {
+  const { title, description } = translation.fields;
+  return renderPage({ title, description, source: page.source, body: localizeLinks(translation.body, lang) }, lastUpdated);
 }
 
 /** The date of the last commit that touched a file, or undefined outside a git checkout. */
@@ -218,22 +243,44 @@ export function checkCatalog(listed, directories) {
   if (problems.length) throw new Error(problems.join("; "));
 }
 
-function main() {
-  const readme = readFileSync(join(repo, "README.md"), "utf8");
+/** Every generated page, in English, from the repository's files. */
+export function generatedPages(dir = repo) {
+  const readme = readFileSync(join(dir, "README.md"), "utf8");
   const components = parseComponents(readme);
-  const directories = readdirSync(join(repo, "skills")).filter((d) => existsSync(join(repo, "skills", d, "README.md")));
+  const directories = readdirSync(join(dir, "skills")).filter((d) => existsSync(join(dir, "skills", d, "README.md")));
   checkCatalog(components.map((c) => c.name), directories);
+  return [
+    ...components.map(({ name }) => skillContent(name, readFileSync(join(dir, "skills", name, "README.md"), "utf8"))),
+    skillsIndexContent(readme),
+    startContent(readme),
+  ];
+}
 
-  const out = join(site, "src/content/docs/skills");
-  rmSync(out, { recursive: true, force: true });
-  mkdirSync(out, { recursive: true });
-  for (const { name } of components) {
-    const source = `skills/${name}/README.md`;
-    writeFileSync(join(out, `${name}.md`), skillPage(name, readFileSync(join(repo, source), "utf8"), lastCommitDate(source)));
+/** Where a generated page is written: `skills/<name>.md`, `skills/index.md`, `start.md`, under `it/` for Italian. */
+const pagePath = (lang, id) => join(site, "src/content/docs", lang === "en" ? "" : lang, `${id}.md`);
+
+function main() {
+  const pages = generatedPages();
+  const docs = join(site, "src/content/docs");
+  for (const dir of [join(docs, "skills"), join(docs, "it/skills")]) rmSync(dir, { recursive: true, force: true });
+  rmSync(join(docs, "it/start.md"), { force: true });
+  for (const page of pages) {
+    const path = pagePath("en", page.id);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, renderPage(page, lastCommitDate(page.source)));
   }
-  writeFileSync(join(out, "index.md"), skillsIndexPage(readme, lastCommitDate("README.md")));
-  writeFileSync(join(site, "src/content/docs/start.md"), startPage(readme, lastCommitDate("README.md")));
-  console.log(`prepare: ${components.length} skill pages, the skills list and the start page written`);
+  const status = statusOf(pages);
+  for (const s of status.filter((x) => x.state === "fresh")) {
+    const path = pagePath(s.lang, s.page.id);
+    mkdirSync(dirname(path), { recursive: true });
+    // An uncommitted translation (while it is being written) takes its source's date.
+    writeFileSync(path, translatedPage(s.page, s.translation, s.lang, lastCommitDate(s.path) ?? lastCommitDate(s.page.source)));
+  }
+  const stale = status.filter((x) => x.state === "stale");
+  const missing = status.filter((x) => x.state === "missing");
+  for (const s of stale) console.warn(`prepare: warning: ${s.lang}/${s.page.id} is stale (${s.page.source} changed): shown in English until it is translated again`);
+  if (missing.length) console.warn(`prepare: warning: ${missing.length} page(s) with no translation, shown in English: ${missing.map((s) => `${s.lang}/${s.page.id}`).join(", ")}`);
+  console.log(`prepare: ${pages.length} pages written, ${status.length - stale.length - missing.length} of ${status.length} translations fresh`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

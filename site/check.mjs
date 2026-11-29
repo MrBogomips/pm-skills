@@ -4,8 +4,9 @@
 // AI-service links in a source; a hand-written page that exists in one language only; a link between
 // pages that leaves the page's language (an Italian page links an English-only page at its Italian
 // fallback URL, /pm-skills/it/<page>/); a link to a page that does not exist; a link to an anchor the target page does not declare. Prints one line per problem.
-// The pages written by scripts/prepare.mjs are English only and shown to Italian readers as
-// untranslated pages; run the script first so links to them can be checked.
+// The pages written by scripts/prepare.mjs have an Italian copy only while their translation in i18n/
+// is fresh, and are shown to Italian readers as untranslated pages otherwise; run the script first so
+// links to them can be checked.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,9 +19,14 @@ export const FORBIDDEN = [
 
 const BASE = "/pm-skills/";
 
-/** Pages written once, in English, and shown to Italian readers as untranslated pages. */
+/** Pages written by scripts/prepare.mjs: the Italian copy, when there is one, comes from i18n/. */
+export function isGenerated(id) {
+  return id === "start" || id === "skills/index" || id.startsWith("skills/");
+}
+
+/** Pages that need no hand-written Italian twin: the generated pages and the 404 page. */
 export function isEnglishOnly(id) {
-  return id === "404" || id === "start" || id === "skills/index" || id.startsWith("skills/");
+  return id === "404" || isGenerated(id);
 }
 
 function walk(dir) {
@@ -66,7 +72,7 @@ function resolvePage(pages, id) {
 
 export function checkSources(siteDir) {
   const problems = [];
-  const sources = ["src", "scripts", "astro.config.mjs", "README.md"]
+  const sources = ["src", "scripts", "i18n", "astro.config.mjs", "README.md"]
     .flatMap((p) => (statSync(join(siteDir, p), { throwIfNoEntry: false })?.isDirectory() ? walk(join(siteDir, p)) : [join(siteDir, p)]))
     .filter((f) => existsSync(f) && /\.(mdx?|astro|mjs|ts|css|json)$/.test(f));
   for (const file of sources) {
@@ -80,6 +86,7 @@ export function checkSources(siteDir) {
     if (!isEnglishOnly(id) && !pages.it.has(id)) problems.push(`en/${id}: no Italian page`);
   }
   for (const id of pages.it.keys()) {
+    if (isGenerated(id)) continue;
     if (isEnglishOnly(id)) problems.push(`it/${id}: an English-only page has an Italian copy`);
     else if (!pages.en.has(id)) problems.push(`it/${id}: no English page`);
   }
@@ -92,8 +99,9 @@ export function checkSources(siteDir) {
           problems.push(`${where}: links to the ${link.lang} page ${link.page}${englishOnly ? `: link its fallback /pm-skills/it/${link.page === "index" ? "" : `${link.page}/`}` : ""}`);
           continue;
         }
-        // An Italian link to an English-only page goes to its fallback, which the English page backs.
-        const target = resolvePage(pages[englishOnly ? "en" : link.lang], link.page);
+        // An Italian link to an English-only page goes to its translation or to its fallback, which the
+        // English page backs.
+        const target = resolvePage(pages[link.lang], link.page) ?? (englishOnly ? resolvePage(pages.en, link.page) : null);
         if (!target) {
           problems.push(`${where}: links to a missing page ${link.lang}/${link.page}`);
           continue;

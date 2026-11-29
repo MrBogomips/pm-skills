@@ -19,6 +19,7 @@ pnpm build                  # writes the generated pages, then astro build and t
 pnpm preview                # http://localhost:4321/pm-skills/
 pnpm check:sources          # writes the generated pages, then the source check, with Node alone
 pnpm test                   # unit tests of the site's scripts
+pnpm i18n:status            # translations of the generated pages that are missing or stale
 ```
 
 The harness packages are private on GitHub Packages: a developer reads them with a classic token that has only
@@ -51,8 +52,42 @@ writes, from the repository's own files, pages that git ignores:
 Relative links in a README point to the skill pages or to the repository on GitHub, and each page's edit link
 opens its README. The sidebar groups the skills by the first domain of each row in `README.md`'s components
 table (`src/lib/catalog.mjs`), so a new skill appears without touching the site; a skill directory missing from
-the table, or a row with no directory, fails the build. Generated pages are in English: the Italian site shows
-them as untranslated pages, with a notice and `noindex`.
+the table, or a row with no directory, fails the build.
+
+## Translations
+
+The Italian copy of each generated page is a committed file under `i18n/it/`, with the page's path:
+`i18n/it/skills/<name>.md`, `i18n/it/skills/index.md`, `i18n/it/start.md`. The READMEs stay the only English
+source, and the skill directories stay as the plugin installs them. A translation's front matter records where
+it comes from:
+
+```yaml
+---
+source: "skills/risk-register/README.md"   # the file the English page is written from
+sourceHash: "3f1c0a9b2e7d4c61"              # the English description and body it was translated from
+title: "Guida alla skill risk-register"
+description: "Gestisce RISKS.md, il registro di minacce e opportunità con valutazione, risposta e owner."
+---
+```
+
+Its body keeps the links of the English page (`/pm-skills/skills/...`); `prepare.mjs` sends them to the Italian
+pages and points the edit link to the English README. It writes the Italian page only while `sourceHash`
+matches the English text it generates now. When a README changes, its Italian page goes back to the English
+fallback, with Starlight's notice and `noindex`, and the build prints a warning without failing, so a README
+change never blocks a deploy. `pnpm i18n:status` lists what is missing or stale (`--strict` exits 1 on any).
+
+To translate them again:
+
+```bash
+node scripts/i18n.mjs export ../.scratch/en     # the English text of each missing or stale page, with its hash
+# translate each <file>.md into ../.scratch/en/out/<file>.md, keeping the description as its first paragraph
+node scripts/i18n.mjs import ../.scratch/en     # writes i18n/it/, with the hash recorded at export
+```
+
+Translations use the terms of `shared/glossary/it.md`. Code, commands, file names and the names of skills,
+registers and fields stay in English; the examples of what a user asks are translated. Import shortens a
+description to whole clauses to fit 70-160 characters, and the Italian titles are fixed by `scripts/i18n.mjs`
+so that every full title stays within 30-60 characters.
 
 ## Layout
 
@@ -63,7 +98,9 @@ them as untranslated pages, with a notice and `noindex`.
 | `src/lib/catalog.mjs` | Reading the skills and their domains from `README.md`, with the domains' Italian labels |
 | `src/lib/markdown.mjs` | Telling fenced code from text, so that headings, rows and links in examples are left alone |
 | `src/styles/site.css` | The home page's sections, cards, lists and steps, on the harness's tokens |
-| `scripts/prepare.mjs` | Writes the generated pages before each build |
+| `scripts/prepare.mjs` | Writes the generated pages before each build, and their fresh translations |
+| `scripts/i18n.mjs` | The translations' format, freshness check, status, export and import |
+| `i18n/it/` | The Italian translations of the generated pages |
 | `check.mjs` | The source check |
 
 ## Writing a page
