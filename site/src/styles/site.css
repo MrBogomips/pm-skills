@@ -229,6 +229,10 @@ a.card:focus-visible {
 .hero .copy {
   max-width: 52rem;
 }
+/* The install commands follow the hero closely: Starlight's bottom padding is meant for an image. */
+.hero {
+  padding-bottom: var(--space-16) !important;
+}
 .hero h1 {
   font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
 }
