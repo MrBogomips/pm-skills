@@ -58,3 +58,16 @@ test("problems are named: missing twin, cross-language link, missing page and an
   assert.ok(problems.includes("it/index: links to the en page start: link its fallback /pm-skills/it/start/"), problems.join("\n"));
   assert.ok(problems.some((p) => p.startsWith("src/content/docs/start.md: forbidden text")));
 });
+
+test("a generated page may have an Italian copy, and Italian links reach it or its fallback", () => {
+  const dir = siteWith({
+    "src/content/docs/index.mdx": page(),
+    "src/content/docs/it/index.mdx": page("[e](/pm-skills/it/skills/estimate/) [s](/pm-skills/it/start/)"),
+    "src/content/docs/skills/estimate.md": page(),
+    "src/content/docs/it/skills/estimate.md": page("[i](/pm-skills/it/) [x](/pm-skills/skills/estimate/)"),
+    "src/content/docs/start.md": page(),
+    "src/content/docs/404.md": page(),
+    "src/content/docs/it/404.md": page(),
+  });
+  assert.deepEqual(checkSources(dir), ["it/404: an English-only page has an Italian copy", "it/skills/estimate: links to the en page skills/estimate: link its fallback /pm-skills/it/skills/estimate/"]);
+});
