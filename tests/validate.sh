@@ -226,9 +226,10 @@ check_forbidden_terms() {
     [[ -f "$terms" ]] || fatal "PM_SKILLS_FORBIDDEN_TERMS: no such file $terms"
     while IFS= read -r term || [[ -n "$term" ]]; do
         if [[ -z "$term" || "$term" == \#* ]]; then continue; fi
-        # node_modules, dist and .astro hold the documentation site's installed packages and build output.
-        hits="$(cd "$ROOT" && grep -RniF --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=__pycache__ \
-            --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.astro -- "$term" . || true)"
+        # site/node_modules, site/dist and site/.astro hold the documentation site's installed packages
+        # and build output, not files of the repository.
+        hits="$(cd "$ROOT" && grep -RniF --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=__pycache__ -- "$term" . \
+            | grep -vE '^(Binary file )?\./site/(node_modules|dist|\.astro)/' || true)"
         while IFS= read -r line; do
             if [[ -n "$line" ]]; then error "FORBIDDEN TERM '$term' in ${line#./}"; fi
         done <<< "$hits"

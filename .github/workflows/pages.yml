@@ -52,7 +52,7 @@ jobs:
         run: node scripts/prepare.mjs && node check.mjs
 
       - name: Unit tests of the site's scripts
-        run: node --test check.test.mjs scripts/prepare.test.mjs src/lib/catalog.test.mjs
+        run: node --test check.test.mjs scripts/prepare.test.mjs src/lib/catalog.test.mjs src/lib/markdown.test.mjs
 
       - name: Install the site and the harness packages
         run: pnpm install --frozen-lockfile
@@ -76,6 +76,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main' # a manual run from another branch builds and checks, never deploys
     runs-on: ubuntu-latest
     environment:
       name: github-pages
