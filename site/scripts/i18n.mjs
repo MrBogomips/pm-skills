@@ -3,9 +3,10 @@
 // that records the repository file it comes from and the hash of the English text it was translated
 // from (the page's description and body, as scripts/prepare.mjs writes them). prepare.mjs writes the
 // translated page only while that hash matches: when the README changes, the page falls back to the
-// English one (Starlight's notice and noindex) and the build warns, without failing.
+// English one (Starlight's notice and noindex) and the build warns, without failing; so does a
+// malformed translation.
 //
-//   node scripts/i18n.mjs status [--strict]   lists missing and stale translations (--strict: exit 1 on any)
+//   node scripts/i18n.mjs status [--strict]   lists missing, stale, invalid and orphan translations (--strict: exit 1 on any)
 //   node scripts/i18n.mjs export <dir>        writes the English text of each missing or stale page to translate
 //   node scripts/i18n.mjs import <dir>        writes the translations of <dir> to site/i18n, with their hashes
 //
@@ -15,9 +16,9 @@
 // description is never shortened by cutting it, which could break an enumeration.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { fencedRuns } from "../src/lib/markdown.mjs";
+import { fencedRuns, mapOutsideCodeSpans } from "../src/lib/markdown.mjs";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -99,22 +100,30 @@ export function renderTranslation({ source, sourceHash, title, description, body
 
 /**
  * Where a page's translation stands: `fresh` (its hash matches the English text), `stale` (it was made
- * from another version) or `missing`. A malformed translation fails, naming the file.
+ * from another version), `missing`, or `invalid` (malformed, of another source, or with metadata the
+ * gates reject: `problem` says why). Only a fresh translation is published; the others fall back.
  */
 export function translationState(page, text, where) {
   if (text === undefined) return { state: "missing" };
-  const translation = parseTranslation(text, where);
-  if (translation.fields.source !== page.source) {
-    throw new Error(`${where}: source ${translation.fields.source}, but the page comes from ${page.source}`);
+  let translation;
+  try {
+    translation = parseTranslation(text, where);
+  } catch (err) {
+    return { state: "invalid", problem: err.message };
   }
+  if (translation.fields.source !== page.source) {
+    return { state: "invalid", problem: `${where}: source ${translation.fields.source}, but the page comes from ${page.source}` };
+  }
+  if (!translation.body) return { state: "invalid", problem: `${where}: empty body` };
   return { state: translation.fields.sourceHash === hashOf(page) ? "fresh" : "stale", translation };
 }
 
-/** Links to the site's pages, outside code, sent to the same page in `lang`. */
+/** Links to the site's pages, outside code fences and code spans, sent to the same page in `lang`. */
 export function localizeLinks(markdown, lang) {
   const re = new RegExp(`\\]\\(${BASE.replace(/\//g, "\\/")}(?!${LANGS.join("|")}\\/)`, "g");
+  const outside = (text) => text.replace(re, `](${BASE}${lang}/`);
   return fencedRuns(markdown)
-    .map((run) => (run.code ? run.text : run.text.replace(re, `](${BASE}${lang}/`)))
+    .map((run) => (run.code ? run.text : mapOutsideCodeSpans(run.text, outside)))
     .join("\n");
 }
 
@@ -128,6 +137,23 @@ export function statusOf(pages, read = readIfExists) {
       return { lang, page, path, ...translationState(page, read(path), `i18n/${lang}/${page.id}.md`) };
     }),
   );
+}
+
+function walk(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+}
+
+/** Translation files that no page comes from any more (a skill renamed or removed): `i18n/<lang>/<id>.md`. */
+export function orphansOf(pages, list = walk) {
+  const ids = new Set(pages.map((p) => p.id));
+  return LANGS.flatMap((lang) => {
+    const root = join(site, "i18n", lang);
+    return list(root)
+      .map((f) => relative(root, f).replace(/\\/g, "/"))
+      .filter((f) => f.endsWith(".md") && !ids.has(f.replace(/\.md$/, "")))
+      .map((f) => `i18n/${lang}/${f}`);
+  });
 }
 
 const fileName = (id) => id.replace(/\//g, "__");
@@ -148,14 +174,25 @@ function importPages(dir) {
   const metas = readdirSync(dir).filter((f) => f.endsWith(".json"));
   let written = 0;
   const problems = [];
+  const skipped = [];
   for (const m of metas) {
-    const meta = JSON.parse(readFileSync(join(dir, m), "utf8"));
+    let meta;
+    try {
+      meta = JSON.parse(readFileSync(join(dir, m), "utf8"));
+    } catch (err) {
+      problems.push(`${m}: ${err.message}`);
+      continue;
+    }
     const translated = join(dir, "out", m.replace(/\.json$/, ".md"));
-    if (!existsSync(translated)) continue;
+    if (!existsSync(translated)) {
+      skipped.push(`${meta.lang}/${meta.id}`);
+      continue;
+    }
     const text = readFileSync(translated, "utf8").replace(/\r\n/g, "\n").trim();
     const [description, ...rest] = text.split(/\n\n/);
-    const fields = { source: meta.source, sourceHash: meta.sourceHash, title: meta.title, description: fitDescription(description), body: rest.join("\n\n") };
+    const fields = { source: meta.source, sourceHash: meta.sourceHash, title: meta.title, description: fitDescription(description), body: rest.join("\n\n").trim() };
     const bad = metadataProblems(fields);
+    if (!fields.body) bad.push("no body after the description");
     if (bad.length) {
       problems.push(`${meta.lang}/${meta.id}: ${bad.join("; ")}`);
       continue;
@@ -166,6 +203,7 @@ function importPages(dir) {
     written++;
   }
   for (const p of problems) console.error(`i18n: ${p}`);
+  if (skipped.length) console.warn(`i18n: no translation in ${join(dir, "out")} for ${skipped.join(", ")}`);
   console.log(`i18n: ${written} translation(s) written`);
   if (problems.length) process.exit(1);
 }
@@ -173,11 +211,14 @@ function importPages(dir) {
 async function main([command, arg, ...rest]) {
   const { generatedPages } = await import("./prepare.mjs");
   if (command === "status") {
-    const status = statusOf(generatedPages());
+    const pages = generatedPages();
+    const status = statusOf(pages);
     const open = status.filter((s) => s.state !== "fresh");
-    for (const s of open) console.log(`${s.state.padEnd(7)} ${s.lang}/${s.page.id}  (from ${s.page.source})`);
+    for (const s of open) console.log(`${s.state.padEnd(7)} ${s.lang}/${s.page.id}  (from ${s.page.source})${s.problem ? `: ${s.problem}` : ""}`);
+    const orphans = orphansOf(pages);
+    for (const o of orphans) console.log(`orphan  ${o}: no page comes from it any more`);
     console.log(`i18n: ${status.length - open.length} of ${status.length} translations fresh`);
-    if (open.length && [arg, ...rest].includes("--strict")) process.exit(1);
+    if ((open.length || orphans.length) && [arg, ...rest].includes("--strict")) process.exit(1);
   } else if (command === "export" && arg) {
     exportPages(generatedPages(), resolve(arg));
   } else if (command === "import" && arg) {

@@ -1,5 +1,6 @@
 // What the site's scripts need to read Markdown written for GitHub: which lines sit inside a fenced
-// code block, so that headings, table rows and links written as examples are left alone.
+// code block, and where code spans are, so that headings, table rows and links written as examples are
+// left alone.
 
 const OPEN = /^ {0,3}(`{3,}|~{3,})/;
 
@@ -40,4 +41,18 @@ export function fencedRuns(markdown) {
     else runs.push({ code: mask[i], lines: [line] });
   });
   return runs.map((r) => ({ code: r.code, text: r.lines.join("\n") }));
+}
+
+/** A code span: a run of backticks, up to the next run of the same length, on one line. */
+const CODE_SPAN = /(`+)[^\n]*?(?<!`)\1(?!`)/g;
+
+/** Applies `fn` to the text between code spans, leaving the spans as they are. */
+export function mapOutsideCodeSpans(text, fn) {
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(CODE_SPAN)) {
+    out += fn(text.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + fn(text.slice(last));
 }

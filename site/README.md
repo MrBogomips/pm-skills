@@ -19,7 +19,7 @@ pnpm build                  # writes the generated pages, then astro build and t
 pnpm preview                # http://localhost:4321/pm-skills/
 pnpm check:sources          # writes the generated pages, then the source check, with Node alone
 pnpm test                   # unit tests of the site's scripts
-pnpm i18n:status            # translations of the generated pages that are missing or stale
+pnpm i18n:status            # translations of the generated pages that are missing, stale, invalid or orphan
 ```
 
 The harness packages are private on GitHub Packages: a developer reads them with a classic token that has only
@@ -74,7 +74,10 @@ Its body keeps the links of the English page (`/pm-skills/skills/...`); `prepare
 pages and points the edit link to the English README. It writes the Italian page only while `sourceHash`
 matches the English text it generates now. When a README changes, its Italian page goes back to the English
 fallback, with Starlight's notice and `noindex`, and the build prints a warning without failing, so a README
-change never blocks a deploy. `pnpm i18n:status` lists what is missing or stale (`--strict` exits 1 on any).
+change never blocks a deploy. A malformed translation, or one whose title or description the gates would
+reject, falls back and warns in the same way. `pnpm i18n:status` lists what is missing, stale or invalid, and
+the translations no page comes from any more, after a skill is renamed or removed (`--strict` exits 1 on
+any).
 
 To translate them again:
 

@@ -17,8 +17,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseComponents } from "../src/lib/catalog.mjs";
-import { fencedLines, fencedRuns } from "../src/lib/markdown.mjs";
-import { localizeLinks, statusOf } from "./i18n.mjs";
+import { fencedLines, fencedRuns, mapOutsideCodeSpans } from "../src/lib/markdown.mjs";
+
+export { mapOutsideCodeSpans };
+import { LANGS, localizeLinks, orphansOf, statusOf } from "./i18n.mjs";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = resolve(site, "..");
@@ -104,20 +106,6 @@ export function rewriteLinks(markdown, fromDir) {
   return fencedRuns(markdown)
     .map((run) => (run.code ? run.text : mapOutsideCodeSpans(run.text, outside)))
     .join("\n");
-}
-
-/** A code span: a run of backticks, up to the next run of the same length, on one line. */
-const CODE_SPAN = /(`+)[^\n]*?(?<!`)\1(?!`)/g;
-
-/** Applies `fn` to the text between code spans, leaving the spans as they are. */
-export function mapOutsideCodeSpans(text, fn) {
-  let out = "";
-  let last = 0;
-  for (const m of text.matchAll(CODE_SPAN)) {
-    out += fn(text.slice(last, m.index)) + m[0];
-    last = m.index + m[0].length;
-  }
-  return out + fn(text.slice(last));
 }
 
 /** The body of a README: the front matter and the `# title` line dropped (the page's title is its h1). */
@@ -262,8 +250,11 @@ const pagePath = (lang, id) => join(site, "src/content/docs", lang === "en" ? ""
 function main() {
   const pages = generatedPages();
   const docs = join(site, "src/content/docs");
-  for (const dir of [join(docs, "skills"), join(docs, "it/skills")]) rmSync(dir, { recursive: true, force: true });
-  rmSync(join(docs, "it/start.md"), { force: true });
+  for (const lang of ["en", ...LANGS]) {
+    const root = lang === "en" ? docs : join(docs, lang);
+    rmSync(join(root, "skills"), { recursive: true, force: true });
+    rmSync(join(root, "start.md"), { force: true });
+  }
   for (const page of pages) {
     const path = pagePath("en", page.id);
     mkdirSync(dirname(path), { recursive: true });
@@ -278,9 +269,12 @@ function main() {
   }
   const stale = status.filter((x) => x.state === "stale");
   const missing = status.filter((x) => x.state === "missing");
+  for (const s of status.filter((x) => x.state === "invalid")) console.warn(`prepare: warning: ${s.problem}: shown in English until it is fixed`);
+  for (const o of orphansOf(pages)) console.warn(`prepare: warning: ${o}: no page comes from it any more`);
   for (const s of stale) console.warn(`prepare: warning: ${s.lang}/${s.page.id} is stale (${s.page.source} changed): shown in English until it is translated again`);
   if (missing.length) console.warn(`prepare: warning: ${missing.length} page(s) with no translation, shown in English: ${missing.map((s) => `${s.lang}/${s.page.id}`).join(", ")}`);
-  console.log(`prepare: ${pages.length} pages written, ${status.length - stale.length - missing.length} of ${status.length} translations fresh`);
+  const fresh = status.filter((x) => x.state === "fresh").length;
+  console.log(`prepare: ${pages.length} pages written, ${fresh} of ${status.length} translations fresh`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

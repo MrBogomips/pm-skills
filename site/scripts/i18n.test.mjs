@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fitDescription, hashOf, localizeLinks, metadataProblems, parseTranslation, renderTranslation, statusOf, TITLES, translationPath, translationState } from "./i18n.mjs";
+import { fitDescription, hashOf, localizeLinks, orphansOf, metadataProblems, parseTranslation, renderTranslation, statusOf, TITLES, translationPath, translationState } from "./i18n.mjs";
 import { skillContent, translatedPage } from "./prepare.mjs";
 
 const README = `---
@@ -54,8 +54,11 @@ test("the hash covers the description and the body, not the title", () => {
   assert.match(hashOf(page), /^[0-9a-f]{16}$/);
 });
 
-test("a translation of another file, or with metadata the gates reject, fails and names the file", () => {
-  assert.throws(() => translationState(page, translation({ source: "README.md" }), "it/x.md"), /it\/x\.md: source README\.md/);
+test("a translation of another file, empty, or with metadata the gates reject, is invalid and falls back", () => {
+  const invalid = (text) => translationState(page, text, "it/x.md");
+  assert.deepEqual(invalid(translation({ source: "README.md" })), { state: "invalid", problem: "it/x.md: source README.md, but the page comes from skills/risk-register/README.md" });
+  assert.match(invalid(translation({ description: "Troppo corta." })).problem, /it\/x\.md: description of 13 characters/);
+  assert.equal(invalid(translation({ body: "" })).problem, "it/x.md: empty body");
   assert.throws(() => parseTranslation(translation({ description: "Troppo corta." }), "it/x.md"), /it\/x\.md: description of 13 characters/);
   assert.throws(() => parseTranslation(translation({ title: "La skill estimate" }), "it/x.md"), /full title of 29 characters/);
   assert.throws(() => parseTranslation("---\ntitle: x\n---\n\nbody\n", "it/x.md"), /no source/);
@@ -68,10 +71,10 @@ test("every Italian title makes a full title the gates accept", () => {
 });
 
 test("localizeLinks sends site links to the Italian pages, leaving code, other sites and Italian links alone", () => {
-  const md = "[a](/pm-skills/skills/estimate/) [b](/pm-skills/it/start/) [c](https://github.com/MrBogomips/pm-skills/blob/main/x.md)\n```md\n[d](/pm-skills/start/)\n```";
+  const md = "[a](/pm-skills/skills/estimate/) [b](/pm-skills/it/start/) [c](https://github.com/MrBogomips/pm-skills/blob/main/x.md) `[e](/pm-skills/start/)`\n```md\n[d](/pm-skills/start/)\n```";
   assert.equal(
     localizeLinks(md, "it"),
-    "[a](/pm-skills/it/skills/estimate/) [b](/pm-skills/it/start/) [c](https://github.com/MrBogomips/pm-skills/blob/main/x.md)\n```md\n[d](/pm-skills/start/)\n```",
+    "[a](/pm-skills/it/skills/estimate/) [b](/pm-skills/it/start/) [c](https://github.com/MrBogomips/pm-skills/blob/main/x.md) `[e](/pm-skills/start/)`\n```md\n[d](/pm-skills/start/)\n```",
   );
 });
 
@@ -88,4 +91,9 @@ test("fitDescription normalizes a description without cutting it", () => {
   assert.equal(fitDescription("  Breve,\n ma intera "), "Breve, ma intera.");
   const long = "x".repeat(170);
   assert.equal(fitDescription(long), `${long}.`);
+});
+
+test("orphansOf names translation files no page comes from any more", () => {
+  const list = (root) => [`${root}/skills/risk-register.md`, `${root}/skills/old-name.md`, `${root}/start.md`];
+  assert.deepEqual(orphansOf([page, { id: "start" }], list), ["i18n/it/skills/old-name.md"]);
 });
