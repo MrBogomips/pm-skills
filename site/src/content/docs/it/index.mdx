@@ -1,0 +1,158 @@
+---
+title: "pm-skills: skill di project management per Claude Code"
+description: "pm-skills tiene lo stato del progetto in piccoli registri sotto git e ne ricava le bozze dei documenti ricorrenti, con te che approvi ogni modifica."
+template: splash
+hero:
+  title: "Lo stato del progetto in un solo posto, <em>e i documenti ricorrenti già in bozza.</em>"
+  tagline: "pm-skills è un plugin di Claude Code per chi gestisce progetti. Tiene rischi, decisioni, azioni, team e budget in piccoli registri Markdown accanto al progetto, legge i fatti dagli strumenti che usi già e ne ricava le bozze di report di avanzamento, verbali, piani e previsioni. Nulla viene scritto prima che tu l'abbia visto."
+  actions:
+    - text: "Inizia"
+      link: "/pm-skills/it/start/"
+      icon: right-arrow
+    - text: "Sfoglia le skill"
+      link: "/pm-skills/it/skills/"
+      variant: minimal
+---
+
+<div class="hero-extra">
+  <div class="install">
+    ```text
+    /plugin marketplace add MrBogomips/claude-plugins
+    /plugin install pm-skills@mrbogomips
+    ```
+  </div>
+</div>
+
+<div class="feature">
+  <p class="eyebrow">Il problema</p>
+
+  ## <a id="the-problem" />Il lavoro di project management si disperde ovunque, tranne dove dovrebbe stare.
+
+  <div class="cards three">
+    <div class="card">
+      <span class="num">01</span>
+
+      ### <a id="state-nobody-updates" />Uno stato che nessuno aggiorna
+
+      Quello che il progetto sa è sparso tra la testa delle persone, i ticket e documenti scritti una volta e mai più riaperti. Quando qualcuno chiede cosa si è deciso e perché, la risposta dipende da chi è ancora in giro.
+    </div>
+
+    <div class="card">
+      <span class="num">02</span>
+
+      ### <a id="documents-rebuilt-by-hand" />Documenti rifatti a mano
+
+      Ogni report di avanzamento, verbale o sprint plan parte da una pagina bianca e da un giro di copia e incolla dall'issue tracker, dal code host e dal foglio di calcolo della settimana prima.
+    </div>
+
+    <div class="card">
+      <span class="num">03</span>
+
+      ### <a id="numbers-from-memory" />Numeri a memoria
+
+      Le previsioni diventano una data unica che a qualcuno sembra plausibile, e stime e cifre del budget si calcolano a mente o in un foglio che nessuno potrà verificare.
+    </div>
+  </div>
+</div>
+
+<div class="feature alt">
+  <div class="wrap feature-grid">
+    <div>
+      <p class="eyebrow">Cosa ottieni</p>
+
+      ## <a id="what-you-get" />Lo stato che conta, conservato dove vive il progetto.
+
+      <p class="sub">Il progetto continui a guidarlo tu. Il plugin tiene la documentazione, raccoglie i fatti e prepara la prima bozza, così il tuo tempo va alle decisioni.</p>
+
+      <div class="ticks">
+        - **Un registro per argomento, sotto git.** Rischi, decisioni, modifiche, azioni, team, capacità e budget hanno ciascuno un piccolo registro Markdown nel progetto. Ogni registro ha una sola skill custode, e ogni modifica viene verificata rispetto al suo formato.
+        - **Fatti dagli strumenti che usi già.** Le skill leggono issue tracker, code host, CI e release come li hai dichiarati, e ogni risultato indica le fonti che non è stato possibile leggere.
+        - **Documenti che partono dai registri.** Report di avanzamento, verbali, project charter, sprint plan e piani di rilascio nascono in bozza dai registri e dai fatti, pronti da rivedere invece che da scrivere da zero.
+        - **Numeri verificabili.** Metriche di flusso, previsioni, earned value e percorso critico vengono da script testati. Le previsioni sono percentili, mai una data unica.
+        - **Un secondo parere prima dell'invio.** Un revisore critico mette alla prova sui fatti i rischi alti, l'impatto delle modifiche, le stime e il project charter prima che tu li presenti.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <p class="eyebrow">Per chi è</p>
+
+  ## <a id="who-it-is-for" />Per project manager e team lead, nei progetti software e non solo.
+
+  <div class="cards two">
+    <div class="card">
+      ### <a id="any-way-of-working" />Qualunque modo di lavorare
+
+      Predittivo, Scrum, Kanban o ibrido: niente presuppone una metodologia o uno strumento. Le skill coprono i sette domini di performance della PMBOK Guide, ottava edizione, e seguono la Scrum Guide e la Kanban Guide dove si applicano.
+    </div>
+
+    <div class="card">
+      ### <a id="tuned-for-software" />Pensato per il software
+
+      Il vocabolario comprende codice, CI, release e incidenti, e le metriche includono le DORA quando gli strumenti lo permettono. Anche un progetto senza codice funziona: nessuna skill richiede uno strumento per il codice.
+    </div>
+
+    <div class="card">
+      ### <a id="in-your-language" />Nella tua lingua
+
+      Chiedi con parole tue, in qualunque lingua, e le skill rispondono in quella lingua. In italiano usano i termini di un glossario di project management condiviso.
+    </div>
+
+    <div class="card">
+      ### <a id="adapted-to-your-project" />Adattato al tuo progetto
+
+      Se il tuo progetto lavora in modo diverso, una skill di tailoring applica la modifica più leggera che basta, e i termini del tuo progetto hanno la precedenza.
+    </div>
+  </div>
+</div>
+
+<div class="feature">
+  <p class="eyebrow">Decidi tu</p>
+
+  ## <a id="you-stay-in-charge" />Il plugin propone. Tu decidi.
+
+  <div class="ticks">
+    - **Ogni scrittura ti viene mostrata prima.** Registri e documenti cambiano solo dopo che hai visto la modifica e l'hai approvata.
+    - **Nulla esce senza il tuo consenso.** Una skill scrive in un sistema esterno solo se hai dichiarato quello strumento scrivibile e hai confermato la modifica.
+    - **Fatti di consegna, mai giudizi sulle persone.** Nessun registro contiene dati personali sensibili o valutazioni delle persone.
+  </div>
+</div>
+
+<div class="feature">
+  <p class="eyebrow">Inizia</p>
+
+  ## <a id="get-started" />Operativo in tre passi.
+
+  <div class="steps">
+    1. ### <a id="install" />Installa
+       Aggiungi il marketplace e installa il plugin in Claude Code.
+       ```text
+       /plugin install pm-skills@mrbogomips
+       ```
+    2. ### <a id="set-up-the-project" />Configura il progetto
+       La skill di configurazione propone il registro di progetto e il registro degli strumenti a partire da quello che trova, e li scrive quando sei d'accordo.
+       ```text
+       /pm-skills:project-setup
+       ```
+    3. ### <a id="ask-in-your-own-words" />Chiedi con parole tue
+       Usa le skill come chiederesti a un collega: aggiungi un rischio, scrivi il verbale, pianifica il prossimo sprint.
+       ```text
+       report di avanzamento di questa settimana
+       ```
+  </div>
+
+  <div class="cta-band">
+    <div>
+      ## <a id="the-details" />I dettagli sono nel repository.
+
+      Il README elenca ogni componente e i suoi requisiti, e DESIGN.md spiega i principi e i pattern delle skill. La guida utente tratta i registri, le cartelle di progetto e le attività ricorrenti. Ogni skill ha qui una sua pagina, ricavata dal suo README e disponibile in inglese.
+    </div>
+
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://github.com/MrBogomips/pm-skills/blob/main/README.md">README</a>
+      <a class="btn btn-ghost" href="https://github.com/MrBogomips/pm-skills/blob/main/DESIGN.md">DESIGN.md</a>
+      <a class="btn btn-ghost" href="https://github.com/MrBogomips/pm-skills/blob/main/docs/index.md">Guida utente (in inglese)</a>
+    </div>
+  </div>
+</div>

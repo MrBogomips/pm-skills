@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { checkCatalog, describe, rewriteLinks, sections, skillPage, skillsIndexPage, startPage, START_SECTIONS } from "./prepare.mjs";
+
+test("describe drops the audience prefix and keeps a short summary whole", () => {
+  const s = "For project managers - records decisions in DECISIONS.md and answers what was decided, when and why, with the alternatives.";
+  assert.equal(describe(s, "x"), "Records decisions in DECISIONS.md and answers what was decided, when and why, with the alternatives.");
+});
+
+test("describe keeps whole clauses up to 160 characters", () => {
+  const s =
+    "For project managers - three-point (PERT) and analogous estimates of effort and cost, every number from a script, cost from the rates per role in BUDGET.md, and high-stakes estimates challenged before they go out.";
+  const d = describe(s, "x");
+  assert.equal(d, "Three-point (PERT) and analogous estimates of effort and cost, every number from a script, cost from the rates per role in BUDGET.md.");
+  assert.ok(d.length <= 160);
+});
+
+test("describe fails when no description of 70 to 160 characters can be made", () => {
+  assert.throws(() => describe("For project managers - too short.", "skills/x/README.md"), /skills\/x\/README\.md: cannot make a description/);
+});
+
+test("rewriteLinks sends files to GitHub and skill READMEs to their pages, leaving code alone", () => {
+  const md = [
+    "See [risks](../../shared/registers/risks.md#rules), [all](../../shared/registers/) and [coach](../pm-coach/README.md).",
+    "Keep [web](https://example.com/x) and [here](#usage). In code: `[a](../b.md)`.",
+    "```text",
+    "[x](../../y.md)",
+    "```",
+  ].join("\n");
+  const out = rewriteLinks(md, "skills/risk-register");
+  assert.match(out, /\(https:\/\/github\.com\/MrBogomips\/pm-skills\/blob\/main\/shared\/registers\/risks\.md#rules\)/);
+  assert.match(out, /\(https:\/\/github\.com\/MrBogomips\/pm-skills\/tree\/main\/shared\/registers\/\)/);
+  assert.match(out, /\[coach\]\(\/pm-skills\/skills\/pm-coach\/\)/);
+  assert.match(out, /\(https:\/\/example\.com\/x\)/);
+  assert.match(out, /\(#usage\)/);
+  assert.match(out, /`\[a\]\(\.\.\/b\.md\)`/);
+  assert.match(out, /\[x\]\(\.\.\/\.\.\/y\.md\)/);
+});
+
+test("rewriteLinks resolves links from the repository root", () => {
+  assert.equal(rewriteLinks("[s](skills/estimate/README.md) [g](docs/index.md)", ""), "[s](/pm-skills/skills/estimate/) [g](https://github.com/MrBogomips/pm-skills/blob/main/docs/index.md)");
+});
+
+test("rewriteLinks refuses a link that leaves the repository", () => {
+  assert.throws(() => rewriteLinks("[x](../../../etc.md)", "skills/a"), /leaves the repository/);
+});
+
+const README = `---
+summary: For project managers - keeps RISKS.md, the register of threats and opportunities with their assessment, response and owner.
+---
+
+# risk-register
+
+Keeps \`RISKS.md\`.
+
+## Why
+
+Because.
+`;
+
+test("skillPage writes front matter, drops the README title and keeps the body", () => {
+  const page = skillPage("risk-register", README, new Date("2026-11-20T10:00:00+01:00"));
+  assert.match(page, /^---\ntitle: "The risk-register skill"\n/);
+  assert.match(page, /\ndescription: "Keeps RISKS\.md, the register of threats and opportunities with their assessment, response and owner\."\n/);
+  assert.match(page, /\neditUrl: "https:\/\/github\.com\/MrBogomips\/pm-skills\/edit\/main\/skills\/risk-register\/README\.md"\n/);
+  assert.match(page, /\nlastUpdated: 2026-11-20T09:00:00\.000Z\n/);
+  assert.doesNotMatch(page, /^# risk-register/m);
+  assert.match(page, /## Why\n\nBecause\./);
+});
+
+test("skillPage leaves lastUpdated out when git gives no date", () => {
+  assert.doesNotMatch(skillPage("risk-register", README, undefined), /lastUpdated/);
+});
+
+test("skillPage fails without a summary", () => {
+  assert.throws(() => skillPage("x", "# x\n\nBody\n", undefined), /skills\/x\/README\.md: no summary/);
+});
+
+test("sections splits on level-2 headings only", () => {
+  const s = sections("# T\n\n## A\n\none\n\n### Sub\n\ntwo\n\n## B\n\nthree\n");
+  assert.deepEqual([...s.keys()], ["A", "B"]);
+  assert.equal(s.get("A"), "one\n\n### Sub\n\ntwo");
+});
+
+test("startPage takes the install and use sections in order and fails on a missing one", () => {
+  const readme = `# p\n\n## Limitations\n\nL\n\n## Installation\n\nI\n\n## Hooks\n\nH\n\n## Quick start\n\nQ [g](docs/index.md)\n\n## Requirements\n\nR\n\n## License\n\nMIT\n`;
+  const page = startPage(readme, undefined);
+  const order = START_SECTIONS.map((s) => page.indexOf(`## ${s}\n`));
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  assert.doesNotMatch(page, /License/);
+  assert.match(page, /blob\/main\/docs\/index\.md/);
+  assert.throws(() => startPage("# p\n\n## Installation\n\nI\n", undefined), /no '## Quick start' section/);
+});
+
+test("checkCatalog names skills missing on either side", () => {
+  assert.doesNotThrow(() => checkCatalog(["a", "b"], ["b", "a"]));
+  assert.throws(() => checkCatalog(["a", "c"], ["a", "b"]), /README\.md lists c.*skills\/b is missing/);
+});
+
+test("skillsIndexPage keeps the components section with links to the skill pages", () => {
+  const readme = "# p\n\n## Included components\n\n| Skill | Domain |\n|---|---|\n| [`estimate`](skills/estimate/README.md) | Finance |\n\nSee the [guide](docs/index.md).\n\n## Agents\n\n- a\n";
+  const page = skillsIndexPage(readme, undefined);
+  assert.match(page, /\[`estimate`\]\(\/pm-skills\/skills\/estimate\/\)/);
+  assert.match(page, /blob\/main\/docs\/index\.md/);
+  assert.doesNotMatch(page, /## Agents/);
+  assert.throws(() => skillsIndexPage("# p\n", undefined), /Included components/);
+});
