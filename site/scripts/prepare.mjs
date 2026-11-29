@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseComponents } from "../src/lib/catalog.mjs";
+import { fencedLines, fencedRuns } from "../src/lib/markdown.mjs";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = resolve(site, "..");
@@ -32,8 +33,11 @@ export const START_FRONT = Object.freeze({
     "Install pm-skills from the mrbogomips marketplace, set up a project's registers and start using the skills in your own words.",
 });
 
-/** Splits a Markdown file into its front matter fields (flat `key: value` lines) and its body. */
-export function splitFrontMatter(markdown) {
+/**
+ * Splits a Markdown file into its front matter fields (flat `key: value` lines, plain scalars only)
+ * and its body. A quoted or block scalar fails, naming the key, rather than being read raw.
+ */
+export function splitFrontMatter(markdown, where = "front matter") {
   const text = markdown.replace(/\r\n/g, "\n");
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) return { fields: {}, body: text };
@@ -42,7 +46,11 @@ export function splitFrontMatter(markdown) {
       .split("\n")
       .map((l) => /^([A-Za-z][\w-]*):\s*(.*)$/.exec(l))
       .filter(Boolean)
-      .map(([, k, v]) => [k, v.trim()]),
+      .map(([, k, v]) => {
+        const value = v.trim();
+        if (/^["'>|]/.test(value)) throw new Error(`${where}: ${k}: write it as a plain YAML scalar, not quoted or folded`);
+        return [k, value];
+      }),
   );
   return { fields, body: text.slice(m[0].length) };
 }
@@ -90,8 +98,9 @@ export function rewriteLinks(markdown, fromDir) {
     return `${REPO_URL}/${kind}/main/${clean}${path.endsWith("/") && clean ? "/" : ""}${anchor}`;
   };
   const outside = (text) => text.replace(/\]\(([^)\s]+)\)/g, (_, t) => `](${rewrite(t)})`).replace(/</g, "&lt;");
-  const parts = markdown.split(/(^```[^\n]*\n[\s\S]*?^```[ \t]*$)/m);
-  return parts.map((part, i) => (i % 2 === 1 ? part : mapOutsideCodeSpans(part, outside))).join("");
+  return fencedRuns(markdown)
+    .map((run) => (run.code ? run.text : mapOutsideCodeSpans(run.text, outside)))
+    .join("\n");
 }
 
 /** A code span: a run of backticks, up to the next run of the same length, on one line. */
@@ -110,9 +119,10 @@ export function mapOutsideCodeSpans(text, fn) {
 
 /** The body of a README: the front matter and the `# title` line dropped (the page's title is its h1). */
 export function bodyOf(markdown, where) {
-  const { fields, body } = splitFrontMatter(markdown);
+  const { fields, body } = splitFrontMatter(markdown, where);
   const lines = body.split("\n");
-  const at = lines.findIndex((l) => /^# /.test(l));
+  const fenced = fencedLines(lines);
+  const at = lines.findIndex((l, i) => !fenced[i] && /^# /.test(l));
   if (at < 0) throw new Error(`${where}: no '# ' title`);
   return { fields, body: lines.slice(at + 1).join("\n").trim() };
 }
@@ -142,14 +152,20 @@ export function skillPage(name, readme, lastUpdated) {
   return `${front}\n${rewriteLinks(body, `skills/${name}`)}\n`;
 }
 
-/** The `## ` sections of a Markdown text: heading → text up to the next `## ` heading. */
-export function sections(markdown) {
+/**
+ * The `## ` sections of a Markdown text: heading → text up to the next `## ` heading. Headings inside
+ * fenced code do not count; a heading that appears twice fails, naming it.
+ */
+export function sections(markdown, where = "README.md") {
   const out = new Map();
   let current = null;
-  for (const line of markdown.replace(/\r\n/g, "\n").split("\n")) {
-    const h = /^## (.+?)\s*$/.exec(line);
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const fenced = fencedLines(lines);
+  for (const [i, line] of lines.entries()) {
+    const h = fenced[i] ? null : /^## (.+?)\s*$/.exec(line);
     if (h) {
       current = h[1];
+      if (out.has(current)) throw new Error(`${where}: two '## ${current}' sections`);
       out.set(current, []);
     } else if (current) {
       out.get(current).push(line);

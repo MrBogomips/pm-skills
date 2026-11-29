@@ -114,3 +114,23 @@ test("mapOutsideCodeSpans leaves single and double backtick spans alone", () => 
   const up = (t) => t.toUpperCase();
   assert.equal(mapOutsideCodeSpans("a `b` c `` d `<e>` f `` g", up), "A `b` C `` d `<e>` f `` G");
 });
+
+test("sections ignores headings in fenced code, of any fence, and refuses a duplicate", () => {
+  const s = sections("## Installation\n\n```sh\n## a shell comment\n```\n\n~~~\n## also code\n~~~\n\nafter\n\n## Quick start\n\nq\n");
+  assert.deepEqual([...s.keys()], ["Installation", "Quick start"]);
+  assert.match(s.get("Installation"), /after$/);
+  assert.throws(() => sections("## A\n\n## A\n"), /two '## A' sections/);
+});
+
+test("rewriteLinks leaves tilde and long backtick fences alone", () => {
+  const md = "~~~\n[x](../a/README.md) <i>\n~~~\n````md\n[y](../b/README.md)\n````\n[z](../c/README.md)";
+  const out = rewriteLinks(md, "skills/s");
+  assert.match(out, /\[x\]\(\.\.\/a\/README\.md\) <i>/);
+  assert.match(out, /\[y\]\(\.\.\/b\/README\.md\)/);
+  assert.match(out, /\[z\]\(\/pm-skills\/skills\/c\/\)/);
+});
+
+test("a quoted or folded summary fails instead of being read raw", () => {
+  assert.throws(() => skillPage("x", '---\nsummary: "For project managers - quoted."\n---\n\n# x\n', undefined), /summary: write it as a plain YAML scalar/);
+  assert.throws(() => skillPage("x", "---\nsummary: >-\n  folded\n---\n\n# x\n", undefined), /plain YAML scalar/);
+});

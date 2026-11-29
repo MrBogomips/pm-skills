@@ -51,3 +51,10 @@ test("groupByDomain puts each skill under its first domain, in the domains' orde
 test("every domain has an Italian label", () => {
   for (const d of DOMAINS) assert.ok(d.it && d.en, d.key);
 });
+
+test("parseComponents ignores rows in fenced code and refuses a skill listed twice", () => {
+  const fenced = README.replace("Every register has one keeper skill.", "```md\n| [`ghost`](skills/ghost/README.md) | Risk | x |\n```\n");
+  assert.ok(!parseComponents(fenced).some((c) => c.name === "ghost"));
+  const twice = README.replace("| [`pm-coach`]", "| [`risk-register`](skills/risk-register/README.md) | Scope | Again. |\n| [`pm-coach`]");
+  assert.throws(() => parseComponents(twice), /risk-register is listed twice/);
+});

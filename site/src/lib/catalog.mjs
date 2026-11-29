@@ -3,6 +3,8 @@
 // skill pages both come from here. A missing table, an unknown domain or a malformed row fails the
 // build and names it.
 
+import { fencedLines } from "./markdown.mjs";
+
 /**
  * The performance domains of the PMBOK Guide, Eighth Edition, in the README's order, then the skills
  * that serve them all. Italian labels follow shared/glossary/it.md where it names the concept.
@@ -20,18 +22,24 @@ export const DOMAINS = Object.freeze([
 
 const KNOWN = new Set(DOMAINS.map((d) => d.key));
 
-/** The rows of the README's components table: `{ name, domains }`, in README order. */
+/**
+ * The rows of the README's components table: `{ name, domains }`, in README order. Rows inside fenced
+ * code do not count; a skill listed twice fails, naming it.
+ */
 export function parseComponents(readme) {
   const lines = readme.replace(/\r\n/g, "\n").split("\n");
-  const at = lines.findIndex((l) => /^## Included components\s*$/.test(l));
+  const fenced = fencedLines(lines);
+  const at = lines.findIndex((l, i) => !fenced[i] && /^## Included components\s*$/.test(l));
   if (at < 0) throw new Error("README.md: no '## Included components' section");
   const rows = [];
-  for (const line of lines.slice(at + 1)) {
-    if (/^## /.test(line)) break;
-    const m = /^\|\s*\[`([a-z0-9-]+)`\]\(skills\/\1\/README\.md\)\s*\|([^|]+)\|/.exec(line);
+  for (let i = at + 1; i < lines.length; i++) {
+    if (fenced[i]) continue;
+    if (/^## /.test(lines[i])) break;
+    const m = /^\|\s*\[`([a-z0-9-]+)`\]\(skills\/\1\/README\.md\)\s*\|([^|]+)\|/.exec(lines[i]);
     if (!m) continue;
     const domains = m[2].split(",").map((d) => d.trim());
     for (const d of domains) if (!KNOWN.has(d)) throw new Error(`README.md: ${m[1]}: unknown domain "${d}"`);
+    if (rows.some((r) => r.name === m[1])) throw new Error(`README.md: ${m[1]} is listed twice in the components table`);
     rows.push({ name: m[1], domains });
   }
   if (rows.length === 0) throw new Error("README.md: the 'Included components' table lists no skill");

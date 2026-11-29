@@ -61,6 +61,7 @@ them as untranslated pages, with a notice and `noindex`.
 | `astro.config.mjs` | One call to the harness's `defineSiteConfig`: title, sidebar, edit link, styles |
 | `src/content/docs/` | Hand-written pages: the home page and the agent pages, English at the root and Italian under `it/` |
 | `src/lib/catalog.mjs` | Reading the skills and their domains from `README.md`, with the domains' Italian labels |
+| `src/lib/markdown.mjs` | Telling fenced code from text, so that headings, rows and links in examples are left alone |
 | `src/styles/site.css` | The home page's sections, cards, lists and steps, on the harness's tokens |
 | `scripts/prepare.mjs` | Writes the generated pages before each build |
 | `check.mjs` | The source check |
