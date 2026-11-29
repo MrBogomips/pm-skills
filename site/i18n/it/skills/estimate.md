@@ -1,0 +1,58 @@
+---
+source: "skills/estimate/README.md"
+sourceHash: "4dbc4694372ce891"
+title: "Guida alla skill estimate"
+description: "Stime di effort e costo a tre punti (PERT) e per analogia, con ogni numero calcolato da uno script e i costi ricavati dalle tariffe per ruolo in BUDGET.md."
+---
+
+Trasforma gli intervalli forniti dal team e il lavoro già svolto nel progetto in stime di effort e costo: medie PERT e livelli di confidenza per singola voce e in totale, analogie con lavori precedenti comparabili e costi calcolati in base alle tariffe per ruolo nel registro del budget. Mostra la stima con le relative ipotesi e la scrive nello strumento per i work item o in una richiesta di modifica solo se lo chiedi.
+
+## Perché
+
+Un singolo numero pronunciato in riunione diventa un impegno. Questa skill mantiene l'intervallo associato a ogni cifra, indica a quale livello di confidenza corrisponde un totale e calcola tutto con uno script, così nessuno deve fare i conti a mente. Quando la stima è destinata al cliente o a una richiesta di modifica, prima la esamina il revisore critico per individuare eccessi di ottimismo, lavoro mancante e ipotesi non dichiarate.
+
+## Casi d'uso
+
+### Stima a tre punti di una funzionalità
+
+**Contesto:** Il team fornisce gli intervalli per le cinque story della funzionalità di pagamento.
+
+**Azione:** Chiedi "stima a tre punti di queste cinque story" indicando gli intervalli.
+
+**Risultato:** La media PERT e la deviazione standard per ogni story, il totale al 50, 85 e 95%, la nota che segnala l'uso di un'approssimazione normale per i totali e le ipotesi alla base.
+
+### Preventivo per una modifica richiesta dal cliente
+
+**Contesto:** Acme Corp chiede una funzionalità di esportazione; `BUDGET.md` contiene le tariffe per ruolo.
+
+**Azione:** Chiedi "quanto costa la funzionalità di esportazione? Serve per un preventivo al cliente".
+
+**Risultato:** Gli intervalli di effort, il costo per ruolo al livello di confidenza raccomandato per un preventivo, i rilievi del revisore recepiti o elencati come punti aperti e il suggerimento di formalizzare la modifica con `/pm-skills:change-request`.
+
+### Stima per analogia basata su lavori precedenti
+
+**Contesto:** Lo strumento per i work item contiene un'integrazione simile completata tre mesi fa.
+
+**Azione:** Chiedi "stima la nuova integrazione sulla base dell'ultima".
+
+**Risultato:** Il work item precedente, il relativo effort effettivo e le differenze rispetto al nuovo lavoro, con gli intervalli proposti, che puoi accettare o modificare prima che lo script calcoli i totali.
+
+## Utilizzo
+
+Chiedi con parole tue ("quanto effort richiede", "quanto costa") oppure esegui `/pm-skills:estimate`.
+
+## Input e output
+
+- Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), la sezione `estimate` di `TAILORING.md`, il registro del budget (tariffe per ruolo), il registro del team (ruoli) e gli strumenti per i work item e per i costi elencati in `TOOLS.md`.
+- Non scrive nulla nel progetto. Gli input provvisori per lo script restano nello spazio temporaneo della sessione.
+- Scrive le stime solo in uno strumento per i work item dichiarato con Mode `write`, dopo che hai confermato l'elenco dettagliato.
+
+## Requisiti
+
+Servono Python 3 per gli script condivisi, un registro di progetto (`/pm-skills:project-setup`) e, per i costi, un registro del budget (`/pm-skills:budget-tracker`); senza tariffe la skill fornisce solo l'effort.
+
+## Limitazioni
+
+- I totali al 50, 85 e 95% usano un'approssimazione normale che presuppone elementi indipendenti.
+- Il costo riguarda il lavoro per ruolo; altri costi sono inclusi solo se li fornisci. Nessun costo individuale, in nessun caso.
+- La skill non salva le stime; registrale in una richiesta di modifica o nello strumento per i work item.

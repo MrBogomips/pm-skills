@@ -84,9 +84,8 @@ test("the translated page has the translation's title and description, Italian l
   assert.match(out, /## Perché/);
 });
 
-test("fitDescription keeps whole clauses within 160 characters", () => {
-  const long = "Gestisce RISKS.md, il registro di minacce e opportunità con relativa valutazione, risposta, owner e data di revisione, e lo revisiona sulla base dei fatti del progetto.";
-  const d = fitDescription(long);
-  assert.equal(d, "Gestisce RISKS.md, il registro di minacce e opportunità con relativa valutazione, risposta, owner e data di revisione.");
-  assert.equal(fitDescription("Breve, ma intera."), "Breve, ma intera.");
+test("fitDescription normalizes a description without cutting it", () => {
+  assert.equal(fitDescription("  Breve,\n ma intera "), "Breve, ma intera.");
+  const long = "x".repeat(170);
+  assert.equal(fitDescription(long), `${long}.`);
 });

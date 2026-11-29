@@ -85,8 +85,8 @@ node scripts/i18n.mjs import ../.scratch/en     # writes i18n/it/, with the hash
 ```
 
 Translations use the terms of `shared/glossary/it.md`. Code, commands, file names and the names of skills,
-registers and fields stay in English; the examples of what a user asks are translated. Import shortens a
-description to whole clauses to fit 70-160 characters, and the Italian titles are fixed by `scripts/i18n.mjs`
+registers and fields stay in English; the examples of what a user asks are translated. Import refuses a
+description outside 70-160 characters rather than cutting it, and the Italian titles are fixed by `scripts/i18n.mjs`
 so that every full title stays within 30-60 characters.
 
 ## Layout

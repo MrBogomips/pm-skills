@@ -11,8 +11,8 @@
 //
 // An exported file holds the description as its first paragraph, then the body; its `.json` sidecar
 // keeps the page id, the source, the hash and the title. Import reads the translated file under the
-// same name in <dir>/out, shortens its description to whole clauses as the English one is, and refuses
-// one whose description or title the gates would still reject.
+// same name in <dir>/out and refuses one whose description or title the gates would reject: the
+// description is never shortened by cutting it, which could break an enumeration.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -83,19 +83,12 @@ export function metadataProblems({ title, description }) {
 }
 
 /**
- * A translated description that fits the gates: whole clauses (split at ", ") kept while the text,
- * with its final full stop, stays within the maximum length, as prepare.mjs does for the English one.
+ * A translated description as the page uses it: one line, ending with a full stop. It is never
+ * shortened here: cutting at a comma can break an enumeration, so a description the gates would reject
+ * is refused at import and condensed by whoever translates it.
  */
 export function fitDescription(text) {
-  const clean = text.trim().replace(/\.$/, "");
-  if (clean.length + 1 <= DESCRIPTION_LENGTH.max) return `${clean}.`;
-  const [first, ...clauses] = clean.split(", ");
-  let result = first;
-  for (const c of clauses) {
-    if (`${result}, ${c}`.length + 1 > DESCRIPTION_LENGTH.max) break;
-    result = `${result}, ${c}`;
-  }
-  return `${result.replace(/[,;:]$/, "")}.`;
+  return `${text.trim().replace(/\s+/g, " ").replace(/\.$/, "")}.`;
 }
 
 export function renderTranslation({ source, sourceHash, title, description, body }) {
