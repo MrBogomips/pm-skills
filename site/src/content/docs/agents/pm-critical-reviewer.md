@@ -1,14 +1,23 @@
 ---
 title: "The pm-critical-reviewer agent"
-description: "Reviews project plans, estimates, and deliverables and ranks findings by severity using the evidence supplied."
+description: "Reviews project plans, estimates and deliverables using the supplied evidence and ranks findings by severity."
 ---
 
-The `pm-critical-reviewer` agent tests whether a draft is supported by the evidence and gives its intended readers enough to decide or act. It returns findings ranked by severity, each tied to a passage or fact and accompanied by a question or a concrete fix.
+The `pm-critical-reviewer` agent tests whether a draft is supported by the evidence and gives its intended readers enough to decide or act. It returns findings ranked by severity, separating what should not go out as it is from what a reader is likely to challenge and what is minor. Each finding is tied to a passage or fact and paired with a question or a concrete fix. The agent also records what holds up under review and which facts it would need to resolve open points.
 
-[`risk-register`](/pm-skills/skills/risk-register/) calls it to test responses to high risks. [`change-request`](/pm-skills/skills/change-request/) calls it for every impact analysis, and [`estimate`](/pm-skills/skills/estimate/) uses it before an estimate goes to a client or into a change request. [`project-charter`](/pm-skills/skills/project-charter/) calls it on the draft charter, and [`phase-gate-review`](/pm-skills/skills/phase-gate-review/) uses it before decision-makers see a draft gate assessment. [`status-report`](/pm-skills/skills/status-report/) calls it for reports intended for a steering committee or a client.
+Six skills call the agent:
 
-The agent runs on `opus` by default because the review requires weighing claims against evidence, spotting omissions, and judging whether a proposed response fits the risk. Its findings separate what should not go out as it is from what a reader is likely to challenge and what is minor. It also records what holds up under review and which facts it would need to resolve open points.
+| Skill | What the agent reviews |
+| --- | --- |
+| [`risk-register`](/pm-skills/skills/risk-register/) | Responses to high risks |
+| [`change-request`](/pm-skills/skills/change-request/) | Every impact analysis |
+| [`estimate`](/pm-skills/skills/estimate/) | An estimate before it goes to a client or into a change request |
+| [`project-charter`](/pm-skills/skills/project-charter/) | The draft charter |
+| [`phase-gate-review`](/pm-skills/skills/phase-gate-review/) | A draft gate assessment before decision-makers see it |
+| [`status-report`](/pm-skills/skills/status-report/) | Reports intended for a steering committee or a client |
 
-The review is read-only and limited to the supplied material. The agent never queries project tools, rewrites the draft, judges anyone’s performance, competence, or conduct, or treats a guess as a fact.
+The agent runs on `opus` by default because the review requires weighing claims against evidence, spotting omissions and judging whether a proposed response fits the risk.
+
+The review is read-only and limited to the supplied material. The agent never queries project tools, rewrites the draft or treats a guess as a fact, and it never judges anyone's performance, competence or conduct.
 
 Read the agent definition in [agents/pm-critical-reviewer.md](https://github.com/MrBogomips/pm-skills/blob/main/agents/pm-critical-reviewer.md).
