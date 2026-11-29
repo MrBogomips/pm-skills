@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkCatalog, describe, rewriteLinks, sections, skillPage, skillsIndexPage, startPage, START_SECTIONS } from "./prepare.mjs";
+import { checkCatalog, mapOutsideCodeSpans, describe, rewriteLinks, sections, skillPage, skillsIndexPage, startPage, START_SECTIONS } from "./prepare.mjs";
 
 test("describe drops the audience prefix and keeps a short summary whole", () => {
   const s = "For project managers - records decisions in DECISIONS.md and answers what was decided, when and why, with the alternatives.";
@@ -104,4 +104,13 @@ test("skillsIndexPage keeps the components section with links to the skill pages
   assert.match(page, /blob\/main\/docs\/index\.md/);
   assert.doesNotMatch(page, /## Agents/);
   assert.throws(() => skillsIndexPage("# p\n", undefined), /Included components/);
+});
+
+test("rewriteLinks escapes a stray tag outside code and keeps it inside code", () => {
+  assert.equal(rewriteLinks("a `x` <path> `<b>`", "skills/a"), "a `x` &lt;path> `<b>`");
+});
+
+test("mapOutsideCodeSpans leaves single and double backtick spans alone", () => {
+  const up = (t) => t.toUpperCase();
+  assert.equal(mapOutsideCodeSpans("a `b` c `` d `<e>` f `` g", up), "A `b` C `` d `<e>` f `` G");
 });

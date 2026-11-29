@@ -74,7 +74,8 @@ export function describe(summary, where) {
 /**
  * Rewrites the relative links of a Markdown text written at `fromDir` (repository-relative): a link
  * to a skill's README goes to its site page, any other file to the repository on GitHub. Absolute
- * links, anchors and the text of code fences and code spans are left alone.
+ * links, anchors and the text of code fences and code spans are left alone. A `<` outside code is
+ * escaped: the READMEs hold no HTML, and a stray tag (GitHub drops it) would break the page.
  */
 export function rewriteLinks(markdown, fromDir) {
   const rewrite = (target) => {
@@ -88,17 +89,23 @@ export function rewriteLinks(markdown, fromDir) {
     const clean = resolved === "." ? "" : resolved.replace(/\/$/, "");
     return `${REPO_URL}/${kind}/main/${clean}${path.endsWith("/") && clean ? "/" : ""}${anchor}`;
   };
+  const outside = (text) => text.replace(/\]\(([^)\s]+)\)/g, (_, t) => `](${rewrite(t)})`).replace(/</g, "&lt;");
   const parts = markdown.split(/(^```[^\n]*\n[\s\S]*?^```[ \t]*$)/m);
-  return parts
-    .map((part, i) =>
-      i % 2 === 1
-        ? part
-        : part
-            .split(/(`[^`\n]*`)/)
-            .map((seg, j) => (j % 2 === 1 ? seg : seg.replace(/\]\(([^)\s]+)\)/g, (_, t) => `](${rewrite(t)})`)))
-            .join(""),
-    )
-    .join("");
+  return parts.map((part, i) => (i % 2 === 1 ? part : mapOutsideCodeSpans(part, outside))).join("");
+}
+
+/** A code span: a run of backticks, up to the next run of the same length, on one line. */
+const CODE_SPAN = /(`+)[^\n]*?(?<!`)\1(?!`)/g;
+
+/** Applies `fn` to the text between code spans, leaving the spans as they are. */
+export function mapOutsideCodeSpans(text, fn) {
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(CODE_SPAN)) {
+    out += fn(text.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + fn(text.slice(last));
 }
 
 /** The body of a README: the front matter and the `# title` line dropped (the page's title is its h1). */
