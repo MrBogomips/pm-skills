@@ -21,6 +21,7 @@ const skillGroups = groupByDomain(parseComponents(readme)).map((g) => ({
 }));
 
 export default defineSiteConfig("pm-skills", {
+  zoomImages: true,
   valueProposition: {
     en: "project management skills for Claude Code",
     it: "skill di project management per Claude Code",
