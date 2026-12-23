@@ -57,7 +57,7 @@ Kept by: `project-setup`. Only this skill writes the register; any other skill h
 | `file` | a path relative to the project root; office files are read with the session's document conversion | `file:plan/acme-schedule.xlsx` |
 | `skill` | a skill available in the session | `skill:acme-docx` |
 | `script` | a script, with its path relative to the project root | `script:tools/render.sh` |
-| `artifact` | an artifact renderer of the `pm-artifacts` plugin | `artifact:status-dashboard` |
+| `artifact` | an artifact renderer of the `artifacts` plugin | `artifact:status-dashboard` |
 
 ## Rules
 

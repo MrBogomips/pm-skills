@@ -113,7 +113,7 @@ knowledge, the skill names what matters instead of presuming it: for example the
 A skill never invokes another skill, with one exception: the handoff to the keeper of a register (below). Skills share
 registers and agents, and may suggest another skill to the user ("set up the project first:
 `/pm-skills:project-setup`"). Artifacts (visual, interactive pages for project managers)
-are built in the sibling `pm-artifacts` repository and plugin; see [Publishing and artifacts](#publishing-and-artifacts).
+are built in the `artifacts` repository and plugin; see [Publishing and artifacts](#publishing-and-artifacts).
 A skill may suggest one, never depend on it.
 
 ### One register, one keeper
@@ -268,7 +268,7 @@ a document type to a format. `publish-deliverable` picks the renderer for the ty
 it proposes one to reuse (see [Tailoring](#tailoring)) and offers to add it to the register. Its output
 goes where the project's Working documents section says.
 
-No artifact code lives in this repository. Artifacts are built in `pm-artifacts`, which holds their backlog, their
+No artifact code lives in this repository. Artifacts are built in `artifacts`, which holds their backlog, their
 models and the skills that turn the plugin's Markdown and registers into those models. Here an artifact is only a
 renderer, `artifact:<type>`.
 

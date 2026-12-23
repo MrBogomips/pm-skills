@@ -52,7 +52,7 @@ Ask in your own words ("export to Word", "make a PDF", "publish the document") o
 ## Requirements
 
 A renderer reachable in the session: a skill, an MCP server, a CLI such as pandoc, a script, or an artifact renderer
-of the `pm-artifacts` plugin. A tools register is recommended (`/pm-skills:project-setup`).
+of the `artifacts` plugin. A tools register is recommended (`/pm-skills:project-setup`).
 
 ## Limitations
 
