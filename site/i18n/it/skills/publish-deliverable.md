@@ -43,7 +43,7 @@ Chiedi con parole tue ("esporta in Word", "crea un PDF", "pubblica il documento"
 
 ## Requisiti
 
-Serve un renderer accessibile nella sessione: una skill, un server MCP, una CLI come pandoc, uno script o un renderer di artefatti del plugin `pm-artifacts`. È consigliato un registro degli strumenti (`/pm-skills:project-setup`).
+Serve un renderer accessibile nella sessione: una skill, un server MCP, una CLI come pandoc, uno script o un renderer di artefatti del plugin `artifacts`. È consigliato un registro degli strumenti (`/pm-skills:project-setup`).
 
 ## Limitazioni
 

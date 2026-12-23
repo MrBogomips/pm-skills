@@ -34,7 +34,7 @@ it only where and when the user says. The Markdown stays the source; the output 
    1. a skill already available in the session, from the user or the organization, including existing templates;
    2. an MCP server or a CLI on the `PATH` (pandoc for docx or PDF, for example);
    3. a script of the project, the user or the organization;
-   4. for an artifact, an `artifact:<type>` renderer of the `pm-artifacts` plugin.
+   4. for an artifact, an `artifact:<type>` renderer of the `artifacts` plugin.
 
    Never build a new skill or script here; if nothing fits, suggest `/pm-skills:pm-tailoring` (planned) and stop.
    Prepare the `TOOLS.md` row for the chosen renderer (`| <name> | publish | <kind>:<target> | <type> → <format> | read |`,
