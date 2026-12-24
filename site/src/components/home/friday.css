@@ -1,0 +1,34 @@
+/* Friday: two papers, and the lines that come into them from the edges of the page. */
+.papers { display: grid; gap: var(--s-6) var(--s-7); align-items: start; }
+.papers__side { display: grid; gap: var(--s-6); }
+.paper { --pad: clamp(1.75rem, 3vw, 2.5rem); position: relative; background: var(--ground-3); border: 1px solid var(--rule); border-top: var(--l) solid var(--ink); padding: 1.5rem var(--pad) 1.75rem; }
+.paper header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1.5rem; }
+.paper header p { font-size: var(--fs-small); color: var(--ink-2); }
+.paper h3 { font-size: var(--fs-h3); }
+.paper--report > p { margin-top: .3rem; }
+.paper .paper__part { margin-top: 1.4rem; font-weight: 600; font-size: var(--fs-small); color: var(--ink-2); }
+.paper b { font-weight: 600; }
+.comes { position: relative; }
+.comes::before { content: ""; position: absolute; top: calc(.8em - var(--l) / 2); left: -100vw; right: calc(100% + .95rem); border-top: var(--l) solid var(--ink); }
+.comes::after { content: ""; position: absolute; top: calc(.8em - .45rem); left: -1.35rem; width: .9rem; height: .9rem; border-radius: 50%; border: 3px solid var(--ink); background: var(--ground-3); }
+.comes--not::before { border-top-style: dotted; border-color: var(--ink-3); }
+.comes--not::after { border-color: var(--ink-3); border-width: 2px; }
+.paper .comes { margin-top: .7rem; }
+.paper .comes--not { color: var(--ink-2); font-style: normal; }
+.comes--not .btn { margin-top: .6rem; margin-bottom: .2rem; }
+.paper--todo ul { margin-top: .6rem; }
+.paper--todo li { padding-block: .7rem; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.paper--todo li.comes { margin-top: 0; }
+.paper--todo li.comes::before, .paper--todo li.comes::after { margin-top: .7rem; }
+.todo__when { font-size: var(--fs-small); color: var(--ink-2); }
+.todo__when b { color: var(--ink); }
+.todo__id { font-size: var(--fs-fine); color: var(--ink-2); white-space: nowrap; }
+.tracker > p:first-child { font-weight: 500; margin-bottom: .4rem; }
+.tracker__says { margin-top: .7rem; color: var(--ink-2); min-height: 3.1em; }
+.friday__publish { margin-top: var(--s-6); max-width: 44rem; font-size: var(--fs-lead); line-height: 1.45; }
+@media (min-width: 64rem) {
+  .papers { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  /* The list is by the other edge, and its lines come from there. */
+  .paper--todo .comes::before { left: calc(100% + .95rem); right: -100vw; }
+  .paper--todo .comes::after { left: auto; right: -1.35rem; }
+}

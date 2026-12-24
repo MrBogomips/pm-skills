@@ -1,0 +1,37 @@
+/* The finder: what is asked, and the needs it leads to, one under the other along the line. */
+html:not(.js) .finder .js-only { display: none; }
+.finder__ask { display: grid; gap: .6rem; justify-items: start; }
+.finder__ask :is(label, p) { font-size: var(--fs-small); font-weight: 500; color: var(--ink-2); margin: 0; }
+.finder__ask input { width: 100%; max-width: 46rem; min-height: 3.75rem; padding: .5rem 1.6rem; border: 2px solid var(--ink); border-radius: var(--r-press); background: var(--ground-3); color: var(--ink); font: 400 clamp(1.05rem, .95rem + .6vw, 1.4rem)/1.3 var(--font-display); }
+.finder__ask input::placeholder { color: var(--ink-3); opacity: 1; }
+.finder__ask label + input { margin-bottom: .8rem; }
+.finder__areas { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 0; padding: 0; border: 0; min-width: 0; }
+.finder__areas input { position: absolute; opacity: 0; pointer-events: none; }
+.finder__areas label { position: relative; display: inline-flex; align-items: center; cursor: pointer; min-height: 2.375rem; padding: .3rem 1rem; border: 1px solid var(--rule-2); border-radius: var(--r-press); font-size: var(--fs-small); font-weight: 500; transition: background var(--t-press), color var(--t-press); }
+.finder__areas label:hover { background: var(--tint); }
+.finder__areas label:has(:checked) { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.finder__areas label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--signal); }
+.finder__says { margin: var(--s-6) 0 0; font-weight: 500; }
+.finder__list { position: relative; margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+.finder .need { position: relative; display: grid; gap: .5rem 2rem; margin: 0; padding: 1.15rem 0 1.35rem 2.5rem; }
+.finder .need, .need__case:not(.is-best) { display: none; }
+.finder:has([value="Governance"]:checked) .need[data-areas~="Governance"],
+.finder:has([value="Scope"]:checked) .need[data-areas~="Scope"],
+.finder:has([value="Schedule"]:checked) .need[data-areas~="Schedule"],
+.finder:has([value="Finance"]:checked) .need[data-areas~="Finance"],
+.finder:has([value="Stakeholders"]:checked) .need[data-areas~="Stakeholders"],
+.finder:has([value="Resources"]:checked) .need[data-areas~="Resources"],
+.finder:has([value="Risk"]:checked) .need[data-areas~="Risk"],
+.finder:has([value="All"]:checked) .need[data-areas~="All"],
+.finder.is-asking .need.is-found { display: grid; }
+.need::before { content: ""; position: absolute; left: .5rem; top: 0; bottom: 0; width: 4px; background: var(--ink); }
+.need::after { content: ""; position: absolute; left: calc(.5rem + 2px); top: 1.4rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--ground); border: 3px solid var(--ink); transform: translateX(-50%); }
+.need__cases { display: grid; gap: .8rem; }
+.need .need__title { margin: 0; color: var(--ink); font: 500 var(--fs-h3)/1.25 var(--font-display); letter-spacing: -.01em; }
+.need p:not(.need__title) { margin: .25rem 0 0; color: var(--ink-2); font-size: var(--fs-small); }
+.need__skill a { display: inline-block; margin-right: .75rem; color: var(--ink); font-size: var(--fs-body); }
+.need__skill b { font-weight: 600; }
+.need__skill span[data-does] { display: block; margin-top: .15rem; }
+.need code { font-size: .92em; overflow-wrap: anywhere; }
+@media (min-width: 56rem) { .home .need { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); } .home .need__skill { margin: 0; } }
+.need q { quotes: "“" "”"; }

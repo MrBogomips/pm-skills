@@ -4,10 +4,11 @@
 // - src/content/docs/skills/<name>.md, one page per skill, from skills/<name>/README.md: its summary
 //   becomes the page description, its body the page, its relative links point to the repository on
 //   GitHub or to the other skill pages, and its edit link to the README;
-// - src/content/docs/skills/index.md, the list of skills, from README.md's components table and the
-//   paragraphs that follow it;
+// - src/content/docs/skills/index.mdx, the list of skills: the finder, which leads from a need to a
+//   skill, then README.md's components table and the paragraphs that follow it;
 // - src/content/docs/start.md, the install and quick start page, from the sections of README.md that
-//   say how to install and use the plugin.
+//   say how to install and use the plugin;
+// - src/generated/skills.json, the plugin's version and, for the finder, the needs each skill answers.
 // Each page also gets its translation, from site/i18n/<lang>/ (scripts/i18n.mjs), while the translation
 // was made from the English text the page has now; otherwise the translated site shows the English page
 // as untranslated (Starlight's notice and noindex) and the run warns. A skill missing from README.md's
@@ -17,6 +18,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseComponents } from "../src/lib/catalog.mjs";
+import { skillsIn } from "../src/lib/skills.mjs";
 import { fencedLines, fencedRuns, mapOutsideCodeSpans } from "../src/lib/markdown.mjs";
 
 export { mapOutsideCodeSpans };
@@ -244,8 +246,25 @@ export function generatedPages(dir = repo) {
   ];
 }
 
-/** Where a generated page is written: `skills/<name>.md`, `skills/index.md`, `start.md`, under `it/` for Italian. */
-const pagePath = (lang, id) => join(site, "src/content/docs", lang === "en" ? "" : lang, `${id}.md`);
+const INDEX = "skills/index";
+
+/** Where a generated page is written: `skills/<name>.md`, `skills/index.mdx`, `start.md`, under `it/` for Italian. */
+const pagePath = (lang, id) => join(site, "src/content/docs", lang === "en" ? "" : lang, `${id}.${id === INDEX ? "mdx" : "md"}`);
+
+/** The list of skills with the finder above it. MDX reads a brace outside code as an expression: it is escaped. */
+export function withFinder(markdown, lang) {
+  const end = markdown.indexOf("\n---\n", 4) + 5;
+  const braces = (text) => text.replace(/[{}]/g, (brace) => (brace === "{" ? "&#123;" : "&#125;"));
+  const body = fencedRuns(markdown.slice(end)).map((run) => (run.code ? run.text : mapOutsideCodeSpans(run.text, braces))).join("\n");
+  const up = "../".repeat(lang === "en" ? 3 : 4);
+  return `${markdown.slice(0, end)}\nimport Finder from "${up}components/finder/Finder.astro";\n\n<Finder lang="${lang}" />\n${body}`;
+}
+
+function writePage(lang, id, markdown) {
+  const path = pagePath(lang, id);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, id === INDEX ? withFinder(markdown, lang) : markdown);
+}
 
 function main() {
   const pages = generatedPages();
@@ -255,18 +274,16 @@ function main() {
     rmSync(join(root, "skills"), { recursive: true, force: true });
     rmSync(join(root, "start.md"), { force: true });
   }
-  for (const page of pages) {
-    const path = pagePath("en", page.id);
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, renderPage(page, lastCommitDate(page.source)));
-  }
+  for (const page of pages) writePage("en", page.id, renderPage(page, lastCommitDate(page.source)));
   const status = statusOf(pages);
   for (const s of status.filter((x) => x.state === "fresh")) {
-    const path = pagePath(s.lang, s.page.id);
-    mkdirSync(dirname(path), { recursive: true });
     // An uncommitted translation (while it is being written) takes its source's date.
-    writeFileSync(path, translatedPage(s.page, s.translation, s.lang, lastCommitDate(s.path) ?? lastCommitDate(s.page.source)));
+    writePage(s.lang, s.page.id, translatedPage(s.page, s.translation, s.lang, lastCommitDate(s.path) ?? lastCommitDate(s.page.source)));
   }
+  const components = parseComponents(readFileSync(join(repo, "README.md"), "utf8"));
+  const { version } = JSON.parse(readFileSync(join(repo, ".claude-plugin/plugin.json"), "utf8"));
+  mkdirSync(join(site, "src/generated"), { recursive: true });
+  writeFileSync(join(site, "src/generated/skills.json"), JSON.stringify({ version, ...Object.fromEntries(["en", ...LANGS].map((lang) => [lang, skillsIn(lang, pages, components)])) }));
   const stale = status.filter((x) => x.state === "stale");
   const missing = status.filter((x) => x.state === "missing");
   for (const s of status.filter((x) => x.state === "invalid")) console.warn(`prepare: warning: ${s.problem}: shown in English until it is fixed`);

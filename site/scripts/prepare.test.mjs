@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkCatalog, mapOutsideCodeSpans, describe, rewriteLinks, sections, skillPage, skillsIndexPage, startPage, START_SECTIONS } from "./prepare.mjs";
+import { checkCatalog, mapOutsideCodeSpans, describe, rewriteLinks, sections, skillPage, skillsIndexPage, startPage, START_SECTIONS, withFinder } from "./prepare.mjs";
 
 test("describe drops the audience prefix and keeps a short summary whole", () => {
   const s = "For project managers - records decisions in DECISIONS.md and answers what was decided, when and why, with the alternatives.";
@@ -133,4 +133,10 @@ test("rewriteLinks leaves tilde and long backtick fences alone", () => {
 test("a quoted or folded summary fails instead of being read raw", () => {
   assert.throws(() => skillPage("x", '---\nsummary: "For project managers - quoted."\n---\n\n# x\n', undefined), /summary: write it as a plain YAML scalar/);
   assert.throws(() => skillPage("x", "---\nsummary: >-\n  folded\n---\n\n# x\n", undefined), /plain YAML scalar/);
+});
+
+test("withFinder puts the finder of the language above the list and escapes braces outside code", () => {
+  const page = withFinder("---\ntitle: x\n---\n\nA {b} and `{c}`.\n", "it");
+  assert.match(page, /^---\ntitle: x\n---\n\nimport Finder from "(\.\.\/){4}components\/finder\/Finder\.astro";\n\n<Finder lang="it" \/>\n/);
+  assert.match(page, /A &#123;b&#125; and `\{c\}`\./);
 });

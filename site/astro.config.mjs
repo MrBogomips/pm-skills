@@ -1,6 +1,6 @@
-// The pm-skills site on the MrBogomips site harness. The URL, base path, languages, mark and inks come
-// from the site's entry ("pm-skills") in the governed-site registry of @mrbogomips/seo; the site adds
-// its title, sidebar, edit link and its own styles. The skill pages and the start page are written
+// The pm-skills site on the MrBogomips site harness. The URL, base path, languages, colour, repository
+// and edit links come from the site's entry ("pm-skills") in the governed-site registry of
+// @mrbogomips/seo; the site adds its title, navigation and sidebar. The skill pages and the start page are written
 // by scripts/prepare.mjs from the repository's READMEs, and the sidebar groups the skills by the
 // domains of README.md's components table, so a new skill shows up without touching the site.
 import { readFileSync } from "node:fs";
@@ -8,7 +8,6 @@ import { fileURLToPath } from "node:url";
 import { defineSiteConfig } from "@mrbogomips/theme";
 import { groupByDomain, parseComponents } from "./src/lib/catalog.mjs";
 
-const REPO_URL = "https://github.com/MrBogomips/pm-skills";
 const readme = readFileSync(fileURLToPath(new URL("../README.md", import.meta.url)), "utf8");
 
 const AGENTS = ["project-activity-scout", "pm-critical-reviewer", "flow-data-scout", "register-reviewer"];
@@ -23,14 +22,15 @@ const skillGroups = groupByDomain(parseComponents(readme)).map((g) => ({
 export default defineSiteConfig("pm-skills", {
   zoomImages: true,
   valueProposition: {
-    en: "project management skills for Claude Code",
-    it: "skill di project management per Claude Code",
+    en: "project governance, from decisions to reports",
+    it: "governo del progetto, dalle decisioni ai report",
+  },
+  navigation: {
+    en: [{ label: "Skills", path: "skills/" }, { label: "Install", path: "start/" }],
+    it: [{ label: "Skill", path: "skills/" }, { label: "Installazione", path: "start/" }],
   },
   starlight: {
     title: "pm-skills",
-    customCss: ["./src/styles/site.css"],
-    social: [{ icon: "github", label: "GitHub", href: REPO_URL }],
-    editLink: { baseUrl: `${REPO_URL}/edit/main/site/` },
     sidebar: [
       { label: "Overview", translations: { it: "Panoramica" }, slug: "" },
       { label: "Install and get started", translations: { it: "Installazione e primi passi" }, slug: "start" },

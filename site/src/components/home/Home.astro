@@ -1,0 +1,54 @@
+---
+// The home of pm-skills: a week of an invented project. What is said on Monday, once confirmed, is what every other day needs.
+import "@mrbogomips/components/styles/line/figure.css";
+import "@mrbogomips/components/styles/line/controls.css";
+import "@mrbogomips/components/styles/line/command.css";
+import "@mrbogomips/components/styles/line/code.css";
+import "./opening.css";
+import "./days.css";
+import "./friday.css";
+import "./ending.css";
+import Finder from "../finder/Finder.astro";
+import Friday from "./Friday.astro";
+import { ARROW } from "@mrbogomips/components/line";
+import generated from "../../generated/skills.json";
+import { fillIn } from "./climb";
+import { pageOf } from "./links";
+import Monday from "./Monday.astro";
+import Rules from "./Rules.astro";
+import Start from "./Start.astro";
+import { HOME, type Lang } from "./text";
+import Thursday from "./Thursday.astro";
+import Tuesday from "./Tuesday.astro";
+import Wednesday from "./Wednesday.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { needs } = HOME[lang];
+---
+
+<div class="bleed home" data-home>
+  <Monday lang={lang} />
+  <Tuesday lang={lang} />
+  <Wednesday lang={lang} />
+  <Thursday lang={lang} />
+  <Friday lang={lang} />
+  <section class="needs" id="needs" aria-labelledby="needs-title">
+    <div class="wrap">
+      <div class="part__head"><h2 id="needs-title">{needs.title}</h2><p>{fillIn(needs.text, { n: generated[lang].length })}</p></div>
+      <Finder lang={lang} />
+      <p class="part__more"><a href={pageOf(lang, "skills/")}>{needs.every}<Fragment set:html={ARROW} /></a></p>
+    </div>
+  </section>
+  <Rules lang={lang} />
+  <Start lang={lang} />
+  <p class="vh" role="status" data-status></p>
+</div>
+
+<script>
+  import { initHome } from "./play";
+  initHome();
+</script>

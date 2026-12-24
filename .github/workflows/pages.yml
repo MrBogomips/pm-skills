@@ -3,7 +3,8 @@ name: Pages
 # Builds site/ (Astro and Starlight on the MrBogomips site harness), runs the harness's gates and
 # deploys it to GitHub Pages (the repository's Pages source must be "GitHub Actions"). The skill pages
 # and the install page are generated from README.md and the skills' READMEs, and the sidebar from
-# README.md's components table, so a change to any of them redeploys too.
+# README.md's components table; the home shows the plugin's version, and its sample data is checked against
+# the plugin's scripts. A change to any of them redeploys too.
 #
 # The harness packages are private on GitHub Packages: the owner grants this repository the Read
 # role in each package's "Manage Actions access" (tokens, components, seo, theme), and the workflow's
@@ -15,6 +16,8 @@ on:
       - 'site/**'
       - 'README.md'
       - 'skills/*/README.md'
+      - 'shared/scripts/**'
+      - '.claude-plugin/plugin.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
     inputs:
@@ -55,9 +58,6 @@ jobs:
       - name: Write the generated pages and check the site's sources
         run: node scripts/prepare.mjs && node check.mjs
 
-      - name: Unit tests of the site's scripts
-        run: node --test check.test.mjs scripts/prepare.test.mjs scripts/i18n.test.mjs src/lib/catalog.test.mjs src/lib/markdown.test.mjs
-
       - name: Install the site and the harness packages
         run: pnpm install --frozen-lockfile
         env:
@@ -67,6 +67,9 @@ jobs:
         run: pnpm update --latest '@mrbogomips/*'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Unit tests of the site's scripts and data (they run the plugin's scripts with python3)
+        run: pnpm test
 
       - name: Build, with the harness's build checks
         run: pnpm build

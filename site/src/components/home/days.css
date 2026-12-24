@@ -1,0 +1,117 @@
+/* Tuesday, Wednesday and Thursday. */
+.weekday, .needs, .rules, .begin { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3.5rem, 7vw, 6.5rem); }
+.weekday { padding-top: clamp(2rem, 3.5vw, 3rem); }
+.weekday.on-wall, .begin { background: var(--wall); color: var(--chalk); }
+.part__head { display: grid; gap: var(--s-4) var(--s-8); margin-block: clamp(2.25rem, 4.5vw, 4rem) clamp(2rem, 4vw, 3.25rem); }
+.needs .part__head, .rules .part__head { margin-top: 0; }
+.part__head h2, .begin h2 { font-size: var(--fs-display-2); font-weight: 400; letter-spacing: -.035em; line-height: 1.04; }
+.part__head h2:focus-visible { outline: none; box-shadow: none; }
+.part__head p { font-size: var(--fs-lead); line-height: 1.45; color: var(--ink-2); max-width: 38rem; }
+.on-wall .part__head p { color: var(--chalk-2); }
+.part__more { margin-top: var(--s-6); font-weight: 500; }
+@media (min-width: 64rem) { .part__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
+
+/* ---------- Tuesday ---------- */
+.why { display: grid; gap: var(--s-7); }
+.why__questions { display: grid; gap: .5rem; justify-items: start; margin: 0; padding: 0; border: 0; min-width: 0; }
+.why__questions input { position: absolute; opacity: 0; pointer-events: none; }
+.why__questions label { position: relative; cursor: pointer; padding: .6rem 1.25rem; border: 1.5px solid var(--rule-2); border-radius: 1.6rem; text-align: left; font-weight: 500; line-height: 1.3; transition: background var(--t-press), color var(--t-press); }
+.why__questions label:hover { background: var(--tint); }
+.why__questions label:has(:checked) { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.why__questions label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--signal); }
+.why__answers { margin-top: var(--s-6); min-height: 10rem; }
+.answer { display: none; }
+.why:has([value="D-002"]:checked) [data-answer="D-002"],
+.why:has([value="D-003"]:checked) [data-answer="D-003"],
+.why:has([value="D-004"]:checked) [data-answer="D-004"] { display: block; }
+.answer__text { font: 400 clamp(1.3rem, 1.1rem + .9vw, 1.75rem)/1.3 var(--font-display); letter-spacing: -.014em; }
+.answer__from { margin-top: .8rem; font-size: var(--fs-small); color: var(--ink-2); }
+.answer .btn { margin-top: 1rem; }
+.trail { position: relative; }
+.trail__name { padding-left: 2.75rem; font-size: var(--fs-small); color: var(--ink-2); }
+.trail li { position: relative; padding: .7rem 0 1.5rem 2.75rem; }
+.trail li::before { content: ""; position: absolute; left: calc(.625rem - var(--l) / 2); top: 1.4rem; bottom: -1.4rem; border-left: var(--l) solid var(--ink); }
+.trail li:last-child::before { display: none; }
+.trail li:has(+ .is-old)::before { border-left-style: dotted; opacity: .6; }
+.trail li::after { content: ""; position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 4px solid var(--ink); background: var(--ground); }
+.trail .trail__today::after { background: var(--ink); }
+.trail__today { font-weight: 500; }
+.trail__when { font-size: var(--fs-small); color: var(--ink-2); }
+.trail__title { font: 500 var(--fs-h3)/1.25 var(--font-display); }
+.trail .is-old .trail__title { font-weight: 400; color: var(--ink-2); }
+.trail .is-old::after { border-width: 2.5px; border-color: var(--ink-3); }
+.trail .is-on .trail__title { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 3px; text-underline-offset: .22em; }
+.trail__dot { display: none; position: absolute; left: -.1rem; top: 0; margin-top: .75rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--signal); border: 3px solid var(--ink); transition: top var(--t-travel) var(--ease-travel); }
+.js .trail__dot { display: block; }
+@media (min-width: 64rem) { .why { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-8); } }
+
+/* ---------- Wednesday ---------- */
+.wednesday, .needs { background: var(--ground-2); }
+.climb { display: grid; gap: var(--s-6) var(--s-8); }
+.climb__items { display: flex; align-items: baseline; gap: .8rem; font-weight: 500; }
+.climb__items output { font: 400 clamp(2.6rem, 2rem + 2vw, 3.6rem)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.slide { --share: .7; display: block; width: 100%; height: 2.75rem; margin: 0; appearance: none; background: none; cursor: pointer; }
+.slide::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: var(--ink); }
+.slide::-moz-range-track { height: 5px; border-radius: 5px; background: var(--ink); }
+.slide::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; margin-top: -.85rem; border-radius: 50%; background: var(--ground-3); border: 5px solid var(--ink); }
+.slide::-moz-range-thumb { box-sizing: border-box; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ground-3); border: 5px solid var(--ink); }
+.climb__says { margin-top: .4rem; font: 500 var(--fs-h3)/1.35 var(--font-display); min-height: 2.7em; }
+.climb__fits { margin-top: .4rem; font-size: var(--fs-small); color: var(--ink-2); }
+.climb__dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-content: end; }
+.chance { border-top: 3px dotted var(--ink-3); padding-top: .7rem; }
+.chance--85 { border-top: 5px solid var(--ink); padding-top: calc(.7rem - 2px); }
+.chance dt { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.35; }
+.chance dt b { color: var(--ink); font-weight: 650; }
+.chance dd { margin-top: .3rem; font: 400 clamp(1.05rem, .7rem + 1.5vw, 1.75rem)/1.15 var(--font-display); letter-spacing: -.02em; }
+.chance--85 dd { font-weight: 600; }
+.climb__draw { width: 100%; height: auto; overflow: visible; }
+.climb__way--85 { stroke: var(--ink); stroke-width: calc(var(--fw) * .72); }
+.climb__goal { stroke: var(--rule-2); stroke-width: 1.5; }
+.climb__live { stroke: var(--line); stroke-width: 3; }
+.climb__draw .st { fill: var(--ground-2); }
+/* Three drawings, so that a label is never under 11 px. */
+.climb__draw:not(.climb__draw--tall) { display: none; }
+@media (min-width: 64rem) { .climb { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .climb__draw { grid-column: 1 / -1; } }
+@media (min-width: 37.5rem) and (max-width: 63.99rem) { .climb .climb__draw--middle { display: block; } .climb__draw--tall { display: none; } }
+@media (min-width: 64rem) { .climb .climb__draw--wide { display: block; } .climb__draw--tall { display: none; } }
+
+/* ---------- Thursday ---------- */
+.price h3 { font-size: var(--fs-h2); }
+.price__asked { margin-top: .3rem; font-size: var(--fs-small); color: var(--chalk-2); }
+.price__impacts { margin-top: var(--s-6); }
+.price__impacts > div { position: relative; padding: 0 0 1.5rem 2.75rem; }
+.price__impacts > div::before { content: ""; position: absolute; left: calc(.625rem - var(--l) / 2); top: .6rem; bottom: -.6rem; border-left: var(--l) solid var(--chalk); }
+.price__impacts > div:last-child::before { display: none; }
+.price__impacts > div::after { content: ""; position: absolute; left: 0; top: .15rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 4px solid var(--chalk); background: var(--wall); }
+.price dt { font-weight: 500; }
+.price dd strong { display: block; font: 400 var(--fs-display-3)/1.15 var(--font-display); letter-spacing: -.03em; }
+.price dd span { display: block; margin-top: .4rem; font-size: var(--fs-small); line-height: 1.45; color: var(--chalk-2); max-width: 24rem; }
+.price__vote { display: grid; gap: var(--s-6) var(--s-8); margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--chalk-3); }
+.price__review p, .price__answer > p:first-child { font-size: var(--fs-small); font-weight: 500; color: var(--chalk-2); margin-bottom: .5rem; }
+.price__review blockquote { font: 400 var(--fs-h2)/1.25 var(--font-display); letter-spacing: -.015em; max-width: 32rem; }
+.price__says { margin-top: .9rem; font: 500 1.125rem/1.4 var(--font-display); min-height: 4.2em; max-width: 34rem; }
+.live { --a: 38%; --b: 74%; position: relative; height: 5.5rem; margin-top: var(--s-5); }
+.live__on, .live__more { position: absolute; top: calc(.625rem - var(--l) / 2); border-top: var(--l) solid var(--chalk); }
+.live__on { left: -100vw; right: calc(100% - var(--a)); transition: right var(--t-travel) var(--ease-travel); }
+.live__more { left: calc(var(--a) + 1.4rem); right: calc(100% - var(--b)); border-top-style: dotted; border-color: var(--pale); }
+.live[data-live="yes"] .live__on { right: calc(100% - var(--b)); }
+.live[data-live="yes"] .live__more { opacity: 0; }
+.live[data-live="no"] .live__more, .live[data-live="no"] .live__at--then { opacity: .4; }
+.live__at { position: absolute; top: 0; padding-top: 2rem; line-height: 1.3; font-size: var(--fs-small); }
+.live__at::before { content: ""; position: absolute; top: 0; left: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 4px solid var(--chalk); background: var(--wall); }
+.live__at--now { left: var(--a); } .live__at--then { left: var(--b); }
+.live__at b { display: block; font: 500 var(--fs-body)/1.3 var(--font-display); white-space: nowrap; }
+.live__at span { color: var(--chalk-2); }
+.live__dot { position: absolute; top: -.1rem; left: calc(var(--a) - .1rem); width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--signal); border: 3px solid var(--wall-2); transition: left var(--t-travel) var(--ease-travel); }
+.live[data-live="yes"] .live__dot { left: calc(var(--b) - .1rem); }
+.missing { display: grid; gap: 1.25rem; justify-items: start; padding: 1.5rem; border: 2px dashed var(--chalk-3); max-width: 44rem; }
+.missing p { font: 400 var(--fs-h2)/1.3 var(--font-display); }
+@media (max-width: 40rem) { .live { --a: 8%; --b: 62%; } }
+@media (min-width: 64rem) {
+  .price__impacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .price__impacts > div { padding: 2rem 2rem 0 0; }
+  .price__impacts > div::before { left: 1rem; right: -.2rem; top: calc(.625rem - var(--l) / 2); bottom: auto; border-left: 0; border-top: var(--l) solid var(--chalk); }
+  .price__impacts > div:first-child::before { left: -100vw; }
+  .price__impacts > div::after { top: 0; }
+  .price__vote { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: var(--s-7); }
+}

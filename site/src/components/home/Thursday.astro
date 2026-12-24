@@ -1,0 +1,50 @@
+---
+// The request of Monday, with what it costs, before anyone answers it.
+import { ARROW } from "@mrbogomips/components/line";
+import { skillPage } from "./links";
+import { START, when } from "./state";
+import { HOME, type Lang } from "./text";
+import type { Answer } from "./week.mjs";
+import Week from "./Week.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].thursday;
+const { now } = HOME[lang];
+const ANSWERS: readonly Answer[] = ["open", "yes", "no"];
+---
+
+<section class="weekday thursday on-wall" id="thursday" aria-labelledby="thursday-title">
+  <div class="wrap">
+    <Week lang={lang} day={3} />
+    <div class="part__head"><h2 id="thursday-title">{t.title}</h2><p>{t.text}</p></div>
+    <div class="missing" {...when("!change")}><p>{t.missing}</p><button class="btn btn--chalk btn--s js-only" type="button" data-confirm="change" data-parity-ignore>{now}</button></div>
+    <div class="price" {...when("change")}>
+      <h3 id="request-title">{t.request}</h3>
+      <p class="price__asked">{t.asked}</p>
+      <dl class="price__impacts">
+        {t.impacts.map(({ name, value, says }) => <div><dt>{name}</dt><dd><strong>{value}</strong><span>{says}</span></dd></div>)}
+      </dl>
+      <div class="price__vote">
+        <div class="price__review"><p>{t.review}</p><blockquote>{t.question}</blockquote></div>
+        <div class="price__answer">
+          <p id="answer-name">{t.pick}</p>
+          <div class="pick js-only" data-parity-ignore role="group" aria-labelledby="answer-name">
+            {ANSWERS.map((answer) => <button type="button" data-vote={answer} aria-pressed={String(answer === START.answer)}>{t.answers[answer]}</button>)}
+          </div>
+          <p class="price__says">{ANSWERS.map((answer) => <span {...when(answer)}>{t.says[answer]}</span>)}</p>
+        </div>
+      </div>
+      <div class="live" data-live={START.answer}>
+        <span class="live__on" aria-hidden="true"></span><span class="live__more" aria-hidden="true"></span>
+        <p class="live__at live__at--now"><b>{t.dates[0]}</b><span {...when("!yes")}>{t.goLive}</span></p>
+        <p class="live__at live__at--then"><b>{t.dates[1]}</b><span {...when("yes")}>{t.goLive}</span><span {...when("open")}>{t.ifYes}</span></p>
+        <span class="live__dot" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="part__more"><a href={skillPage(lang, "change-request")}>{t.more}<Fragment set:html={ARROW} /></a></p>
+  </div>
+</section>

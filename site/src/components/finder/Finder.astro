@@ -1,0 +1,68 @@
+---
+// From a need to the skill that answers it: the needs are the use cases of the skills' own READMEs. The areas work without scripts.
+import "@mrbogomips/components/styles/line/controls.css";
+import "./finder.css";
+import { ARROW } from "@mrbogomips/components/line";
+import { DOMAINS } from "../../lib/catalog.mjs";
+import generated from "../../generated/skills.json";
+
+interface Props {
+  lang: "en" | "it";
+}
+
+const TEXT = {
+  en: {
+    field: "Say what is needed", example: "who can review this pull request", domains: "Or start from an area", areas: "Areas", ask: "Ask",
+    found: "{n} skills for “{need}”, the closest first.", one: "One skill for “{need}”.", none: "No skill for “{need}”. Other words may help, or one of the areas.",
+    area: "{n} skills in this area: {area}.",
+  },
+  it: {
+    field: "Che cosa serve, a parole", example: "chi può revisionare questa pull request", domains: "Oppure per area", areas: "Aree", ask: "Si chiede",
+    found: "{n} skill per “{need}”, la più pertinente per prima.", one: "Una skill per “{need}”.", none: "Nessuna skill per “{need}”. Conviene provare con altre parole o scegliere un’area.",
+    area: "{n} skill in quest’area: {area}.",
+  },
+} as const;
+
+const { lang } = Astro.props;
+const t = TEXT[lang];
+const skills = generated[lang];
+const areas = DOMAINS.filter(({ key }) => skills.some(({ domains }) => domains.includes(key)));
+const first = areas[0]!;
+const page = (name: string) => `/pm-skills/${lang === "it" ? "it/" : ""}skills/${name}/`;
+const said = ({ name, cases, phrases }: (typeof skills)[number]) => [name, ...cases.flatMap(({ title, ask }) => [title, ask]), ...phrases].join(" ");
+const inFirst = skills.filter(({ domains }) => domains.includes(first.key)).length;
+---
+
+<div class="finder not-content" data-finder data-text={JSON.stringify(t)} data-lang={lang}>
+  <div class="finder__ask js-only" data-parity-ignore>
+    <label for="need">{t.field}</label>
+    <input id="need" type="search" placeholder={t.example} autocomplete="off" enterkeyhint="search" />
+    <p>{t.domains}</p>
+  </div>
+  <fieldset class="finder__areas">
+    <legend class="vh">{t.areas}</legend>
+    {areas.map((area) => <label><input type="radio" name="area" value={area.key} checked={area === first} />{area[lang]}</label>)}
+  </fieldset>
+  <p class="finder__says js-only" role="status" data-found data-parity-ignore>{t.area.replace("{n}", String(inFirst)).replace("{area}", first[lang])}</p>
+  <ul class="finder__list">
+    {skills.map((skill) => (
+      <li class="need" data-skill={skill.name} data-areas={skill.domains.join(" ")} data-said={said(skill)} lang={skill.lang === lang ? undefined : skill.lang}>
+        <div class="need__cases">
+          {skill.cases.map(({ title, ask }, i) => (
+            <div class:list={["need__case", { "is-best": i === 0 }]} data-words={`${title} ${ask}`}>
+              <p class="need__title">{title}</p>
+              {ask && <p>{t.ask}: {ask.startsWith("/") ? <code translate="no">{ask}</code> : <q>{ask}</q>}</p>}
+            </div>
+          ))}
+        </div>
+        <p class="need__skill"><a href={page(skill.name)}><b>{skill.name}</b><Fragment set:html={ARROW} /></a><span data-does>{skill.does}</span></p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import { all } from "@mrbogomips/components/line/dom";
+  import { initFinder } from "./find";
+  all("[data-finder]").forEach(initFinder);
+</script>

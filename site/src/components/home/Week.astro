@@ -1,0 +1,27 @@
+---
+// The line of the week: solid up to the day, dotted after it. On Monday its stops lead to the days.
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+  /** 0 is Monday. */
+  day: number;
+  links?: boolean;
+}
+
+const { lang, day, links = false } = Astro.props;
+const { days, week } = HOME[lang];
+const ID = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+---
+
+{links ? (
+  <nav class="week" style={`--day:${day}`} aria-label={week}>
+    <ol>{days.map(([name, short], i) => <li class:list={{ "is-now": i === day }}><a href={`#${ID[i]}`} aria-label={name}><span class="week__long">{name}</span><span class="week__short">{short}</span></a></li>)}</ol>
+  </nav>
+) : (
+  <div class="week week--dot" style={`--day:${day}`} data-in>
+    <ol aria-hidden="true">{days.map(([, short], i) => <li class:list={{ "is-now": i === day, "is-past": i < day }}>{i === day ? "" : short}</li>)}</ol>
+    <p class="week__day"><span class="week__long">{days[day]![0]}</span><span class="week__short">{days[day]![1]}</span></p>
+    <span class="week__dot" aria-hidden="true"></span>
+  </div>
+)}
