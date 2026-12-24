@@ -18,13 +18,13 @@ export const en: HomeText = {
     },
     confirm: "Confirm",
     leave: "Leave out",
-    waits: "Waits for a yes",
+    waits: "Awaiting confirmation",
     absent: "Not on record",
-    wait: "Without a yes, Friday’s report will not mention it.",
+    wait: "Without confirmation, Friday’s report will not mention it.",
     done: {
       decision: "D-004 is in the decision log. It answers on Tuesday, and Friday’s report has it.",
       risk: "R-002 is in the risk register, with an owner and a review date. Friday’s report has it.",
-      change: "CR-002 is in the change log. On Thursday its price is known.",
+      change: "CR-002 is in the change log. On Thursday its cost is known.",
       action: "AC-002 is in the action log. It is on Friday’s to-do list.",
     },
     out: {
