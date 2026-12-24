@@ -1,0 +1,16 @@
+---
+import { HOME, type Lang } from "./text";
+
+interface Props {
+  lang: Lang;
+}
+
+const t = HOME[Astro.props.lang].rules;
+---
+
+<section class="rules" aria-labelledby="rules-title">
+  <div class="wrap">
+    <div class="part__head"><h2 id="rules-title">{t.title}</h2><p>{t.text}</p></div>
+    <dl class="facts">{t.facts.map(({ name, says }) => <div><dt>{name}</dt><dd>{says}</dd></div>)}</dl>
+  </div>
+</section>

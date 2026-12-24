@@ -6,7 +6,7 @@ with a dark and a light theme.
 It is an Astro site on Starlight, themed and checked by the MrBogomips site harness: `@mrbogomips/theme` gives
 the look, the header and footer, the language switch and the theme toggles; `@mrbogomips/seo` gives the
 metadata, the sitemap, `llms.txt`, the Markdown copies and the gates. The site's URL, base path, languages,
-mark and inks come from its entry, `pm-skills`, in the harness's registry.
+colour, repository and edit links come from its entry, `pm-skills`, in the harness's registry.
 
 ## Build and preview
 
@@ -59,13 +59,29 @@ writes, from the repository's own files, pages that git ignores:
 | Page | Written from |
 | --- | --- |
 | `skills/<name>/` | `skills/<name>/README.md`: the summary becomes the description, the body the page |
-| `skills/` | The "Included components" section of `README.md` |
+| `skills/` | The finder, then the "Included components" section of `README.md` |
 | `start/` | The Installation, Quick start, Hooks, Requirements and Limitations sections of `README.md` |
 
 Relative links in a README point to the skill pages or to the repository on GitHub, and each page's edit link
 opens its README. The sidebar groups the skills by the first domain of each row in `README.md`'s components
 table (`src/lib/catalog.mjs`), so a new skill appears without touching the site; a skill directory missing from
 the table, or a row with no directory, fails the build.
+
+The **finder**, on the home page and on `skills/`, leads from a need to a skill. `src/lib/needs.mjs` reads the needs
+from each README: the titles under `## Use cases`, the words quoted after `**Action:**` and the phrases of
+`## Usage`; in Italian, from the fresh translations. `prepare.mjs` writes them to `src/generated/skills.json`, also
+ignored by git. A README without use cases fails the build. `needs.test.mjs` holds the needs that must find their skill.
+
+## The home page
+
+`src/components/home/` holds the home page, one component per part: a week of an invented project, Acme Portal. What
+the reader confirms or leaves out on Monday (`state.ts`) changes what the other days show; a part names the state it
+needs with `data-if`, and the HTML is the state the page starts from. The words are in `text.en.ts` and `text.it.ts`.
+
+What the page shows of the plugin comes from the plugin: `week.mjs` holds the invented registers, and
+`week.test.mjs` gives them to the validators and to `pm_backlog.py` in `shared/scripts/`. The dates of the forecast are in
+`forecast.json`, computed by `forecast.py`; after a change to the history in `week.mjs` or to the script, write them
+again with `node scripts/forecast.mjs`. The tests need `python3`.
 
 ## Translations
 
@@ -109,11 +125,14 @@ so that every full title stays within 30-60 characters.
 
 | Path | What it holds |
 | --- | --- |
-| `astro.config.mjs` | One call to the harness's `defineSiteConfig`: title, sidebar, edit link, styles |
-| `src/content/docs/` | Hand-written pages: the home page and the agent pages, English at the root and Italian under `it/` |
+| `astro.config.mjs` | One call to the harness's `defineSiteConfig`: title, value proposition, navigation, sidebar |
+| `src/content/docs/` | Hand-written pages: the home page (one component) and the agent pages, English at the root and Italian under `it/` |
 | `src/lib/catalog.mjs` | Reading the skills and their domains from `README.md`, with the domains' Italian labels |
 | `src/lib/markdown.mjs` | Telling fenced code from text, so that headings, rows and links in examples are left alone |
-| `src/styles/site.css` | The home page's sections, cards, lists and steps, on the harness's tokens |
+| `src/lib/needs.mjs`, `src/lib/skills.mjs` | Reading the needs each skill answers, and searching them |
+| `src/components/finder/` | The finder |
+| `src/components/home/` | The home page |
+| `scripts/forecast.mjs` | Writes the figures of the home page's forecast |
 | `scripts/prepare.mjs` | Writes the generated pages before each build, and their fresh translations |
 | `scripts/i18n.mjs` | The translations' format, freshness check, status, export and import |
 | `i18n/it/` | The Italian translations of the generated pages |
@@ -125,8 +144,8 @@ A hand-written page is a Markdown or MDX file with a `title` and a `description`
 (`<title> · pm-skills`) of 30 to 60 characters and a description of 70 to 160. Every hand-written page has an
 Italian twin with the same file name under `it/`.
 
-- **Headings** on the home page carry a fixed anchor before their text, the same in both languages:
-  `## <a id="get-started" />Get started`.
+- **Styles** come from the harness; the home page and the finder have their own next to their components, on the
+  harness's tokens.
 - **Links** between pages are absolute paths with the base: `/pm-skills/start/` in English,
   `/pm-skills/it/start/` in Italian, also for the English-only pages.
 - Italian pages use the terms of `shared/glossary/it.md`.

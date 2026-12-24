@@ -1,0 +1,106 @@
+/* The page, the line of the week and Monday. A line is 5 px wide: borders of the boxes it runs along. */
+.home { --l: 5px; overflow-x: clip; }
+.home a:has(.arw) { white-space: nowrap; }
+html:not(.js) .home .js-only { display: none; }
+.acts { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.monday { background: var(--wall); color: var(--chalk); padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem); }
+.monday__head { display: grid; gap: var(--s-5) var(--s-8); }
+.monday h1 { font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.9rem); font-weight: 400; letter-spacing: -.036em; line-height: 1.02; }
+.monday__lead { display: grid; gap: var(--s-5); justify-items: start; align-content: end; }
+.monday__lead > p { font-size: var(--fs-lead); line-height: 1.45; color: var(--chalk-2); max-width: 36rem; }
+@media (min-width: 64rem) { .monday__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
+
+/* ---------- the week ---------- */
+.week { --c: var(--ink); --bg: var(--ground); position: relative; padding-top: 2.1rem; }
+.on-wall .week { --c: var(--chalk); --bg: var(--wall); }
+.wednesday .week { --bg: var(--ground-2); }
+.week::before, .week::after { content: ""; position: absolute; top: calc(.625rem - var(--l) / 2); border-top: var(--l) solid var(--c); }
+.week::before { left: -100vw; right: calc(100% - var(--day) * 20% - .5rem); }
+.week::after { left: calc(var(--day) * 20% + 1.7rem); right: -100vw; border-top-style: dotted; opacity: .55; }
+.week ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: var(--fs-small); font-weight: 500; }
+.week li { position: relative; min-height: 1.5rem; }
+.week li::before { content: ""; position: absolute; z-index: 1; left: 0; top: -2.1rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 4px solid var(--c); background: var(--bg); }
+.week li.is-past::before { width: .9rem; height: .9rem; left: .175rem; top: -1.925rem; }
+.week li:not(.is-now, .is-past)::before { border-width: 3px; }
+.week a { display: inline-block; padding-block: .1rem; text-decoration-color: transparent; }
+.week a::after { content: ""; position: absolute; inset: -2.4rem 0 -.3rem; }
+.week a:hover { text-decoration-color: currentColor; }
+.week .is-now { font-weight: 650; }
+.week:not(.week--dot) .is-now::before { background: var(--c); }
+.week--dot ol { color: var(--ink-3); }
+.on-wall .week--dot ol { color: var(--chalk-2); }
+.week__day { position: absolute; left: calc(var(--day) * 20%); top: 2.1rem; font: 500 var(--fs-body)/1.5 var(--font-display); }
+.week__dot { position: absolute; z-index: 2; top: -.1rem; left: calc(var(--day) * 20% - .1rem); width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--signal); border: 3px solid var(--c); }
+.on-wall .week__dot { border-color: var(--wall-2); }
+.js .week__dot { left: calc((var(--day) - 1) * 20% - .1rem); }
+.js .is-in .week__dot { left: calc(var(--day) * 20% - .1rem); transition: left calc(var(--t-travel) * 1.6) var(--ease-travel); }
+.week__short { display: none; }
+@media (max-width: 40rem) { .week__long { display: none; } .week__short { display: inline; } }
+.monday .week { margin-top: clamp(2rem, 4vw, 3.25rem); }
+/* The line goes down from Monday: its name stands beside it. */
+.monday .week .is-now a { padding-left: 1.7rem; }
+@media (max-width: 40rem) { .monday .week li a { padding-left: 1.3rem; } }
+
+/* ---------- what was said ---------- */
+.turns { position: relative; }
+.turns__names { display: grid; padding: 1.4rem 0 .4rem 3.25rem; font-size: var(--fs-small); color: var(--chalk-2); }
+.turns__names::before { content: ""; position: absolute; left: calc(.625rem - var(--l) / 2); top: -3.25rem; height: 7.6rem; border-left: var(--l) solid var(--chalk); }
+.turns ul { position: relative; }
+.turn { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-left: 3.25rem; }
+/* From the meeting to the gate. The branch draws the line down to its corner and out to the button. */
+.turn__branch { position: absolute; left: calc(.625rem - var(--l) / 2); top: 0; border: 0 solid var(--chalk); border-width: 0 0 var(--l) var(--l); border-bottom-left-radius: 1.4rem; }
+.turn:not(:last-child)::before { content: ""; position: absolute; left: calc(.625rem - var(--l) / 2); top: 0; bottom: 0; border-left: var(--l) solid var(--chalk); }
+.turn__words { font: 400 clamp(1.2rem, 1.05rem + .65vw, 1.55rem)/1.28 var(--font-display); letter-spacing: -.012em; }
+.turn__words p::before { content: "“"; } .turn__words p::after { content: "”"; }
+.turn__who { font-size: var(--fs-small); font-weight: 500; }
+.turn__who time { font-family: var(--font-code); font-size: .875rem; margin-right: .4rem; color: var(--chalk-2); }
+.turn__says { font-size: var(--fs-small); color: var(--chalk-2); line-height: 1.4; }
+.turn__gate { position: relative; z-index: 1; }
+.turn__gate .btn { min-width: 7rem; background: var(--wall); color: var(--chalk); border: 2px solid var(--chalk); }
+.turn__gate .btn:hover, .turn[data-mark="wait"] .turn__gate .btn, .turn[data-mark="out"] .turn__gate .btn { background: var(--chalk); color: var(--wall-2); }
+/* From the gate on, to the entry and out of the page: dotted until it is confirmed. */
+.turn__on { position: absolute; z-index: -1; height: var(--l); left: 100%; right: -200vw; top: calc(50% - var(--l) / 2); }
+.turn__on::before, .turn__on::after { content: ""; position: absolute; inset: 0; border-top: var(--l) dotted var(--pale); }
+.turn__on::after { border-top: var(--l) solid var(--chalk); transform: scaleX(0); transform-origin: left; transition: transform var(--t-travel) var(--ease-travel); }
+.turn[data-mark="in"] .turn__on::before { opacity: 0; }
+.turn[data-mark="in"] .turn__on::after { transform: none; }
+.turn__entry { position: relative; padding: .85rem 1.1rem 1rem; background: var(--wall); border: 2px dashed var(--chalk-3); transition: background var(--t-state); }
+.turn[data-mark="in"] .turn__entry { background: var(--chalk); color: var(--wall-2); border: 2px solid var(--chalk); }
+.turn__file { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; font-size: var(--fs-fine); }
+.turn__file b { font-weight: 600; }
+.turn__title { margin-top: .3rem; font: 500 1.0625rem/1.3 var(--font-display); }
+.turn__more { margin-top: .3rem; font-size: var(--fs-fine); line-height: 1.4; }
+.turn:not([data-mark="in"]) :is(.turn__title, .turn__more, .turn__file span) { color: var(--chalk-2); }
+.turns__dot { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.turns.is-live .turns__dot { display: block; }
+.turns__dot .dot { stroke-width: 3; }
+html:not(.js) .turn__gate .btn { visibility: hidden; }
+
+/* One above the other: the words, their gate, the entry that hangs under the line. */
+@media (max-width: 63.99rem) {
+  .turns__names p + p { display: none; }
+  .turn { padding-top: 1.5rem; padding-bottom: 1rem; }
+  .turn__below { margin-top: .45rem; }
+  .turn__says { margin-top: .15rem; min-height: 2.8em; }
+  .turn__gate { --at: 1.2rem; margin: .8rem 0 .8rem 1.9rem; height: 2.375rem; justify-self: start; }
+  /* The line passes at the middle of the button, whose height in the page is not known: the corner hangs from it. */
+  .turn__gate::before { content: ""; position: absolute; z-index: -1; right: 100%; bottom: calc(50% - var(--l) / 2); width: calc(1.9rem + 2.625rem + var(--l) / 2); height: 1.6rem; border: 0 solid var(--chalk); border-width: 0 0 var(--l) var(--l); border-bottom-left-radius: 1.4rem; }
+  .turn__branch { display: none; }
+  /* After the last one the line stops: its corner comes down from above, and the turn cuts it at its top. */
+  .turn:last-child { clip-path: inset(-1px -100vw 0); }
+  .turn:last-child .turn__gate::before { height: 40rem; }
+}
+
+/* The words on the line, the gate in its middle, the entry at its end. */
+@media (min-width: 64rem) {
+  .turns__names, .turn { grid-template-columns: minmax(0, 1fr) auto minmax(0, 25rem); column-gap: 3.5rem; }
+  .turns__names p + p { grid-column: 3; }
+  .turn { grid-template-rows: minmax(5.6rem, 1fr) minmax(5.6rem, 1fr); }
+  .turn__branch { height: calc(50% + var(--l) / 2); right: calc(25rem + 3.5rem); }
+  .turn__words { grid-area: 1 / 1; align-self: end; padding-bottom: .8rem; max-width: 34rem; }
+  .turn__below { grid-area: 2 / 1; padding-top: .8rem; }
+  .turn__says { max-width: 38rem; margin-top: .1rem; }
+  .turn__gate { grid-area: 1 / 2 / 3; align-self: center; }
+  .turn__entry { grid-area: 1 / 3 / 3; align-self: center; margin-block: .6rem; z-index: 1; }
+}

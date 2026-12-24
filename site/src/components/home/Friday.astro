@@ -1,0 +1,70 @@
+---
+// What was confirmed along the week comes in from the edge of the page, into the report and the list of things to do.
+import { ARROW } from "@mrbogomips/components/line";
+import { fillIn, inWords } from "./climb";
+import { skillPage } from "./links";
+import { START, when } from "./state";
+import { HOME, type Lang, whole } from "./text";
+import { todo, WEEK } from "./week.mjs";
+import Week from "./Week.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].friday;
+const { now } = HOME[lang];
+const w = WEEK[lang];
+const items = todo(lang);
+const TRACKER = ["read", "unread"] as const;
+const conditions = { action: "action", change: "change yes" };
+---
+
+<section class="weekday friday" id="friday" aria-labelledby="friday-title">
+  <div class="wrap">
+    <Week lang={lang} day={4} />
+    <div class="part__head"><h2 id="friday-title">{t.title}</h2><p>{t.text}</p></div>
+    <div class="papers">
+      <article class="paper paper--report" aria-labelledby="report-title">
+        <header><h3 id="report-title">{t.report}</h3><p>{t.project}, {t.draft}</p></header>
+        <p class="paper__part">{t.parts.outcomes}</p>
+        {TRACKER.map((state) => <p {...when(state)}>{t.outcomes[state]}</p>)}
+        <p class="paper__part">{t.parts.risks}</p>
+        <p><b>{w.risks[0]![0]}</b>, {t.risk.known}</p>
+        <p class="comes" {...when("risk")}><b>{w.risk[0]}</b>, {t.risk.fresh}</p>
+        <div class="comes comes--not" {...when("!risk")}><p>{t.missing.risk}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="risk" data-parity-ignore>{now}</button></div>
+        <p class="paper__part">{t.parts.decisions}</p>
+        <p class="comes" {...when("decision")}><b>{w.decision.id}</b>, {t.decision}</p>
+        <div class="comes comes--not" {...when("!decision")}><p>{t.missing.decision}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="decision" data-parity-ignore>{now}</button></div>
+        <p class="paper__part">{t.parts.sources}</p>
+        {TRACKER.map((state) => <p {...when(state)}>{t.sources[state]}</p>)}
+      </article>
+      <div class="papers__side">
+        <section class="paper paper--todo" aria-labelledby="todo-title">
+          <h3 id="todo-title">{t.todo}</h3>
+          <ul>
+            {items.map(({ id, due, days, what, from }) => (
+              <li class:list={{ comes: from }} {...(from ? when(conditions[from as "action" | "change"]) : {})}>
+                <p class="todo__when">{due ? <><b>{inWords(lang, due)}</b> <span>{fillIn(t.inDays, { n: days! })}</span></> : <b>{t.undated}</b>}</p>
+                <p>{id === "G-001" ? `${t.gate}: ` : from === "change" ? `${t.implement}: ` : ""}{whole(what)} <span class="todo__id">{id}</span></p>
+              </li>
+            ))}
+          </ul>
+          <div class="comes comes--not" {...when("!action")}><p>{t.missing.action}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="action" data-parity-ignore>{now}</button></div>
+          <p class="comes comes--not" {...when("!yes")}>{t.missing.change}</p>
+          <p class="comes comes--not" {...when("yes !change")}>{t.missing.change}</p>
+        </section>
+        <div class="tracker">
+          <p id="tracker-name">{t.tracker}</p>
+          <div class="pick js-only" data-parity-ignore role="group" aria-labelledby="tracker-name">
+            {TRACKER.map((state) => <button type="button" data-tracker={state} aria-pressed={String(state === START.tracker)}>{t.states[state]}</button>)}
+          </div>
+          <p class="tracker__says">{TRACKER.map((state) => <span {...when(state)}>{t.says[state]}</span>)}</p>
+        </div>
+      </div>
+    </div>
+    <p class="friday__publish">{t.publish}</p>
+    <p class="part__more"><a href={skillPage(lang, "status-report")}>{t.more}<Fragment set:html={ARROW} /></a></p>
+  </div>
+</section>

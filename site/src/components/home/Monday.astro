@@ -1,0 +1,59 @@
+---
+// Four things said in a meeting, each on a branch of the line, and the gate it passes to be written.
+import { ARROW } from "@mrbogomips/components/line";
+import { pageOf } from "./links";
+import { START, when } from "./state";
+import { HOME, type Lang } from "./text";
+import { SAID, WEEK } from "./week.mjs";
+import Week from "./Week.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].monday;
+const w = WEEK[lang];
+const ids = { decision: w.decision.id, risk: w.risk[0], change: w.change.id, action: w.action.id };
+---
+
+<section class="monday on-wall" id="monday" aria-labelledby="_top">
+  <div class="wrap">
+    <div class="monday__head">
+      <h1 id="_top" data-page-title>{t.title}</h1>
+      <div class="monday__lead">
+        <p>{t.lead}</p>
+        <div class="acts"><a class="btn btn--chalk" href={pageOf(lang, "start/")}>{t.install}<Fragment set:html={ARROW} /></a><a class="btn btn--chalkline" href="#needs">{t.needs}</a></div>
+      </div>
+    </div>
+    <Week lang={lang} day={0} links />
+    <div class="turns" data-turns data-confirm-label={t.confirm} data-leave-label={t.leave}>
+      <div class="turns__names"><p>{t.meeting}</p><p>{t.written}</p></div>
+      <ul>
+        {SAID.map((name) => {
+          const { at, who, words, entry, file, more } = t.said[name];
+          const mark = START.said[name];
+          return (
+            <li class="turn" data-turn={name} data-mark={mark}>
+              <span class="turn__branch" aria-hidden="true"></span>
+              <blockquote class="turn__words"><p>{words}</p></blockquote>
+              <div class="turn__below">
+                <p class="turn__who"><time datetime={`2026-11-23T${at}`}>{at}</time> {who}</p>
+                <p class="turn__says">
+                  <span {...when(name)}>{t.done[name]}</span><span {...when(`${name}-wait`)}>{t.wait}</span><span {...when(`${name}-out`)}>{t.out[name]}</span>
+                </p>
+              </div>
+              <div class="turn__gate"><button class="btn btn--s" type="button" data-toggle={name} data-parity-ignore aria-describedby={`entry-${name}`}>{mark === "in" ? t.leave : t.confirm}</button><span class="turn__on" aria-hidden="true"></span></div>
+              <div class="turn__entry" id={`entry-${name}`}>
+                <p class="turn__file"><b {...when(name)}>{ids[name]}</b><b {...when(`${name}-wait`)}>{t.waits}</b><b {...when(`${name}-out`)}>{t.absent}</b> <span>{file}</span></p>
+                <p class="turn__title">{entry}</p>
+                <p class="turn__more">{more}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <svg class="turns__dot" aria-hidden="true"><path fill="none" /><circle class="dot" r="9" /></svg>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+// The weeks behind climb to today; from there three lines reach the items left, each with its date.
+import { ARROW } from "@mrbogomips/components/line";
+import { DRAWN, GHOST, path, stop } from "@mrbogomips/components/line/drawing";
+import { ahead, CHANCES, dateOf, fillIn, FITS, FRAMES, goalOf, inWords, MONTHS, past, today, verdictOf, xOf } from "./climb";
+import { skillPage } from "./links";
+import { HOME, type Lang } from "./text";
+import { GO_LIVE, ITEMS } from "./week.mjs";
+import Week from "./Week.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].wednesday;
+const items = ITEMS.first;
+const says = fillIn(t.says[verdictOf(items)], { n: items, date: inWords(lang, dateOf(items, "85")) });
+---
+
+<section class="weekday wednesday" id="wednesday" aria-labelledby="wednesday-title">
+  <div class="wrap">
+    <Week lang={lang} day={2} />
+    <div class="part__head"><h2 id="wednesday-title">{t.title}</h2><p>{t.text}</p></div>
+    <div class="climb" data-climb data-lang={lang} data-says={JSON.stringify(t.says)}>
+      <div class="climb__ask">
+        <label class="climb__items" for="items">{t.items} <output for="items" data-items>{items}</output></label>
+        <input class="slide js-only" id="items" type="range" min={ITEMS.min} max={ITEMS.max} value={items} data-parity-ignore />
+        <p class="climb__says" data-verdict={verdictOf(items)}>{says}</p>
+        <p class="climb__fits">{fillIn(t.fits, { n: FITS })}</p>
+      </div>
+      <dl class="climb__dates">
+        {CHANCES.map((chance) => (
+          <div class:list={[`chance chance--${chance}`]}><dt><b>{chance}</b> {t.runs}</dt><dd data-date={chance}>{inWords(lang, dateOf(items, chance))}</dd></div>
+        ))}
+      </dl>
+      {FRAMES.map((frame) => {
+        const live = xOf(frame, GO_LIVE);
+        const [x, y] = today(frame);
+        const goal = goalOf(frame, items);
+        return (
+          <svg class={`climb__draw climb__draw--${frame.name}`} viewBox={`0 0 ${frame.width} ${frame.height}`} style={`--fw:${frame.weight}`} role="img" aria-label={t.scene} data-frame={frame.name} data-in>
+            <line class="climb__live" x1={live} x2={live} y1={frame.top - 12} y2={frame.height - frame.foot + 8} />
+            <text class="fig__t fig__t--strong" x={live} y={frame.top - 22} text-anchor="middle">{t.goLive}</text>
+            <line class="climb__goal" x1={x} x2={frame.width} y1={goal} y2={goal} data-goal />
+            <Fragment set:html={path(past(frame), "ln draw", DRAWN)} />
+            {CHANCES.map((chance) => <path class={`${GHOST} climb__way climb__way--${chance}`} d={ahead(frame, items, chance)} data-way={chance} />)}
+            <Fragment set:html={stop(x, y, frame.weight * 0.95)} />
+            <text class="fig__t" x={x - frame.weight * 1.8} y={y - frame.weight} text-anchor="end">{t.today}</text>
+            {CHANCES.map((chance) => <circle class={chance === "85" ? "dot" : "st st--thin"} cx={xOf(frame, dateOf(items, chance))} cy={goal} r={chance === "85" ? frame.weight * 1.15 : frame.weight * 0.75} data-end={chance} />)}
+            {MONTHS.map((day) => <text class="fig__t" x={xOf(frame, day)} y={frame.height - 6} text-anchor="middle">{t.months[Number(day.slice(5, 7)) - 1]}</text>)}
+          </svg>
+        );
+      })}
+    </div>
+    <p class="part__more"><a href={skillPage(lang, "delivery-forecast")}>{t.more}<Fragment set:html={ARROW} /></a></p>
+  </div>
+</section>

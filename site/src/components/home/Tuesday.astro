@@ -1,0 +1,58 @@
+---
+// A question goes back along the decisions, to the one that answers it.
+import { ARROW } from "@mrbogomips/components/line";
+import { skillPage } from "./links";
+import { START, when } from "./state";
+import { HOME, type Lang } from "./text";
+import { inWords } from "./climb";
+import { WEEK } from "./week.mjs";
+import Week from "./Week.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = HOME[lang].tuesday;
+const { now } = HOME[lang];
+const { decision, decisions } = WEEK[lang];
+const trail = [decision, ...[...decisions].reverse()];
+const first = t.questions[0]!.id;
+---
+
+<section class="weekday tuesday" id="tuesday" aria-labelledby="tuesday-title">
+  <div class="wrap">
+    <Week lang={lang} day={1} />
+    <div class="part__head"><h2 id="tuesday-title">{t.title}</h2><p>{t.text}</p></div>
+    <div class="why" data-why>
+      <div class="why__ask">
+        <fieldset class="why__questions">
+          <legend class="vh">{t.ask}</legend>
+          {t.questions.map(({ id, ask }) => <label><input type="radio" name="question" value={id} checked={id === first} /><span>{ask}</span></label>)}
+        </fieldset>
+        <div class="why__answers" aria-live="polite">
+          {t.questions.map(({ id, answer, from }) => (
+            <div class="answer" data-answer={id}>
+              <div {...(id === decision.id ? when("decision") : {})}><p class="answer__text">{answer}</p><p class="answer__from">{from}</p></div>
+              {id === decision.id && <div {...when("!decision")}><p class="answer__text">{t.nothing}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="decision" data-parity-ignore>{now}</button></div>}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="trail" data-trail>
+        <p class="trail__name">{t.log}</p>
+        <ol>
+          <li class="trail__today">{t.today}</li>
+          {trail.map(({ id, title, Date: day, Status }) => (
+            <li class:list={["trail__one", { "is-old": Status === "superseded", "is-on": id === first }]} data-one={id} {...(id === decision.id ? when("decision") : {})}>
+              <p class="trail__when">{inWords(lang, day)} · {id}{Status === "superseded" && <> · {t.replaced}</>}</p>
+              <p class="trail__title">{title}</p>
+            </li>
+          ))}
+        </ol>
+        <span class="trail__dot" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="part__more"><a href={skillPage(lang, "decision-log")}>{t.more}<Fragment set:html={ARROW} /></a></p>
+  </div>
+</section>
