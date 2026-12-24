@@ -18,6 +18,7 @@ export const WEEK = Object.freeze({
       { id: "D-003", title: "Support goes to an external help desk", Date: "2026-09-18", Status: "accepted", "Decided by": "Steering committee", Context: "Over the summer the tickets doubled and took two days a week from the developers.", Decision: "An external help desk answers from October.", Supersedes: "D-001" },
     ],
     decision: { id: "D-004", title: "The go-live moves to 15 January", Date: "2026-11-23", Status: "accepted", "Decided by": "Steering committee", Context: "The acceptance tests need more time.", Decision: "Release 2.0 goes live on 15 January 2027 instead of 18 December." },
+    approved: { title: "Partners sign in with their own account", Date: "2026-11-26", Status: "accepted", "Decided by": "Steering committee", Context: "CR-002: 12 person-days and one sprint more.", Decision: "The request is approved, and the go-live moves on to 29 January 2027." },
     risks: [["R-001", "threat", "If the help desk is not trained by December, the first tickets come back to the team", "people", 3, 3, "mitigate", "Two training sessions in December", "Tech lead", "open", "2026-10-02", "2026-12-04"]],
     risk: ["R-002", "threat", "If the payment test environment stays unstable, the tests slip and the go-live moves again", "supplier", 4, 4, "mitigate", "Tests against a local copy; weekly check with the supplier", "Tech lead", "open", "2026-11-23", "2026-12-04"],
     changes: [{ id: "CR-001", title: "Invoices in a spreadsheet", Raised: "2026-09-02", "Requested by": "Client", Status: "implemented", Description: "Export the list of invoices to a spreadsheet.", Reason: "The month-end check is done by hand.", "Scope impact": "One button more.", "Schedule impact": "none", "Cost impact": "3 person-days", "Risk impact": "none", "Decided by": "Sponsor", "Decided on": "2026-09-10", "Implemented on": "2026-10-02" }],
@@ -33,6 +34,7 @@ export const WEEK = Object.freeze({
       { id: "D-003", title: "L’assistenza passa a un help desk esterno", Date: "2026-09-18", Status: "accepted", "Decided by": "Steering committee", Context: "In estate i ticket sono raddoppiati e hanno tolto agli sviluppatori due giorni a settimana.", Decision: "Da ottobre risponde un help desk esterno.", Supersedes: "D-001" },
     ],
     decision: { id: "D-004", title: "Il go-live passa al 15 gennaio", Date: "2026-11-23", Status: "accepted", "Decided by": "Steering committee", Context: "I test di accettazione richiedono più tempo.", Decision: "Il rilascio 2.0 va in produzione il 15 gennaio 2027 anziché il 18 dicembre." },
+    approved: { title: "Accesso dei partner con il proprio account", Date: "2026-11-26", Status: "accepted", "Decided by": "Steering committee", Context: "CR-002: 12 giorni/uomo e uno Sprint in più.", Decision: "La richiesta è approvata e il go-live passa al 29 gennaio 2027." },
     risks: [["R-001", "threat", "Se l’help desk non è formato entro dicembre, i primi ticket tornano al team", "persone", 3, 3, "mitigate", "Due sessioni di formazione a dicembre", "Tech lead", "open", "2026-10-02", "2026-12-04"]],
     risk: ["R-002", "threat", "Se l’ambiente di prova dei pagamenti resta instabile, i test slittano e il go-live si sposta ancora", "fornitore", 4, 4, "mitigate", "Test su una copia locale; verifica settimanale con il fornitore", "Tech lead", "open", "2026-11-23", "2026-12-04"],
     changes: [{ id: "CR-001", title: "Fatture in un foglio di calcolo", Raised: "2026-09-02", "Requested by": "Cliente", Status: "implemented", Description: "Esportare l’elenco delle fatture in un foglio di calcolo.", Reason: "La verifica di fine mese si fa a mano.", "Scope impact": "Un pulsante in più.", "Schedule impact": "none", "Cost impact": "3 giorni/uomo", "Risk impact": "none", "Decided by": "Sponsor", "Decided on": "2026-09-10", "Implemented on": "2026-10-02" }],
@@ -46,6 +48,9 @@ export const WEEK = Object.freeze({
 /** The day of the review before the go-live. */
 export const GATE = Object.freeze({ id: "G-001", planned: "2027-01-08" });
 
+/** The ID of the decision on the request, after that of Monday or in its place. */
+export const approvedId = (after) => (after ? "D-005" : "D-004");
+
 /**
  * The registers on Friday, as files: name → text.
  * @param {"en" | "it"} lang
@@ -56,11 +61,14 @@ export function registers(lang, confirmed, answer) {
   const w = WEEK[lang];
   const entry = ({ id, title, ...fields }) => [`## ${id} ${title}`, "", ...Object.entries(fields).map(([key, value]) => `- ${key}: ${value}`), ""].join("\n");
   const list = (title, entries) => [`# ${title}`, "", ...entries.map(entry)].join("\n");
+  const decisions = [...w.decisions, ...(confirmed.has("decision") ? [w.decision] : [])];
+  // An approved request is offered to the decision log too; its ID is the next one free.
+  if (confirmed.has("change") && answer === "yes") decisions.push({ id: approvedId(confirmed.has("decision")), ...w.approved });
   const status = { open: "assessed", yes: "approved", no: "rejected" }[answer];
   const decided = answer === "open" ? {} : { "Decided by": "Steering committee", "Decided on": "2026-11-26" };
   const row = ([id, type, risk, category, p, i, ...rest]) => `| ${[id, type, risk, category, p, i, p * i, ...rest].join(" | ")} |`;
   return {
-    "DECISIONS.md": list("Decisions", [...w.decisions, ...(confirmed.has("decision") ? [w.decision] : [])]),
+    "DECISIONS.md": list("Decisions", decisions),
     "RISKS.md": ["# Risks", "", "Scale: 1-5", "", "| ID | Type | Risk | Category | Probability | Impact | Score | Strategy | Response | Owner | Status | Raised | Review |", `|${"---|".repeat(13)}`,
       ...w.risks.map(row), ...(confirmed.has("risk") ? [row(w.risk)] : []), ""].join("\n"),
     "CHANGES.md": list("Changes", [...w.changes, ...(confirmed.has("change") ? [{ ...w.change, Status: status, ...decided }] : [])]),

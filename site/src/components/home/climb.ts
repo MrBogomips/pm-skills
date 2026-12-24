@@ -17,7 +17,7 @@ const LAST = "2027-03-08";
 const TALLEST = DONE + 26;
 
 export interface Frame {
-  readonly name: "wide" | "tall";
+  readonly name: "wide" | "middle" | "tall";
   readonly width: number;
   readonly height: number;
   readonly top: number;
@@ -29,6 +29,7 @@ export interface Frame {
 }
 export const FRAMES: readonly Frame[] = [
   { name: "wide", width: 1200, height: 460, top: 54, foot: 44, before: 560, weight: 9, radius: 12 },
+  { name: "middle", width: 700, height: 420, top: 46, foot: 38, before: 90, weight: 7.5, radius: 8 },
   { name: "tall", width: 350, height: 400, top: 40, foot: 34, before: 45, weight: 6, radius: 5 },
 ];
 

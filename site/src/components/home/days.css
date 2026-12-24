@@ -69,9 +69,11 @@
 .climb__goal { stroke: var(--rule-2); stroke-width: 1.5; }
 .climb__live { stroke: var(--line); stroke-width: 3; }
 .climb__draw .st { fill: var(--ground-2); }
-.climb__draw--wide { display: none; }
+/* Three drawings, so that a label is never under 11 px. */
+.climb__draw:not(.climb__draw--tall) { display: none; }
 @media (min-width: 64rem) { .climb { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .climb__draw { grid-column: 1 / -1; } }
-@media (min-width: 48rem) { .climb__draw--wide { display: block; } .climb__draw--tall { display: none; } }
+@media (min-width: 37.5rem) and (max-width: 63.99rem) { .climb .climb__draw--middle { display: block; } .climb__draw--tall { display: none; } }
+@media (min-width: 64rem) { .climb .climb__draw--wide { display: block; } .climb__draw--tall { display: none; } }
 
 /* ---------- Thursday ---------- */
 .price h3 { font-size: var(--fs-h2); }

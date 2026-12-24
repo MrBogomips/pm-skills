@@ -86,6 +86,8 @@ export interface HomeText {
     sources: Record<"read" | "unread", string>;
     risk: Record<"known" | "fresh", string>;
     decision: string;
+    /** Once the request is approved. */
+    approved: string;
     missing: Record<"risk" | "decision" | "action" | "change", string>;
     todo: string;
     inDays: string;

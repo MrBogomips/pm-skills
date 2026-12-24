@@ -8,7 +8,7 @@ export const it: HomeText = {
     lead: "pm-skills prende quello che si dice in riunione e lo mette a registro: decisioni, rischi, richieste, azioni. Da lì nascono il report di avanzamento, le cose da fare e le previsioni. Ogni voce viene scritta solo dopo una conferma.",
     install: "Installa",
     needs: "Trova una skill",
-    meeting: "Detto allo steering committee",
+    meeting: "Detto allo steering committee di Acme Portal, un progetto inventato",
     written: "Scritto nel progetto",
     said: {
       decision: { at: "10:12", who: "Sponsor", words: "Va bene, allora si va in produzione il 15 gennaio, non a dicembre.", entry: "Il go-live passa al 15 gennaio", file: "Registro delle decisioni", more: "Deciso dallo steering committee" },
@@ -84,7 +84,7 @@ export const it: HomeText = {
     answers: { open: "Non ancora", yes: "Sì", no: "No" },
     says: {
       open: "Valutata, non ancora decisa. Il go-live resta al 15 gennaio.",
-      yes: "Approvata. Il go-live passa al 29 gennaio e il lavoro è tra le cose da fare di venerdì.",
+      yes: "Approvata. Il go-live passa al 29 gennaio: venerdì è scritto nel report, e il lavoro è tra le cose da fare.",
       no: "Respinta. Il go-live resta al 15 gennaio; a registro rimangono la richiesta, il costo e chi ha detto no.",
     },
     dates: ["15 gennaio", "29 gennaio"],
@@ -104,9 +104,10 @@ export const it: HomeText = {
     sources: { read: "Lette: registro dei rischi, registro delle decisioni, report del 20 novembre, Jira, GitHub.", unread: "Lette: registro dei rischi, registro delle decisioni, report del 20 novembre, GitHub. Non letta: Jira." },
     risk: { known: "punteggio 9, aperto. Se l’help desk non è formato entro dicembre, i primi ticket tornano al team.", fresh: "punteggio 16, nuovo. Se l’ambiente di prova dei pagamenti resta instabile, i test slittano e il go-live si sposta ancora." },
     decision: "Il go-live passa al 15 gennaio. Steering committee, 23 novembre.",
+    approved: "Accesso dei partner con il proprio account: il go-live passa al 29 gennaio. Steering committee, 26 novembre.",
     missing: {
       risk: "Dell’ambiente di prova dei pagamenti non si parla: il rischio non è mai stato confermato.",
-      decision: "Niente da segnalare. La nuova data di go-live non è mai stata confermata.",
+      decision: "Lo spostamento al 15 gennaio non compare: la decisione non è mai stata confermata.",
       action: "Nessuno deve chiamare il fornitore dei pagamenti: l’azione non è mai stata confermata.",
       change: "La richiesta dei partner qui non c’è: senza il sì di giovedì non c’è niente da realizzare.",
     },
@@ -131,7 +132,7 @@ export const it: HomeText = {
   },
   rules: {
     title: "Senza un sì non si scrive niente",
-    text: "Le skill leggono, preparano bozze e propongono. A decidere resta chi guida il progetto.",
+    text: "Il lavoro delle skill si ferma alla proposta. A decidere resta chi guida il progetto.",
     facts: [
       { name: "Prima si vede", says: "Una voce di registro, un report, il commento a un ticket: il testo compare sullo schermo prima di essere scritto." },
       { name: "Strumenti in sola lettura", says: "Jira, GitHub o un foglio di calcolo vengono solo letti. Per scriverci servono un’impostazione del progetto e, ogni volta, una conferma." },

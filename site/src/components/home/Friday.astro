@@ -5,7 +5,7 @@ import { fillIn, inWords } from "./climb";
 import { skillPage } from "./links";
 import { START, when } from "./state";
 import { HOME, type Lang, whole } from "./text";
-import { todo, WEEK } from "./week.mjs";
+import { approvedId, todo, WEEK } from "./week.mjs";
 import Week from "./Week.astro";
 
 interface Props {
@@ -37,6 +37,7 @@ const conditions = { action: "action", change: "change yes" };
         <p class="paper__part">{t.parts.decisions}</p>
         <p class="comes" {...when("decision")}><b>{w.decision.id}</b>, {t.decision}</p>
         <div class="comes comes--not" {...when("!decision")}><p>{t.missing.decision}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="decision" data-parity-ignore>{now}</button></div>
+        <p class="comes" {...when("change yes")}><b {...when("decision")}>{approvedId(true)}</b><b {...when("!decision")}>{approvedId(false)}</b>, {t.approved}</p>
         <p class="paper__part">{t.parts.sources}</p>
         {TRACKER.map((state) => <p {...when(state)}>{t.sources[state]}</p>)}
       </article>

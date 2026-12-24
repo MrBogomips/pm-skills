@@ -34,14 +34,3 @@ html:not(.js) .finder .js-only { display: none; }
 .need__skill span[data-does] { display: block; margin-top: .15rem; }
 .need code { font-size: .92em; overflow-wrap: anywhere; }
 @media (min-width: 56rem) { .home .need { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); } .home .need__skill { margin: 0; } }
-
-/* The table below the finder, on the page of the skills: a name stays whole, and on a phone each skill takes the full width. */
-.finder ~ * td:first-child code { white-space: nowrap; }
-@media (max-width: 47.99rem) {
-  .finder ~ * :is(table, tbody) { display: block; min-width: 0; width: 100%; }
-  .finder ~ * thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .finder ~ * tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem; padding-block: .8rem; border-bottom: 1px solid var(--rule); }
-  .finder ~ * td { padding: 0; border: 0; min-width: 0; }
-  .finder ~ * td:nth-child(2) { font-size: var(--fs-small); color: var(--ink-2); }
-  .finder ~ * td:last-child { flex-basis: 100%; }
-}

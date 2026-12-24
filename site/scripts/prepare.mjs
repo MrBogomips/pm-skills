@@ -251,11 +251,13 @@ const INDEX = "skills/index";
 /** Where a generated page is written: `skills/<name>.md`, `skills/index.mdx`, `start.md`, under `it/` for Italian. */
 const pagePath = (lang, id) => join(site, "src/content/docs", lang === "en" ? "" : lang, `${id}.${id === INDEX ? "mdx" : "md"}`);
 
-/** The list of skills with the finder above it. MDX reads braces as code: the list holds none outside code. */
+/** The list of skills with the finder above it. MDX reads a brace outside code as an expression: it is escaped. */
 export function withFinder(markdown, lang) {
   const end = markdown.indexOf("\n---\n", 4) + 5;
+  const braces = (text) => text.replace(/[{}]/g, (brace) => (brace === "{" ? "&#123;" : "&#125;"));
+  const body = fencedRuns(markdown.slice(end)).map((run) => (run.code ? run.text : mapOutsideCodeSpans(run.text, braces))).join("\n");
   const up = "../".repeat(lang === "en" ? 3 : 4);
-  return `${markdown.slice(0, end)}\nimport Finder from "${up}components/finder/Finder.astro";\n\n<Finder lang="${lang}" />\n${markdown.slice(end)}`;
+  return `${markdown.slice(0, end)}\nimport Finder from "${up}components/finder/Finder.astro";\n\n<Finder lang="${lang}" />\n${body}`;
 }
 
 function writePage(lang, id, markdown) {

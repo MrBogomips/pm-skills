@@ -8,7 +8,7 @@ export const en: HomeText = {
     lead: "pm-skills takes what is said in a meeting and puts it on record: decisions, risks, requests, actions. The status report, the to-do list and the forecasts start from there. Every entry waits for a yes.",
     install: "Install",
     needs: "Find a skill",
-    meeting: "Said in the steering committee",
+    meeting: "Said in the steering committee of Acme Portal, an invented project",
     written: "Written in the project",
     said: {
       decision: { at: "10:12", who: "Sponsor", words: "All right, then: we go live on 15 January, not in December.", entry: "The go-live moves to 15 January", file: "Decision log", more: "Decided by the steering committee" },
@@ -84,7 +84,7 @@ export const en: HomeText = {
     answers: { open: "Not yet", yes: "Yes", no: "No" },
     says: {
       open: "Assessed, not decided. The go-live stays on 15 January.",
-      yes: "Approved. The go-live moves to 29 January, and the work is on Friday’s to-do list.",
+      yes: "Approved. The go-live moves to 29 January: Friday’s report says so, and the work is on the to-do list.",
       no: "Rejected. The go-live stays on 15 January; the log keeps the request, its price and who said no.",
     },
     dates: ["15 January", "29 January"],
@@ -104,9 +104,10 @@ export const en: HomeText = {
     sources: { read: "Read: risk register, decision log, report of 20 November, Jira, GitHub.", unread: "Read: risk register, decision log, report of 20 November, GitHub. Not read: Jira." },
     risk: { known: "score 9, open. If the help desk is not trained by December, the first tickets come back to the team.", fresh: "score 16, new. If the payment test environment stays unstable, the tests slip and the go-live moves again." },
     decision: "The go-live moves to 15 January. Steering committee, 23 November.",
+    approved: "Partners sign in with their own account: the go-live moves on to 29 January. Steering committee, 26 November.",
     missing: {
       risk: "Not a word on the payment test environment: the risk was never confirmed.",
-      decision: "Nothing to report. The new go-live date was never confirmed.",
+      decision: "No trace of the move to 15 January: the decision was never confirmed.",
       action: "Nobody is due to call the payment supplier: the action was never confirmed.",
       change: "The partners’ request is not here: no yes on Thursday, nothing to implement.",
     },
@@ -131,7 +132,7 @@ export const en: HomeText = {
   },
   rules: {
     title: "Nothing is written without a yes",
-    text: "The skills read, draft and propose. Deciding stays with those who run the project.",
+    text: "A skill goes as far as a proposal. Deciding stays with those who run the project.",
     facts: [
       { name: "Shown first", says: "An entry, a report, a comment on a ticket: the text is on screen before it is written anywhere." },
       { name: "Tools stay read-only", says: "Jira, GitHub or a spreadsheet are only read. Writing to one takes a setting in the project and a confirmation each time." },

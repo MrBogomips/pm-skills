@@ -53,6 +53,9 @@ const SMALL_WORDS = new Set(
 /** Words that are small ones elsewhere and say a need when little else is written. */
 const TELLING = new Set("who when why how chi quando perche quanto".split(" "));
 
+/** Words of the readers that the READMEs say otherwise. */
+const SAID_AS = new Map(Object.entries({ vacation: "absences", vacations: "absences", leave: "absences", sick: "absences", ferie: "assenze", malattia: "assenze", permessi: "assenze" }));
+
 export const wordsOf = (text) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9#]+/).filter((word) => word.length > 0);
 
@@ -101,7 +104,7 @@ const CLOSE = 0.4;
  */
 export function find(query, entries, most = 5) {
   const typed = wordsOf(query);
-  const telling = typed.filter((word) => !SMALL_WORDS.has(word));
+  const telling = typed.filter((word) => !SMALL_WORDS.has(word)).map((word) => SAID_AS.get(word) ?? word);
   const small = typed.filter((word) => TELLING.has(word));
   if (telling.length === 0 && small.length === 0) return [];
   const indexed = entries.map((entry) => ({ entry, said: wordsOf(entry.said), does: wordsOf(entry.does) }));
