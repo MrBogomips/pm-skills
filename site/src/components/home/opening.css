@@ -44,8 +44,8 @@ html:not(.js) .home .js-only { display: none; }
 
 /* ---------- what was said ---------- */
 .turns { position: relative; }
-.turns__names { display: grid; padding: 1.4rem 0 .4rem 3.25rem; font-size: var(--fs-small); color: var(--chalk-2); }
-.turns__names::before { content: ""; position: absolute; left: calc(.625rem - var(--l) / 2); top: -3.25rem; height: 7.6rem; border-left: var(--l) solid var(--chalk); }
+.turns__names { position: relative; display: grid; padding: 1.4rem 0 .4rem 3.25rem; font-size: var(--fs-small); color: var(--chalk-2); }
+.turns__names::before { content: ""; position: absolute; left: calc(.625rem - var(--l) / 2); top: -3.25rem; bottom: 0; border-left: var(--l) solid var(--chalk); }
 .turns ul { position: relative; }
 .turn { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-left: 3.25rem; }
 /* From the meeting to the gate. The branch draws the line down to its corner and out to the button. */

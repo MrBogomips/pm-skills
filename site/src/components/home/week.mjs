@@ -29,7 +29,7 @@ export const WEEK = Object.freeze({
   },
   it: {
     decisions: [
-      { id: "D-001", title: "L’assistenza resta al team", Date: "2026-03-05", Status: "superseded", "Decided by": "Sponsor", Context: "Nei primi mesi sono attesi pochi ticket.", Decision: "Ai ticket rispondono gli sviluppatori, a turno.", "Superseded by": "D-003" },
+      { id: "D-001", title: "L’assistenza resta in carico al team", Date: "2026-03-05", Status: "superseded", "Decided by": "Sponsor", Context: "Nei primi mesi sono attesi pochi ticket.", Decision: "Ai ticket rispondono gli sviluppatori, a turno.", "Superseded by": "D-003" },
       { id: "D-002", title: "Globex Pay per i pagamenti", Date: "2026-06-10", Status: "accepted", "Decided by": "Steering committee", Context: "Il cliente vuole carte e bonifici da un solo fornitore.", Options: "(A) Globex Pay; (B) due fornitori, uno per tipo di pagamento.", Decision: "Globex Pay per entrambi." },
       { id: "D-003", title: "L’assistenza passa a un help desk esterno", Date: "2026-09-18", Status: "accepted", "Decided by": "Steering committee", Context: "In estate i ticket sono raddoppiati e hanno tolto agli sviluppatori due giorni a settimana.", Decision: "Da ottobre risponde un help desk esterno.", Supersedes: "D-001" },
     ],
