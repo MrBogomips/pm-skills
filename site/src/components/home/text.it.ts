@@ -68,7 +68,7 @@ export const it: HomeText = {
     more: "Tutto su delivery-forecast",
   },
   thursday: {
-    title: "Quanto costa un sì, prima di dirlo",
+    title: "L’impatto di una modifica, prima di approvarla",
     text: "Lunedì il cliente ha chiesto una cosa in più. Prima che qualcuno risponda, gli effetti su ambito, tempi, costi e rischi sono già scritti e hanno superato una revisione critica.",
     request: "Accesso dei partner con il proprio account",
     asked: "CR-002, richiesta dal cliente",

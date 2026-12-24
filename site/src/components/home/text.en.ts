@@ -68,7 +68,7 @@ export const en: HomeText = {
     more: "All about delivery-forecast",
   },
   thursday: {
-    title: "The price of a yes, before the yes",
+    title: "The impact of a change, before it is approved",
     text: "On Monday the client asked for one more thing. Before anyone answers, its effects on scope, schedule, cost and risk are written down, and a critical review has gone over them.",
     request: "Partners sign in with their own account",
     asked: "CR-002, asked by the client",
