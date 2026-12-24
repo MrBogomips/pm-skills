@@ -22,8 +22,8 @@ const skillGroups = groupByDomain(parseComponents(readme)).map((g) => ({
 export default defineSiteConfig("pm-skills", {
   zoomImages: true,
   valueProposition: {
-    en: "say it once, find it in the report",
-    it: "detto una volta, già nel report",
+    en: "project governance, from decisions to reports",
+    it: "governo del progetto, dalle decisioni ai report",
   },
   navigation: {
     en: [{ label: "Skills", path: "skills/" }, { label: "Install", path: "start/" }],

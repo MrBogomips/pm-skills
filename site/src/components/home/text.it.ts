@@ -4,8 +4,8 @@ export const it: HomeText = {
   days: [["Lunedì", "Lun"], ["Martedì", "Mar"], ["Mercoledì", "Mer"], ["Giovedì", "Gio"], ["Venerdì", "Ven"]],
   week: "Una settimana del progetto",
   monday: {
-    title: "Basta dirlo una volta: nel report c’è già.",
-    lead: "pm-skills mette a registro ciò che si dice in riunione: decisioni, rischi, richieste di modifica, azioni. Da lì nascono il report di avanzamento, le cose da fare e le previsioni. Ogni voce viene scritta solo dopo conferma.",
+    title: "Governare ambito, tempi, costi e rischi, e renderne conto.",
+    lead: "pm-skills affianca il project manager nel governo del progetto. Decisioni, rischi, richieste di modifica e azioni vengono registrati una volta sola, dopo conferma. Da quei registri e dagli strumenti già in uso partono i report per lo steering committee e gli stakeholder, e le previsioni su tempi e costi.",
     install: "Installa",
     needs: "Trova una skill",
     meeting: "Detto allo steering committee di Acme Portal, un progetto inventato",

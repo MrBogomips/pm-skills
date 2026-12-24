@@ -4,8 +4,8 @@ export const en: HomeText = {
   days: [["Monday", "Mon"], ["Tuesday", "Tue"], ["Wednesday", "Wed"], ["Thursday", "Thu"], ["Friday", "Fri"]],
   week: "A week of the project",
   monday: {
-    title: "Say it once. It’s already in the report.",
-    lead: "pm-skills takes what is said in a meeting and puts it on record: decisions, risks, requests, actions. The status report, the to-do list and the forecasts start from there. Every entry waits for a yes.",
+    title: "Governing scope, schedule, cost and risk, and reporting on them.",
+    lead: "pm-skills supports the project manager in governing the project. Decisions, risks, change requests and actions are recorded once, after confirmation. Reports to the steering committee and the stakeholders, and forecasts of dates and costs, draw on those registers and on the tools already in use.",
     install: "Install",
     needs: "Find a skill",
     meeting: "Said in the steering committee of Acme Portal, an invented project",
