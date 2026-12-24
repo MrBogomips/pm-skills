@@ -34,3 +34,4 @@ html:not(.js) .finder .js-only { display: none; }
 .need__skill span[data-does] { display: block; margin-top: .15rem; }
 .need code { font-size: .92em; overflow-wrap: anywhere; }
 @media (min-width: 56rem) { .home .need { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); } .home .need__skill { margin: 0; } }
+.need q { quotes: "“" "”"; }
