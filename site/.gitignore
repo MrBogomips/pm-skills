@@ -7,3 +7,4 @@ src/content/docs/start.md
 # and, from the translations in i18n/ that are still fresh, their Italian copies.
 src/content/docs/it/skills/
 src/content/docs/it/start.md
+src/generated/
