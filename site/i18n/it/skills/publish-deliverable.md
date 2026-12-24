@@ -1,6 +1,6 @@
 ---
 source: "skills/publish-deliverable/README.md"
-sourceHash: "ac88f58a8ae7fbac"
+sourceHash: "34eda2b84e5bfde1"
 title: "Guida alla skill publish-deliverable"
 description: "Converte un deliverable Markdown in Word, PDF, slide, email o in un artefatto tramite il renderer dichiarato dal progetto."
 ---
