@@ -156,6 +156,7 @@ claim the READMEs, `DESIGN.md` or the agent files do not support. An agent page 
 
 ## Publishing
 
-`.github/workflows/pages.yml` writes the generated pages, checks the sources, builds the site with the harness's
-build checks, runs the browser and preview gates on every push to `main` that touches the site or the READMEs,
-and deploys `site/dist/` to GitHub Pages (the repository's Pages source must be "GitHub Actions").
+`.github/workflows/pages.yml` writes the generated pages, checks the sources, runs `pnpm test`, builds the site with
+the harness's build checks and runs the browser and preview gates on every push to `main` that touches the site, the
+READMEs, the plugin's manifest (the home shows its version) or `shared/scripts/`, and deploys `site/dist/` to
+GitHub Pages (the repository's Pages source must be "GitHub Actions").
