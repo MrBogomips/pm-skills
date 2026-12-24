@@ -68,7 +68,7 @@ export const it: HomeText = {
     more: "Tutto su delivery-forecast",
   },
   thursday: {
-    title: "Quanto costa un sì, prima di dirlo",
+    title: "L’impatto di una modifica, prima di approvarla",
     text: "Lunedì il cliente ha chiesto una cosa in più. Prima che qualcuno risponda, gli effetti su ambito, tempi, costi e rischi sono già scritti e hanno superato una revisione critica.",
     request: "Accesso dei partner con il proprio account",
     asked: "CR-002, richiesta dal cliente",
@@ -89,7 +89,7 @@ export const it: HomeText = {
     },
     dates: ["15 gennaio", "29 gennaio"],
     goLive: "go-live",
-    ifYes: "con un sì",
+    ifYes: "se approvata",
     missing: "Lunedì la richiesta è stata esclusa. Quanto costi non si sa, perché nessuno è stato incaricato di valutarla.",
     more: "Tutto su change-request",
   },
@@ -131,7 +131,7 @@ export const it: HomeText = {
     every: "Tutte le skill in una tabella",
   },
   rules: {
-    title: "Senza un sì non si scrive niente",
+    title: "Senza conferma non si scrive niente",
     text: "Il lavoro delle skill si ferma alla proposta. A decidere resta chi guida il progetto.",
     facts: [
       { name: "Prima si vede", says: "Una voce di registro, un report, il commento a un ticket: il testo compare sullo schermo prima di essere scritto." },
