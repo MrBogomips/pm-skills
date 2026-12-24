@@ -89,7 +89,7 @@ export const it: HomeText = {
     },
     dates: ["15 gennaio", "29 gennaio"],
     goLive: "go-live",
-    ifYes: "con un sì",
+    ifYes: "se approvata",
     missing: "Lunedì la richiesta è stata esclusa. Quanto costi non si sa, perché nessuno è stato incaricato di valutarla.",
     more: "Tutto su change-request",
   },
@@ -131,7 +131,7 @@ export const it: HomeText = {
     every: "Tutte le skill in una tabella",
   },
   rules: {
-    title: "Senza un sì non si scrive niente",
+    title: "Senza conferma non si scrive niente",
     text: "Il lavoro delle skill si ferma alla proposta. A decidere resta chi guida il progetto.",
     facts: [
       { name: "Prima si vede", says: "Una voce di registro, un report, il commento a un ticket: il testo compare sullo schermo prima di essere scritto." },

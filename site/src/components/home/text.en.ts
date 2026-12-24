@@ -85,12 +85,12 @@ export const en: HomeText = {
     says: {
       open: "Assessed, not decided. The go-live stays on 15 January.",
       yes: "Approved. The go-live moves to 29 January: Friday’s report says so, and the work is on the to-do list.",
-      no: "Rejected. The go-live stays on 15 January; the log keeps the request, its price and who said no.",
+      no: "Rejected. The go-live stays on 15 January; the log keeps the request, its cost and who rejected it.",
     },
     dates: ["15 January", "29 January"],
     goLive: "go-live",
-    ifYes: "with a yes",
-    missing: "The request was left out on Monday. Nobody knows its price, because nobody was asked to work it out.",
+    ifYes: "if approved",
+    missing: "The request was left out on Monday. Its cost is not known, because nobody was asked to assess it.",
     more: "All about change-request",
   },
   friday: {
@@ -131,7 +131,7 @@ export const en: HomeText = {
     every: "Every skill, in one table",
   },
   rules: {
-    title: "Nothing is written without a yes",
+    title: "Nothing is written without confirmation",
     text: "A skill goes as far as a proposal. Deciding stays with those who run the project.",
     facts: [
       { name: "Shown first", says: "An entry, a report, a comment on a ticket: the text is on screen before it is written anywhere." },
@@ -146,7 +146,7 @@ export const en: HomeText = {
     title: "Two commands, then plain words",
     steps: [
       { name: "Install the plugin", says: "In Claude Code, on macOS or Linux, with Python 3 and git." },
-      { name: "Set up the project", says: "In the project’s folder. The settings are proposed from what is already there, and written after a yes." },
+      { name: "Set up the project", says: "In the project’s folder. The settings are proposed from what is already there, and written after confirmation." },
       { name: "Ask", says: "From here on, no command is needed." },
     ],
     words: "write the minutes of today’s steering committee",
