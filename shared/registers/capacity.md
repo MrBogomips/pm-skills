@@ -98,5 +98,5 @@ python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/capacity_register.py" forecast --d
 
 The command prints the average done per sprint; with the person-days of those sprints and of the one to plan (from
 `available`), it scales what was done to the days available and shows the working. Exit status 2 on a usage error or a sprint
-with no person-days. Use the person-days only when the allocation covers every past sprint whole: the days before a
+with work done in no person-days. Use the person-days only when the allocation covers every past sprint whole: the days before a
 member's first allocation count as 0 and would inflate the forecast. Otherwise leave them out.

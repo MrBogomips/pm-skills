@@ -389,8 +389,9 @@ def _forecast_cli(argv: list[str]) -> int:
     problem = None
     if (args.days is None) != (args.available is None):
         problem = "give --days and --available together"
-    elif args.days and (len(args.days) != len(args.done) or 0 in args.days or len(args.available) != 1):
-        problem = ("--days needs one number above zero per sprint of --done, and --available one number; when the "
+    elif args.days and (len(args.days) != len(args.done) or not sum(args.days) or len(args.available) != 1
+                        or any(done and not days for done, days in zip(args.done, args.days))):
+        problem = ("--days needs one number per sprint of --done, above zero where work was done, and --available one; when the "
                    "register does not cover a past sprint, leave both out")
     if problem:
         print(problem, file=sys.stderr)

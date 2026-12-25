@@ -834,11 +834,14 @@ class CommandLines(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("36 points in 120 person-days", result.stdout)
         self.assertIn("Forecast = 36 / 120 × 30 = 9.0 points", result.stdout)
+        closed = self.run_script("capacity_register.py", "forecast", "--done", "18,0,20", "--days", "14,0,14",
+                                 "--available", "14")
+        self.assertIn("Forecast = 38 / 28 × 14 = 19.0 items", closed.stdout, closed.stderr)
         plain = self.run_script("capacity_register.py", "forecast", "--done", "12,10,15")
         self.assertEqual(plain.returncode, 0, plain.stderr)
         self.assertIn("Average per sprint = 37 / 3 = 12.3 items", plain.stdout)
         for bad in (("--done", "12,x"), ("--done", ""), ("--done", "12,10", "--days", "40", "--available", "30"),
-                    ("--done", "12", "--days", "0", "--available", "30"),
+                    ("--done", "12", "--days", "0", "--available", "30"), ("--done", "0", "--days", "0", "--available", "30"),
                     ("--done", "18,21,20", "--days", "0,0,10", "--available", "20"), ("--done", "12", "--days", "40"),
                     ("--done", "12", "--available", "40"), ("--done", "-1")):
             self.assertEqual(self.run_script("capacity_register.py", "forecast", *bad).returncode, 2, bad)
