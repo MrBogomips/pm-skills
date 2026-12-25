@@ -29,7 +29,7 @@ DATE_IN_TEXT_RE = re.compile(
     r"\b\d{4}-\d{2}-\d{2}\b|(?<![\d+.-])(?:0?[1-9]|[12]\d|3[01])[-.](?:0?[1-9]|1[0-2])[-.](?:19|20)\d\d\b"
     r"|\b(?:19|20)\d\d\s*[-–]\s*(?:19|20)\d\d\b")  # and ranges of years
 # `+` and nine digits or more, close together: a phone number however it is grouped, with short groups in parentheses.
-INTERNATIONAL_RE = re.compile(r"(?<!\w)\+(?=(?:[\s().-]{0,2}\d){9})\d(?:[\s.-]{0,2}\d|\s?\(\d{1,4}\)\s?){6,}")
+INTERNATIONAL_RE = re.compile(r"(?<!\w)\+(?=(?:[\s().-]{0,2}\d){9})(?:\d{1,3}\)\s?)?\d(?:[\s.-]{0,2}\d|\s?\(\d{1,4}\)\s?){6,}")
 NOT_PHONE_RE = re.compile("|".join((
     r"\b[A-Z]+-\d{3,}\b",  # IDs
     rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_COUNTRY}{DOTTED_THOUSANDS} ?{CURRENCY}|(?<!\w)\+{THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
