@@ -25,8 +25,9 @@ NO_COUNTRY = r"(?<![\d+.])(?<!\+\d )(?<!\+\d\d )(?<!\+\d\d\d )"  # not the rest 
 NO_PREFIX = NO_COUNTRY + r"(?<!\d )"  # nor, for groups separated by spaces, the rest of a longer run
 DOTTED_THOUSANDS = r"\d{1,3}(?:\.\d{3})+"
 DOTTED_PHONE = r"(?:0\d(?:\.?\d){7}|\d{3}\.\d{3}\.\d{3,4}(?![\d.]*\d))"
+DATE_IN_TEXT_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[-.]\d{1,2}[-.]\d{4}\b")
+INTERNATIONAL_RE = re.compile(r"(?<!\w)\+\d(?:[\s().-]{0,2}\d){8,}")  # a phone number however it is grouped
 NOT_PHONE_RE = re.compile("|".join((
-    r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[-.]\d{1,2}[-.]\d{4}\b",  # dates
     r"\b[A-Z]+-\d{3,}\b",  # IDs
     rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_COUNTRY}{DOTTED_THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
     rf"{NO_COUNTRY}(?!{DOTTED_PHONE})\d+(?:\.\d+){{2,}}\b",  # versions, outline numbers, IP addresses
@@ -135,7 +136,8 @@ def _has_phone(value: str) -> bool:
         text = match.group(1)
         return MARK if text.isdigit() or not PHONE_RE.fullmatch(text.strip()) else f"{MARK}{text}{MARK}"
 
-    return PHONE_RE.search(NOT_PHONE_RE.sub(MARK, CODE_RE.sub(code, value))) is not None
+    text = DATE_IN_TEXT_RE.sub(MARK, CODE_RE.sub(code, value))
+    return bool(INTERNATIONAL_RE.search(text) or PHONE_RE.search(NOT_PHONE_RE.sub(MARK, text)))
 
 
 def check_contacts(line: int, column: str, value: str, errors: list[str], phone: bool = True) -> None:
