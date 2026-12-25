@@ -14,7 +14,7 @@ DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 SEPARATOR_CELL_RE = re.compile(r"^:?-+:?$")
 EMAIL_RE = re.compile(r"[^\s@]+@[^\s@]+\.[^\W\d_]{2,}")
 # A package at a version (react@18.2.0) and a git remote (git@host:path) are not addresses.
-NOT_EMAIL_RE = re.compile(r"@v?\d+(?:\.\d+)+(?:[-+][\w.-]+)?(?!\w)|\bgit@[\w.-]+:\S+")
+NOT_EMAIL_RE = re.compile(r"@v?\d+(?:\.\d+)+(?:[-+][\w.-]+)?(?!\w|\.[A-Za-z])|\bgit@[\w.-]+:\S+")
 PHONE_RE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
 # What looks like a phone number and is not one. A replaced match leaves a mark that no phone number crosses.
 CODE_RE = re.compile(r"`([^`]*)`")
@@ -25,12 +25,16 @@ NO_COUNTRY = r"(?<![\d+.])(?<!\+\d )(?<!\+\d\d )(?<!\+\d\d\d )"  # not the rest 
 NO_PREFIX = NO_COUNTRY + r"(?<!\d )"  # nor, for groups separated by spaces, the rest of a longer run
 DOTTED_THOUSANDS = r"\d{1,3}(?:\.\d{3})+"
 DOTTED_PHONE = r"(?:0\d(?:\.?\d){7}|\d{3}\.\d{3}\.\d{3,4}(?![\d.]*\d))"
-DATE_IN_TEXT_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[-.]\d{1,2}[-.]\d{4}\b")
-INTERNATIONAL_RE = re.compile(r"(?<!\w)\+\d(?:[\s().-]{0,2}\d){8,}")  # a phone number however it is grouped
+DATE_IN_TEXT_RE = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}\b|(?<![\d+.-])(?:0?[1-9]|[12]\d|3[01])[-.](?:0?[1-9]|1[0-2])[-.](?:19|20)\d\d\b"
+    r"|\b(?:19|20)\d\d\s*[-–]\s*(?:19|20)\d\d\b")  # and ranges of years
+# `+` and nine digits or more, close together: a phone number however it is grouped, with short groups in parentheses.
+INTERNATIONAL_RE = re.compile(r"(?<!\w)\+(?=(?:[\s().-]{0,2}\d){9})\d(?:[\s.-]{0,2}\d|\s?\(\d{1,4}\)\s?){6,}")
 NOT_PHONE_RE = re.compile("|".join((
     r"\b[A-Z]+-\d{3,}\b",  # IDs
     rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_COUNTRY}{DOTTED_THOUSANDS} ?{CURRENCY}|(?<!\w)\+{THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
     rf"{NO_COUNTRY}(?!{DOTTED_PHONE})\d+(?:\.\d+){{2,}}\b",  # versions, outline numbers, IP addresses
+    r"\+\d+(?:\.\d+)+\b",  # signed amounts and version suffixes, too short for a phone number
     rf"\b\d{{4,}}\s*[-–]\s*\d{{4,}} ?{CURRENCY}|\b\d{{4}}\s*[-–]\s*\d{{4}}\b",  # ranges of amounts and of years
 )))
 MARK = " ~ "
@@ -132,9 +136,10 @@ def backtick_path(value: str) -> Optional[str]:
 
 def _has_phone(value: str) -> bool:
     def code(match: "re.Match[str]") -> str:
-        """Code is not a phone number, unless it is digits with separators or a plus sign."""
-        text = match.group(1)
-        return MARK if text.isdigit() or not PHONE_RE.fullmatch(text.strip()) else f"{MARK}{text}{MARK}"
+        """Code is not a phone number, unless it is written as one: digits and separators after `+`, `(` or `0`."""
+        text = match.group(1).strip()
+        phone = text[:1] in ("+", "(", "0") and not text.isdigit() and not set(text) - set("+() .-0123456789")
+        return f"{MARK}{text}{MARK}" if phone else MARK
 
     text = DATE_IN_TEXT_RE.sub(MARK, CODE_RE.sub(code, value))
     return bool(INTERNATIONAL_RE.search(text) or PHONE_RE.search(NOT_PHONE_RE.sub(MARK, text)))

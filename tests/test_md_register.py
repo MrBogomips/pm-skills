@@ -32,7 +32,9 @@ class Contacts(unittest.TestCase):
                       "(02) 1234 5678", "01.23.45.67.89", "+1 (555) 123-4567", "3331234567", "+39 333 123 000",
                       "TEL 612 345 678", "FAX 021 234 567", "CEO 612 345 678", "call 612 345 678 CET", "800 123 000",
                       "tel 02 123 000", "612.345.678", "333.123.456", "02.12.345678", "+44 20.7946.0958", "+1 555.123.4567", "+39 02 12.34.56.78",
-                      "+33 (0)1 23.45.67.89", "+41 44 668.18.00", "+39 347 123.45.67", "(612) 345.678.9012",
+                      "+33 (0)1 23.45.67.89", "+41 44 668.18.00", "+39 347 123.45.67",
+                      "+49-30-1234-567", "+49 30-12-3456", "+45 12-34-5678", "+39 02.12.34.5678", "+44.20.7946.0958",
+                      "`+39 02 1234567`", "`02 1234 5678`", "(612) 345.678.9012",
                       "`123` call 333 1234567 `456`"):
             self.assertTrue(any("phone number" in e for e in contacts(value)), value)
 
@@ -45,12 +47,15 @@ class Contacts(unittest.TestCase):
                       "`4500012345`", "1 250 000 requests", "250.000.000 EUR", "0.10.20260101",
                       "VLAN 10 192.168.1.10", "on 2026-12-01 192.168.1.10 went down", "Windows 11 10.0.22631",
                       "192.168.1.10 192.168.1.11", "subnet 192.168.100.0 255.255.255.0", "2026 1.250.000 EUR",
-                      "at 10:00 UTC+2 2026-12-01 10:30", "+45000 - 60000 EUR", "+1 250 000 EUR", "+8100.00 EUR"):
+                      "at 10:00 UTC+2 2026-12-01 10:30", "+45000 - 60000 EUR", "+1 250 000 EUR", "+8100.00 EUR", "+15 (2024-2026)", "+20 2025-2026", "+10 (1.250.000 EUR)",
+                      "+3 (192.168.10.12)", "+1.250.000 users", "+1.250.000,00 €", "1.4.2+2026.11.20", "+10.0.19041",
+                      "`49152-65535`", "`8080 8443 9090`", "`20261120-103000`", "`45.464203`"):
             self.assertEqual(contacts(value), [], value)
 
     def test_email_addresses_are_rejected(self):
         for value in ("ada@acme.example", "`ada@acme.example`", "mailto:a.b@mail.acme.io", "Ada <ada@4acme.com>",
-                      "git@acme.example", "react@18.2.0,mario@acme.example", "mario@3.14studio.com"):
+                      "git@acme.example", "react@18.2.0,mario@acme.example", "mario@3.14studio.com", "a@1.2.com",
+                      "ops@10.20.example.net"):
             self.assertTrue(any("email" in e for e in contacts(value)), value)
 
     def test_package_versions_and_git_remotes_are_not_email_addresses(self):
