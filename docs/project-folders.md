@@ -11,7 +11,7 @@ other registers, and documents placed where the project says. `/pm-skills:projec
 
 ## The pieces
 
-**The declaration.** The project's `AGENTS.md` (or `CLAUDE.md`) declares one line about the plugin and nothing else:
+**The declaration.** The project's `AGENTS.md` (or `CLAUDE.md`) declares one line about the plugin, and no other register:
 
 ```markdown
 - Project register: `PROJECT.md`
@@ -45,18 +45,20 @@ At setup you pick one of two naming presets for documents:
 
 In the coded preset, `<PROJ>` is the project's internal code and `NNN` counts per document type. The type codes
 have defaults (`SR` for a status report, `MM` for minutes, `MB` for a meeting brief) and a project may redefine
-them. The name is computed by a script, never made up.
+them. The name is computed by a script, never made up. When a document of that type already has the same date and
+slug, the script stops: a different document needs a slug, the same one is revised.
 
 Every document has a `version` in its frontmatter. A revision changes the document in place and raises the version:
 major for a change of content or structure, minor for compatible extensions and clarifications, patch for form and
-formatting. Putting the version in the file name is an option, off by default. A distribution format keeps the base
+formatting. Putting the version in the file name is an option, off by default: then
+a revision is a new file, and the old one stays. A distribution format keeps the base
 name of its Markdown source.
 
 ## Everything under git
 
 The project is under git, which keeps the history of every register and document. If it is not,
 `project-setup` explains why it matters and proposes `git init`. That is why registers are plain Markdown, entries
-are never deleted and a revision happens in place.
+are never deleted and a revision happens in place, unless the file name carries the version.
 
 ## Example: the Acme project
 

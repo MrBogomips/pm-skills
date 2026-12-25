@@ -65,8 +65,8 @@ only for registers the project declares:
 
 You accept all, some or none. The minutes are written as a draft first, because the registers cite them as their
 source. After each keeper writes, it reports the IDs (`D-004`, `R-007`, `CR-003`, `AC-021`),
-and the skill puts them in the minutes under Decisions, Actions, Risks raised and Open questions. A declined
-proposal is not recorded; if you want a trace, it goes under Internal notes.
+and the skill puts them in the minutes under Decisions, Actions, Risks raised and Open questions. The
+minutes then become `issued`, unless you hold them back. A declined proposal is not recorded; if you want a trace, it goes under Internal notes.
 
 ### A change request raised in the meeting
 
