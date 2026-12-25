@@ -12,20 +12,25 @@ from typing import Callable, Optional
 
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 SEPARATOR_CELL_RE = re.compile(r"^:?-+:?$")
-EMAIL_RE = re.compile(r"\S+@\S+\.[^\W\d_]{2,}")
+EMAIL_RE = re.compile(r"[^\s@]+@[^\s@]+\.[^\W\d_]{2,}")
 # A package at a version (react@18.2.0) and a git remote (git@host:path) are not addresses.
-NOT_EMAIL_RE = re.compile(r"@v?\d+\.\d\S*|\bgit@[\w.-]+:\S+")
+NOT_EMAIL_RE = re.compile(r"@v?\d+(?:\.\d+)+(?:[-+][\w.-]+)?(?!\w)|\bgit@[\w.-]+:\S+")
 PHONE_RE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
-CURRENCY = r"(?:[A-Z]{3}\b|[€$£])"
-THOUSANDS = r"\d{1,3}(?: \d{3})+"
+# What looks like a phone number and is not one. A replaced match leaves a mark that no phone number crosses.
+CODE_RE = re.compile(r"`([^`]*)`")
+CURRENCY = r"(?:\b(?:EUR|USD|GBP|CHF|JPY|CNY|INR|CAD|AUD|NZD|SEK|NOK|DKK|PLN|CZK|HUF|RON|BRL|MXN|ZAR|TRY)\b|[€$£])"
+THOUSANDS = r"\d{1,3}(?:[ .]\d{3})+"
+ROUND = r"(?:[1-9]\d?(?:[ .]\d{3})*[ .]000|[1-9]\d\d(?:[ .]000)+)"  # 1 250 000 or 250 000 000, not 800 123 000
+NO_PREFIX = r"(?<![\d+.])(?<![\d+] )(?<!\+\d\d )(?<!\+\d\d\d )"
+DOTTED_PHONE = r"(?:0\d(?:\.?\d){7}|\d{3}\.\d{3}\.\d{3,4}(?![\d.]*\d))"
 NOT_PHONE_RE = re.compile("|".join((
-    r"`[^`]*[^`\d\s+().-][^`]*`",  # code, unless it holds only digits and separators
     r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[-.]\d{1,2}[-.]\d{4}\b",  # dates
-    r"(?<![\d.])(?:\d{1,3}(?:\.\d{1,3}){2}|\d{1,2}\.\d{1,2}\.\d{1,6})\b(?!(?:\.\d+){2})",  # versions
     r"\b[A-Z]+-\d{3,}\b",  # IDs
-    rf"(?<![\d+])(?<![\d+] )(?:{CURRENCY} ?{THOUSANDS}|{THOUSANDS} ?{CURRENCY}|\d{{1,3}}(?: \d{{3}})* 000)\b",  # amounts
+    rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
+    rf"{NO_PREFIX}(?!{DOTTED_PHONE})\d+(?:\.\d+){{2,}}\b",  # versions, outline numbers, IP addresses
     rf"\b\d{{4,}}\s*[-–]\s*\d{{4,}} ?{CURRENCY}|\b\d{{4}}\s*[-–]\s*\d{{4}}\b",  # ranges of amounts and of years
 )))
+MARK = " ~ "
 FENCE_RE = re.compile(r"^\s*(`{3,}(?=[^`]*$)|~{3,})(.*)$")
 UNESCAPED_PIPE_RE = re.compile(r"(?<!\\)\|")
 ENTRY_RE = re.compile(r"^-\s+([A-Za-z][A-Za-z ]*?):\s*(.*)$")
@@ -122,11 +127,20 @@ def backtick_path(value: str) -> Optional[str]:
     return match.group(1) if match else None
 
 
+def _has_phone(value: str) -> bool:
+    def code(match: "re.Match[str]") -> str:
+        """Code is not a phone number, unless it is digits with separators or a plus sign."""
+        text = match.group(1)
+        return MARK if text.isdigit() or not PHONE_RE.fullmatch(text.strip()) else f"{MARK}{text}{MARK}"
+
+    return PHONE_RE.search(NOT_PHONE_RE.sub(MARK, CODE_RE.sub(code, value))) is not None
+
+
 def check_contacts(line: int, column: str, value: str, errors: list[str], phone: bool = True) -> None:
     """Reject email addresses and phone numbers: contacts do not belong in project registers."""
     if EMAIL_RE.search(NOT_EMAIL_RE.sub(" ", value)):
         errors.append(f"line {line}: {column} contains an email address: contacts do not belong here")
-    elif phone and PHONE_RE.search(NOT_PHONE_RE.sub(" ", value)):
+    elif phone and _has_phone(value):
         errors.append(f"line {line}: {column} contains a phone number: contacts do not belong here")
 
 

@@ -207,6 +207,10 @@ d="$(new_repo hooksnoscript)"; write_plugin "$d"; mkdir -p "$d/hooks"
 cp "$WORK/hooksscript/hooks/hooks.json" "$d/hooks/hooks.json"
 expect_fail "hook script that does not exist" "$d" "hooks/hooks.json: no such script hooks/here.py"
 
+d="$(new_repo hooksfolder)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hooks/a.py"
+printf '%s\n' '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"cd \"${CLAUDE_PLUGIN_ROOT}/hooks\" && python3 a.py"}]}]}}' > "$d/hooks/hooks.json"
+expect_pass "hook command that names a folder of the plugin" "$d"
+
 # --- glossaries -------------------------------------------------------------
 
 write_glossary() {

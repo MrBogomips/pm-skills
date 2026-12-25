@@ -362,6 +362,15 @@ class CriticalPathEdges(unittest.TestCase):
         s = schedule_of(["A-001 | Gate | 0 |  |  | 2026-03-06 | 0"], status=date(2026, 3, 6))
         self.assertEqual(s.timing("A-001").early_finish, date(2026, 3, 9))
         self.assertEqual([t.id for t in s.missed], ["A-001"])
+        self.assertEqual(s.timing("A-001").total_float, -1)
+
+    def test_milestone_not_reached_costs_its_successors_no_day(self):
+        s = schedule_of(["A-001 | Build | 5 |  | 2026-03-02 | 2026-03-06 | 100", "A-002 | Gate | 0 | A-001 |  |  | 0",
+                         "A-003 | Test | 5 | A-002 |  |  | 0"], status=date(2026, 3, 6))
+        self.assertEqual((s.timing("A-002").early_start, s.timing("A-002").late_finish), (date(2026, 3, 9),) * 2)
+        self.assertEqual(s.timing("A-003").early_start, date(2026, 3, 9))
+        self.assertEqual(s.finish, date(2026, 3, 13))
+        self.assertEqual(s.paths, (("A-002", "A-003"),))
 
     def test_status_before_the_start_does_not_move_the_first_milestone(self):
         s = schedule_of(NETWORK, status=date(2026, 2, 27))
@@ -374,8 +383,17 @@ class CriticalPathEdges(unittest.TestCase):
         self.assertEqual(s.paths, (("A-002",),))
 
     def test_milestone_constrained_to_a_day_off(self):
-        s = schedule_of(["A-001 | Gate | 0 |  | 2026-03-07 |  | 0"])
-        self.assertEqual(s.timing("A-001").early_start, date(2026, 3, 9))
+        s = schedule_of(["A-001 | Build | 2 |  |  |  | 0", "A-002 | Go-live | 0 | A-001 | 2026-03-07 | 2026-03-07 | 0",
+                         "A-003 | Support | 5 | A-002 |  |  | 0"])
+        t = s.timing("A-002")
+        self.assertEqual((t.early_start, t.early_finish, t.late_finish, t.total_float), (date(2026, 3, 7),) * 3 + (0,))
+        self.assertEqual(s.missed, ())
+        self.assertEqual(s.timing("A-003").early_start, date(2026, 3, 9))
+        self.assertEqual(s.finish, date(2026, 3, 13))
+
+    def test_report_escapes_a_pipe_in_a_name(self):
+        s = schedule_of([r"A-001 | Build a \| b | 2 |  |  |  | 0"])
+        self.assertIn(r"| Build a \| b |", cpm.report(s, cpm.WorkCalendar(MON_FRI, frozenset()), "x", None, None))
 
     def test_start_variance_from_a_day_off(self):
         baseline = ("\n## Baseline B-01 Plan\n\n- Approved: 2026-02-27\n- Approved by: sponsor\n\n"

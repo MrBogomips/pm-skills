@@ -347,7 +347,8 @@ class MappingAndCoverage(unittest.TestCase):
         snapshot = str(FIXTURES / "flow-snapshot.csv")
         for command in (("when", "--items", "3"), ("how-many", "--until", "2026-12-21")):
             for options, message in ((("--type", "Story", *MAPPING), "bug, story, task"),
-                                     (("--started", "In Progress", "--finished", "done"), "nothing to sample")):
+                                     (("--started", "In Progress", "--finished", "done"), "nothing to sample"),
+                                     (("--started", "In Progress", "--finished", "done"), "Not in the snapshot: done")):
                 result = run("forecast.py", command[0], snapshot, *command[1:], *options, "--today", "2026-11-23")
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn(message, result.stderr)
@@ -359,6 +360,13 @@ class MappingAndCoverage(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("| Throughput mean per week | 5 | 5 |", result.stdout)
         self.assertIn("the snapshot starts later", result.stdout)
+
+    def test_compare_with_less_than_a_week_covered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.snapshot(tmp, "item,type,state,entered_at\nA,story,In Progress,2026-11-20\nA,story,Done,2026-11-22\n")
+            result = run("flow_metrics.py", "compare", path, path, *MAPPING, "--weeks", "4")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("| Weeks in the window | 1 | 1 |", result.stdout)
 
     def test_window_never_ends_after_today(self):
         with tempfile.TemporaryDirectory() as tmp:

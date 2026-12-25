@@ -172,8 +172,11 @@ def _go(command: str, args: argparse.Namespace) -> int:
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, SEED_RANGE)
     seed_line = f"seed {seed}" + ("" if args.seed is not None else " (chosen at random; pass --seed to repeat)")
     run = _when if command == "when" else _how_many
-    body = run(args, h, start, random.Random(seed), seed_line)
     unknown = fd.unknown_states(items, wf)
+    try:
+        body = run(args, h, start, random.Random(seed), seed_line)
+    except NoThroughput as exc:
+        raise NoThroughput(f"{exc}\n{unknown}" if unknown else str(exc)) from exc
     print("\n".join([f"Snapshot: {args.file}; today {today} ({source})", *([unknown] if unknown else []),
                      *_history_lines(h, args.item_type, args.weeks_history), *body, ASSUMPTIONS]))
     return 0

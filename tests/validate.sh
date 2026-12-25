@@ -155,7 +155,7 @@ check_hooks() {
     while IFS= read -r script; do
         if [[ -n "$script" && ! -f "$ROOT/$script" ]]; then error "hooks/hooks.json: no such script $script"; fi
     done <<< "$(jq -r '.. | objects | .command // empty | strings' "$f" \
-        | grep -oE 'CLAUDE_PLUGIN_ROOT\}?"?/[A-Za-z0-9_./-]+' | sed 's|^[^/]*/||' || true)"
+        | grep -oE 'CLAUDE_PLUGIN_ROOT\}?"?/[A-Za-z0-9_./-]+\.(py|sh)' | sed 's|^[^/]*/||' || true)"
 }
 
 # Each shared/glossary/<language>.md: tables headed "| English | <Language> | Note |", rows of three cells with the

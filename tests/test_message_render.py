@@ -106,6 +106,8 @@ class RobustMarkup(unittest.TestCase):
         self.assertEqual(self.plain("1. a\n\n2. b\n\n3. c"), "1. a\n\n2. b\n\n3. c")
         self.assertEqual(self.plain("3. c\n4. d"), "3. c\n4. d")
         self.assertEqual(self.plain("1. a\n   more\n2. b"), "1. a\n\nmore\n\n2. b")
+        self.assertEqual(self.plain("1. First\ngoes on\n2. Second\n3. Third"), "1. First\n\ngoes on\n\n2. Second\n3. Third")
+        self.assertEqual(self.plain("Do this:\n2. A\n3. B"), "Do this:\n\n2. A\n3. B")
         self.assertIn('<ol start="3" ', mr.render_html(mm.parse("3. c\n4. d")))
         self.assertNotIn("start=", mr.render_html(mm.parse("1. c")))
 

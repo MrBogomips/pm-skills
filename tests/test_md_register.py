@@ -29,18 +29,24 @@ def contacts(value: str) -> list[str]:
 class Contacts(unittest.TestCase):
     def test_phone_numbers_are_rejected(self):
         for value in ("call 555.123.4567", "02.1234.5678", "`+39 333 1234567`", "+39 02 1234 5678", "333-123-4567",
-                      "(02) 1234 5678", "01.23.45.67.89", "+1 (555) 123-4567", "3331234567", "+39 333 123 000"):
+                      "(02) 1234 5678", "01.23.45.67.89", "+1 (555) 123-4567", "3331234567", "+39 333 123 000",
+                      "TEL 612 345 678", "FAX 021 234 567", "CEO 612 345 678", "call 612 345 678 CET", "800 123 000",
+                      "tel 02 123 000", "612.345.678", "333.123.456", "02.12.345678", "+44 20.7946.0958",
+                      "`123` call 333 1234567 `456`"):
             self.assertTrue(any("phone number" in e for e in contacts(value)), value)
 
     def test_amounts_dates_and_versions_are_not_phone_numbers(self):
         for value in ("cost 1 000 000 EUR", "10 000 - 20 000 EUR", "1 234 567 EUR", "€ 1 234 567", "on 01-02-2026",
                       "from 01.02.2026 to 03.04.2026", "1 000 000 requests a day", "45000 - 60000 EUR", "1.250.000",
-                      "Windows 10.0.19041", "2.10.3", "`ACME-MM-012-1.0.0.md`", "2026-11-24", "2025 - 2026"):
+                      "Windows 10.0.19041", "2.10.3", "`ACME-MM-012-1.0.0.md`", "2026-11-24", "2025 - 2026",
+                      "WBS 1.2.3.4.5", "1.2.10.4.1", "Chrome 121.0.6167.185", "2023.11.0.45", "2026.12.01",
+                      "192.168.100.200", "ports `8080` and `8443` stay closed", "orders `12345` and `67890`",
+                      "`4500012345`", "1 250 000 requests", "250.000.000 EUR", "0.10.20260101"):
             self.assertEqual(contacts(value), [], value)
 
     def test_email_addresses_are_rejected(self):
         for value in ("ada@acme.example", "`ada@acme.example`", "mailto:a.b@mail.acme.io", "Ada <ada@4acme.com>",
-                      "git@acme.example"):
+                      "git@acme.example", "react@18.2.0,mario@acme.example", "mario@3.14studio.com"):
             self.assertTrue(any("email" in e for e in contacts(value)), value)
 
     def test_package_versions_and_git_remotes_are_not_email_addresses(self):

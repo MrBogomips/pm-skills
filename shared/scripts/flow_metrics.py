@@ -310,7 +310,9 @@ def _side(path: Path, given: Optional[date], weeks: Optional[int], wf: fd.Workfl
     start = today - timedelta(days=weeks * fd.WEEK_DAYS - 1) if weeks else None
     covered = _first_day(items, today)
     trimmed = start is not None and covered > start
-    start, end = _window(items, covered if trimmed else start, today)
+    if trimmed:  # at least one week, so that a new snapshot can still be compared
+        start = min(covered, today - timedelta(days=fd.WEEK_DAYS - 1))
+    start, end = _window(items, start, today)
     print(f"{path}: today {today} ({source}), window {start} to {end}"
           + (f" (asked for {weeks} weeks; the snapshot starts later)" if trimmed else ""))
     _print_unknown(items, wf)

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from typing import List, Optional, Tuple, Union
 
 ALLOWED_SCHEMES = ("http", "https", "mailto")
+MAX_ITEM_DIGITS = 3
 
 SCHEME_RE = re.compile(r"^([A-Za-z][A-Za-z0-9+.\-]*):")
 HEADING_RE = re.compile(r"^(#{1,2}) +(\S.*)$")
@@ -158,20 +159,18 @@ def _list(lines: List[str], start: int) -> Tuple[ListBlock, int]:
     return ListBlock(ordered, tuple(items), int(first.group(1)) if first else 1), index
 
 
-def _starts_block(lines: List[str], index: int, any_number: bool) -> bool:
-    """Whether the line ends the paragraph before it. In running text a number other than 1 is not a list: the line
-    may start with a year or an amount."""
+def _starts_block(lines: List[str], index: int) -> bool:
+    """Whether the line ends the paragraph before it. A long number is not a list item: the line starts with a year."""
     line = lines[index].rstrip()
     numbered = NUMBERED_RE.match(line)
     return bool(HEADING_RE.match(line) or BULLET_RE.match(line) or _is_table_start(lines, index)
-                or (numbered and (any_number or numbered.group(1) == "1")))
+                or (numbered and len(numbered.group(1)) <= MAX_ITEM_DIGITS))
 
 
 def _paragraph(lines: List[str], start: int) -> Tuple[Paragraph, int]:
     parts = [lines[start].strip()]
     index = start + 1
-    after_item = lines[start].startswith(" ")  # an indented line under a list item: the list may go on after it
-    while index < len(lines) and lines[index].strip() and not _starts_block(lines, index, after_item):
+    while index < len(lines) and lines[index].strip() and not _starts_block(lines, index):
         parts.append(lines[index].strip())
         index += 1
     return Paragraph(inline(" ".join(parts), start + 1)), index
