@@ -207,15 +207,12 @@ def validate(text: str) -> list[str]:
 def _declared(project_dir: Path, pattern: re.Pattern) -> Optional[Path]:
     for name in INSTRUCTION_FILES:
         try:
-            lines = (project_dir / name).read_text(encoding="utf-8").splitlines()
+            lines = (project_dir / name).read_text(encoding="utf-8", errors="replace").splitlines()
         except OSError:
             continue
-        in_fence = False
+        fence = md.Fence()
         for line in lines:
-            if md.FENCE_RE.match(line):
-                in_fence = not in_fence
-                continue
-            match = None if in_fence else pattern.match(line)
+            match = None if fence.feed(line) else pattern.match(line)
             if match:
                 return project_dir / match.group(1)
     return None
@@ -224,6 +221,16 @@ def _declared(project_dir: Path, pattern: re.Pattern) -> Optional[Path]:
 def find_project_register(project_dir: Path) -> Optional[Path]:
     """The register declared by a "- Project register: `<path>`" line in AGENTS.md, else CLAUDE.md."""
     return _declared(project_dir, DECLARATION_RE)
+
+
+def find_root(start: Path) -> Optional[Path]:
+    """The nearest folder, from `start` up to the root of its git repository, that declares a project register."""
+    for folder in (start, *start.parents):
+        if find_project_register(folder) is not None:
+            return folder
+        if (folder / ".git").exists() or folder == Path.home():
+            return None
+    return None
 
 
 def find_legacy_team_register(project_dir: Path) -> Optional[Path]:

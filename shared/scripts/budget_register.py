@@ -220,12 +220,17 @@ def _check_rates(rates: tuple[Rate, ...], errors: list[str]) -> None:
 def _check_changes(register: Register, errors: list[str]) -> None:
     by_id = {item.id: item for item in register.lines}
     running = {item.id: item.amount for item in register.lines}
-    for change in sorted(register.changes, key=lambda c: (c.day or date.min, c.line)):
+    # Only the amount at the end of a day counts: the changes of one day have no order.
+    last_of_day: dict[tuple[str, date], int] = {}
+    ordered = sorted(register.changes, key=lambda c: (c.day or date.min, c.line))
+    for change in ordered:
+        last_of_day[(change.target, change.day or date.min)] = change.line
+    for change in ordered:
         if change.target not in by_id:
             errors.append(f"line {change.line}: unknown line '{change.target}': use the ID of a budget line")
             continue
         running[change.target] += change.amount
-        if running[change.target] < 0:
+        if running[change.target] < 0 and change.line == last_of_day[(change.target, change.day or date.min)]:
             errors.append(f"line {change.line}: this change takes {change.target} below zero "
                           f"({money(running[change.target])})")
 

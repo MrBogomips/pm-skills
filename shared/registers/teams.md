@@ -49,7 +49,7 @@ Headings and column names are schema keys: they stay in English whatever the lan
 | `Slug` | a stable identifier for the person, used across both tables | lowercase letters, digits, single hyphens; unique in Active team |
 | `Name` | the name the team uses | not empty |
 | `Organization` | the company the person works for (own, supplier, client) | free text |
-| `GitHub` | GitHub login | empty, or a login without `@` |
+| `GitHub` | GitHub login | empty, or a login (letters, digits, `-` and `_`) without `@` |
 | `Jira` | Jira account ID (stable, unlike display names) | empty, or one token with no spaces and no `@` |
 | `Git` | optional column, after `Jira`: the emails the person signs commits with, so that tools can attribute git history; author identities, not contacts | comma-separated `name@domain`, may be empty |
 | `Roles` | the person's roles on the project | comma-separated, at least one |

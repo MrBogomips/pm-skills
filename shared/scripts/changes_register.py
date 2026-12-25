@@ -95,6 +95,7 @@ def _heading(line: str, number: int, errors: list[str]) -> Optional[ChangeReques
     if not match:
         errors.append(f"line {number}: a change request heading is '## CR-NNN <title>'")
         return None
+    md.check_contacts(number, "The heading", match.group(2), errors)
     return ChangeRequest(match.group(1), match.group(2).strip(), number)
 
 

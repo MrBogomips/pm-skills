@@ -25,6 +25,7 @@ def report(label: str, format_file: str, errors: list[str]) -> str:
 
 def main() -> int:
     try:
+        import project_register
         import registers
 
         payload = _common.read_payload()
@@ -32,12 +33,18 @@ def main() -> int:
         project = _common.project_dir(payload)
         if not (project and edited):
             return 0
-        register = registers.matching(project, Path(edited))
+        # The session's project first; then the project that holds the file, as in a git worktree.
+        register = None
+        for start in (project, Path(edited).parent):
+            root = project_register.find_root(start)
+            register = registers.matching(root, Path(edited)) if root else None
+            if register:
+                break
         if register is None:
             return 0
         errors = register.module.validate(register.path.read_text(encoding="utf-8"))
         if errors:
-            label = os.path.relpath(register.path, project)
+            label = os.path.relpath(register.path, root)
             _common.emit({"decision": "block", "reason": report(label, register.format_file, errors)})
         return 0
     except Exception as exc:  # a hook must never break the session

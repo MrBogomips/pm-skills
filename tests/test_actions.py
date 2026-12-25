@@ -284,6 +284,15 @@ class Backlog(unittest.TestCase):
         out = pb.render(pb.Backlog((), ["RISKS.md is missing"]))
         self.assertIn("Not read: RISKS.md is missing", out)
 
+    def test_invalid_project_register_is_named(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            (project / "AGENTS.md").write_text("- Project register: `PROJECT.md`\n", encoding="utf-8")
+            text = fixture_text("PROJECT.md").replace("- Action log: `ACTIONS.md`", "- Action log: ACTIONS.md")
+            (project / "PROJECT.md").write_text(text, encoding="utf-8")
+            notes = pb.build(project / "PROJECT.md", ("all",), date(2026, 11, 23)).notes
+        self.assertIn("PROJECT.md (Project register) has 1 validation error", notes)
+
 
 class BacklogCommandLine(unittest.TestCase):
     def run_script(self, *args: str) -> subprocess.CompletedProcess:

@@ -64,6 +64,28 @@ class FindProjectRegister(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(pr.find_project_register(Path(tmp)))
 
+    def test_example_in_a_longer_fence_is_ignored(self):
+        example = "````\n```markdown\n- Project register: `EXAMPLE.md`\n```\n````\n- Project register: `PROJECT.md`"
+        with tempfile.TemporaryDirectory() as tmp:
+            project = make_project(tmp, example, files=())
+            self.assertEqual(pr.find_project_register(project), project / "PROJECT.md")
+
+    def test_reads_a_file_that_is_not_utf8(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = make_project(tmp, files=())
+            (project / "AGENTS.md").write_bytes(b"caf\xe9\n- Project register: `PROJECT.md`\n")
+            self.assertEqual(pr.find_project_register(project), project / "PROJECT.md")
+
+    def test_root_is_searched_upward_within_the_repository(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = make_project(tmp, files=())
+            nested = project / "packages" / "web"
+            nested.mkdir(parents=True)
+            (nested / "AGENTS.md").write_text("# Web\n", encoding="utf-8")
+            self.assertEqual(pr.find_root(nested), project)
+            (project / "packages" / ".git").write_text("gitdir: x\n", encoding="utf-8")
+            self.assertIsNone(pr.find_root(nested))
+
     def test_finds_legacy_team_declaration(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = make_project(tmp, "- Team register: `TEAMS.md`", files=())
@@ -214,6 +236,14 @@ class SessionStartHook(unittest.TestCase):
             self.assertEqual((result.returncode, result.stdout), (0, ""))
             self.assertIn("session_start", result.stderr)
 
+    def test_session_started_in_a_subfolder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = make_project(tmp)
+            (project / "docs").mkdir()
+            result = run_hook("session_start.py", project / "docs", self.payload)
+            context = json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
+            self.assertIn("Team register `TEAMS.md`: 3 active", context)
+
 
 class PostToolUseHook(unittest.TestCase):
     def payload(self, path: Path) -> dict:
@@ -259,6 +289,22 @@ class PostToolUseHook(unittest.TestCase):
             self.assertEqual(output["decision"], "block")
             self.assertIn("Delivery approach", output["reason"])
             self.assertIn("project.md", output["reason"])
+
+    def test_reports_errors_in_a_worktree_of_the_project(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = make_project(tmp)
+            worktree = Path(tmp) / "worktree"
+            shutil.copytree(project, worktree)
+            text = (worktree / "RISKS.md").read_text(encoding="utf-8").replace("| 16 |", "| 12 |")
+            (worktree / "RISKS.md").write_text(text, encoding="utf-8")
+            result = run_hook("check_register.py", project, self.payload(worktree / "RISKS.md"))
+            self.assertTrue(json.loads(result.stdout)["reason"].startswith("RISKS.md has 1 validation error"))
+
+    def test_matches_the_same_file_under_another_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = make_project(tmp)
+            os.link(project / "RISKS.md", project / "same.md")
+            self.assertEqual(registers.matching(project, project / "same.md").name, "Risk register")
 
     def test_reports_risk_errors(self):
         with tempfile.TemporaryDirectory() as tmp:

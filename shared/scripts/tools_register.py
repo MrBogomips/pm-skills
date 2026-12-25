@@ -57,7 +57,7 @@ def _tool(row: md.Row, errors: list[str]) -> Optional[Tool]:
         errors.append(f"line {n}: Scope is empty: say what the tool covers")
     if c["Mode"] not in MODES:
         errors.append(f"line {n}: Mode '{c['Mode']}' must be read or write")
-    for column in ("Tool", "Scope"):
+    for column in ("Tool", "Access", "Scope"):
         md.check_contacts(n, column, c[column], errors, phone=False)
     if not access:
         return None

@@ -1,0 +1,92 @@
+"""Tests of the helpers shared by the register validators: contacts, table cells and code fences."""
+from __future__ import annotations
+
+import unittest
+
+from _support import fixture_text
+
+import actions_register as ar
+import changes_register as ch
+import decisions_register as dr
+import gates_register as ga
+import md_register as md
+import risks_register as rr
+import schedule_register as sr
+import tools_register as tr
+
+
+def replaced(text: str, old: str, new: str) -> str:
+    assert old in text, old
+    return text.replace(old, new, 1)
+
+
+def contacts(value: str) -> list[str]:
+    errors: list[str] = []
+    md.check_contacts(1, "Note", value, errors)
+    return errors
+
+
+class Contacts(unittest.TestCase):
+    def test_phone_numbers_are_rejected(self):
+        for value in ("call 555.123.4567", "02.1234.5678", "`+39 333 1234567`", "+39 02 1234 5678", "333-123-4567",
+                      "(02) 1234 5678", "01.23.45.67.89", "+1 (555) 123-4567", "3331234567", "+39 333 123 000"):
+            self.assertTrue(any("phone number" in e for e in contacts(value)), value)
+
+    def test_amounts_dates_and_versions_are_not_phone_numbers(self):
+        for value in ("cost 1 000 000 EUR", "10 000 - 20 000 EUR", "1 234 567 EUR", "€ 1 234 567", "on 01-02-2026",
+                      "from 01.02.2026 to 03.04.2026", "1 000 000 requests a day", "45000 - 60000 EUR", "1.250.000",
+                      "Windows 10.0.19041", "2.10.3", "`ACME-MM-012-1.0.0.md`", "2026-11-24", "2025 - 2026"):
+            self.assertEqual(contacts(value), [], value)
+
+    def test_email_addresses_are_rejected(self):
+        for value in ("ada@acme.example", "`ada@acme.example`", "mailto:a.b@mail.acme.io", "Ada <ada@4acme.com>",
+                      "git@acme.example"):
+            self.assertTrue(any("email" in e for e in contacts(value)), value)
+
+    def test_package_versions_and_git_remotes_are_not_email_addresses(self):
+        for value in ("react@18.2.0 is EOL", "`@types/node@20.1.0-beta.next`", "actions/checkout@v4.1.7",
+                      "git@github.com:acme/portal.git"):
+            self.assertEqual(contacts(value), [], value)
+
+    def test_headings_are_checked(self):
+        cases = ((ar, "ACTIONS.md", "## AC-001 "), (ch, "CHANGES.md", "## CR-001 "), (dr, "DECISIONS.md", "## D-001 "),
+                 (sr, "SCHEDULE.md", "## Baseline B-01 "))
+        for module, name, heading in cases:
+            errors = module.validate(replaced(fixture_text(name), heading, heading + "mail ada@acme.example "))
+            self.assertTrue(any("email" in e for e in errors), (name, errors))
+
+    def test_tool_access_and_gate_review_are_checked(self):
+        tools = tr.validate(replaced(fixture_text("TOOLS.md"), "`cli:gh`", "`cli:mail ada@acme.example`"))
+        gates = ga.validate(replaced(fixture_text("GATES.md"), "ACME-GR-001.md", "ask ada@acme.example"))
+        for errors in (tools, gates):
+            self.assertTrue(any("email" in e for e in errors), errors)
+
+
+class Cells(unittest.TestCase):
+    def test_escaped_pipe_stays_in_its_cell(self):
+        self.assertEqual(md.cells(r"| a \| b | c |"), ["a | b", "c"])
+        self.assertEqual(md.cells(r"| a | b \|"), ["a", "b |"])
+        self.assertEqual(md.cells("| a |  |"), ["a", ""])
+        self.assertEqual(md.cells("| a | b"), ["a", "b"])
+
+    def test_register_row_with_an_escaped_pipe(self):
+        text = fixture_text("RISKS.md")
+        self.assertEqual(rr.validate(replaced(text, "| Tech lead |", r"| Tech lead \| architect |")), [])
+
+
+class Fences(unittest.TestCase):
+    def outside(self, text: str) -> list[str]:
+        fence = md.Fence()
+        return [line for line in text.splitlines() if not fence.feed(line)]
+
+    def test_a_fence_closes_on_its_own_marker_only(self):
+        self.assertEqual(self.outside("a\n````\n```\nb\n```\n````\nc"), ["a", "c"])
+        self.assertEqual(self.outside("```\n~~~\nb\n```\nc"), ["c"])
+        self.assertEqual(self.outside("```sh\n```sh\nb\n```\nc"), ["c"])
+
+    def test_inline_code_is_not_a_fence(self):
+        self.assertEqual(self.outside("```sh echo```\nc"), ["```sh echo```", "c"])
+
+
+if __name__ == "__main__":
+    unittest.main()

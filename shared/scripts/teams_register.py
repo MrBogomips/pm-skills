@@ -28,16 +28,13 @@ LAST_RECONCILED = "Last reconciled:"
 SOURCES = "Sources:"  # removed in 1.0: the tools live in TOOLS.md
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-GITHUB_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
+GITHUB_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9_-]{0,38})$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
-EMAIL_RE = re.compile(r"\S+@\S+\.\S+")
 GIT_IDENTITY_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-PHONE_RE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
 STALE_AFTER_DAYS = 42
 SKILL = "/pm-skills:team-register"
 SEPARATOR_CELL_RE = re.compile(r"^:?-+:?$")
 NO_PHONE_CHECK = {"Slug", "GitHub", "Jira", "Git", "From", "To"}
-DATES_AND_RANGES_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{4}\s*[-–]\s*\d{4}\b")
 
 
 @dataclass(frozen=True)
@@ -75,11 +72,6 @@ class _Row:
     cells: dict[str, str]
 
 
-def _cells(line: str) -> list[str]:
-    parts = line.strip().split("|")
-    return [p.strip() for p in parts[1:-1]] if line.strip().endswith("|") else [p.strip() for p in parts[1:]]
-
-
 def _parse_date(value: str, line: int, what: str, errors: list[str]) -> Optional[date]:
     if not DATE_RE.match(value):
         errors.append(f"line {line}: {what} '{value}' is not a date (YYYY-MM-DD)")
@@ -107,6 +99,7 @@ class _Scanner:
         self.rows: dict[str, list[_Row]] = {"active": [], "history": []}
         self.active_columns = ACTIVE_COLUMNS
         self.last_line = 0
+        self.tables: set[str] = set()
 
     def scan(self, text: str) -> None:
         for number, raw in enumerate(text.splitlines(), start=1):
@@ -115,6 +108,8 @@ class _Scanner:
         for heading, key in ((ACTIVE_HEADING, "active"), (HISTORY_HEADING, "history")):
             if self.section is None or (key == "history" and self.section != "history"):
                 self.errors.append(f"line {self.last_line}: missing section '{heading}'")
+            elif key not in self.tables:
+                self.errors.append(f"line {self.last_line}: '{heading}' has no table")
         if not self.title_seen:
             self.errors.append(f"line 1: missing title '{TITLE}'")
 
@@ -143,7 +138,8 @@ class _Scanner:
 
     def _table_line(self, number: int, line: str) -> None:
         columns = self.active_columns if self.section == "active" else HISTORY_COLUMNS
-        cells = _cells(line)
+        cells = md.cells(line)
+        self.tables.add(self.section)
         if self.table_state == "header":
             if self.section == "active" and tuple(cells) == ACTIVE_COLUMNS_WITH_GIT:
                 self.active_columns = ACTIVE_COLUMNS_WITH_GIT
@@ -165,10 +161,7 @@ def _check_personal_data(row: _Row, errors: list[str]) -> None:
     for column, value in row.cells.items():
         if column == "Git":
             continue
-        if EMAIL_RE.search(value):
-            errors.append(f"line {row.line}: {column} contains an email address: contacts do not belong here")
-        elif column not in NO_PHONE_CHECK and PHONE_RE.search(DATES_AND_RANGES_RE.sub(" ", value)):
-            errors.append(f"line {row.line}: {column} contains a phone number: contacts do not belong here")
+        md.check_contacts(row.line, column, value, errors, phone=column not in NO_PHONE_CHECK)
 
 
 def _member(row: _Row, errors: list[str]) -> Member:
@@ -178,7 +171,7 @@ def _member(row: _Row, errors: list[str]) -> Member:
     if not c["Name"]:
         errors.append(f"line {row.line}: name is empty")
     if c["GitHub"] and not GITHUB_RE.match(c["GitHub"]):
-        errors.append(f"line {row.line}: GitHub '{c['GitHub']}' must be a login without '@'")
+        errors.append(f"line {row.line}: GitHub '{c['GitHub']}' must be a login: letters, digits, '-' or '_', without '@'")
     if c["Jira"] and (re.search(r"\s", c["Jira"]) or "@" in c["Jira"]):
         errors.append(f"line {row.line}: Jira '{c['Jira']}' must be an account ID, without spaces or '@'")
     roles, areas = _split_list(c["Roles"]), _split_list(c["Areas"]) if c["Areas"] else ()

@@ -61,6 +61,7 @@ def parse(text: str) -> tuple[tuple[Decision, ...], list[str]]:
                 errors.append(f"line {number}: a decision heading is '## D-NNN <title>'")
                 current = None
                 continue
+            md.check_contacts(number, "The heading", match.group(2), errors)
             current = Decision(match.group(1), match.group(2).strip(), number)
             decisions.append(current)
             continue

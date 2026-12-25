@@ -467,6 +467,13 @@ class BudgetRegister(ErrorAssertions):
         self.assertEqual(summary_of(br, "BUDGET.md", replaced(BUDGET, "| labor |", "| people |")),
                          "Budget register `BUDGET.md` has 1 validation error: run /pm-skills:budget-tracker to fix them.")
 
+    def test_order_of_the_changes_of_a_day_does_not_matter(self):
+        last = "| 2026-11-04 | B-001 | +8100.00 | CR-002 |"
+        text = replaced(BUDGET, last, "| 2026-11-04 | B-003 | -5000.00 | CR-002 |\n| 2026-11-04 | B-003 | +2000.00 | CR-002 |")
+        self.assertEqual(br.validate(text), [])
+        errors = br.validate(replaced(text, "+2000.00", "+1000.00"))
+        self.assertEqual(len([e for e in errors if "below zero (-400.00)" in e]), 1, errors)
+
 
 class EarnedValue(unittest.TestCase):
     def test_figures(self):
