@@ -119,7 +119,9 @@ The command runs the critical path method over working days:
 - **Status date**: with `--status-date`, progress is as of the end of that day: work not started yet starts no
   earlier than the next working day, and an activity in progress finishes its remaining work (the duration times
   the share not done, rounded up) from then. A milestone not reached falls on the next working day at the
-  earliest, and the work after it can start that same day. A milestone fixed on a day off keeps its date.
+  earliest, and the work after it can start that same day. A milestone fixed on a day off keeps its date
+  while that day is still ahead. The float of a milestone open at the status date counts from the end of that day, so
+  it can be one day more than its dates show.
 - **Passes**: the forward pass gives the early start and finish of each activity, the backward pass from the project
   finish (and from each deadline) the late start and finish. Total float is late finish minus early finish, in
   working days; it is negative when a deadline cannot be met. Activities done are reported with their actual dates

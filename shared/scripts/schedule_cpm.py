@@ -267,14 +267,24 @@ class _Pass:
     def _milestone_date(self, a: sr.Activity, point: int) -> date:
         """The day that ends at the point, with two exceptions for a milestone not reached yet: one fixed on a day off
         keeps its date, and one still open at the status date falls on the next working day, at its start."""
-        if a.progress == 0 and a.start and point == self.start_point(a, a.start) and not self.cal.is_working(a.start):
+        ahead = [d for d in (a.start, a.finish) if d and (self.status is None or d > self.status)]
+        if a.progress == 0 and a.start in ahead and point == self.start_point(a, a.start) \
+                and not self.cal.is_working(a.start):
             return a.start
         if self._open_at_status(a, point):
-            return self.cal.day(point)
+            return min([self.cal.day(point)] + ahead)
         return self.cal.day(max(point - 1, self.p))
 
     def _open_at_status(self, a: sr.Activity, point: int) -> bool:
         return a.milestone and a.progress == 0 and self.s is not None and point == self.s and self.s > self.p
+
+    def _overdue(self, a: sr.Activity, point: int) -> bool:
+        """A milestone still open at the status date, with its deadline on or before it."""
+        return self._open_at_status(a, point) and a.finish is not None and a.finish <= self.status
+
+    def missed(self, a: sr.Activity) -> bool:
+        deadline = self.deadline(a)
+        return deadline is not None and (self.ef[a.id] > deadline or self._overdue(a, self.ef[a.id]))
 
     def timing(self, a: sr.Activity) -> Timing:
         es, ef, lf = self.es[a.id], self.ef[a.id], self.lf[a.id]
@@ -282,7 +292,7 @@ class _Pass:
         done = a.progress == 100
         total_float = None if done else lf - ef
         late_finish = None if done else self.finish_date(a, lf)
-        if self._open_at_status(a, ef) and a.finish and a.finish <= self.status:
+        if self._overdue(a, ef):
             total_float, late_finish = total_float - 1, a.finish  # its deadline has passed
         start, finish = self.start_date(a, es), self.finish_date(a, ef)
         if done:  # actual dates as given, days off included
@@ -323,8 +333,7 @@ def cpm(activities: tuple[sr.Activity, ...], cal: WorkCalendar, start: date,
     paths, truncated = _paths(run.order, activities, timings, run.tight, run.successors)
     in_file_order = tuple(timings[a.id] for a in activities)
     finish = max(t.early_finish for t in in_file_order)
-    missed = tuple(t for t in in_file_order
-                   if t.deadline and not t.done and t.early_finish > t.deadline)
+    missed = tuple(timings[a.id] for a in activities if run.missed(a))
     assumed = tuple(a.id for a in activities if a.progress > 0 and not _dated(a))
     return Schedule(start, status, finish, in_file_order, paths, truncated, missed, assumed)
 

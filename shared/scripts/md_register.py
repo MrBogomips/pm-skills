@@ -21,13 +21,15 @@ CODE_RE = re.compile(r"`([^`]*)`")
 CURRENCY = r"(?:\b(?:EUR|USD|GBP|CHF|JPY|CNY|INR|CAD|AUD|NZD|SEK|NOK|DKK|PLN|CZK|HUF|RON|BRL|MXN|ZAR|TRY)\b|[€$£])"
 THOUSANDS = r"\d{1,3}(?:[ .]\d{3})+"
 ROUND = r"(?:[1-9]\d?(?:[ .]\d{3})*[ .]000|[1-9]\d\d(?:[ .]000)+)"  # 1 250 000 or 250 000 000, not 800 123 000
-NO_PREFIX = r"(?<![\d+.])(?<![\d+] )(?<!\+\d\d )(?<!\+\d\d\d )"
+NO_COUNTRY = r"(?<![\d+.])(?<!\+\d )(?<!\+\d\d )(?<!\+\d\d\d )"  # not the rest of a number such as +44 20.7946.0958
+NO_PREFIX = NO_COUNTRY + r"(?<!\d )"  # nor, for groups separated by spaces, the rest of a longer run
+DOTTED_THOUSANDS = r"\d{1,3}(?:\.\d{3})+"
 DOTTED_PHONE = r"(?:0\d(?:\.?\d){7}|\d{3}\.\d{3}\.\d{3,4}(?![\d.]*\d))"
 NOT_PHONE_RE = re.compile("|".join((
     r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[-.]\d{1,2}[-.]\d{4}\b",  # dates
     r"\b[A-Z]+-\d{3,}\b",  # IDs
-    rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
-    rf"{NO_PREFIX}(?!{DOTTED_PHONE})\d+(?:\.\d+){{2,}}\b",  # versions, outline numbers, IP addresses
+    rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_COUNTRY}{DOTTED_THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
+    rf"{NO_COUNTRY}(?!{DOTTED_PHONE})\d+(?:\.\d+){{2,}}\b",  # versions, outline numbers, IP addresses
     rf"\b\d{{4,}}\s*[-–]\s*\d{{4,}} ?{CURRENCY}|\b\d{{4}}\s*[-–]\s*\d{{4}}\b",  # ranges of amounts and of years
 )))
 MARK = " ~ "

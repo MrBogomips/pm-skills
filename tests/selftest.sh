@@ -211,6 +211,10 @@ d="$(new_repo hooksfolder)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hoo
 printf '%s\n' '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"cd \"${CLAUDE_PLUGIN_ROOT}/hooks\" && python3 a.py"}]}]}}' > "$d/hooks/hooks.json"
 expect_pass "hook command that names a folder of the plugin" "$d"
 
+d="$(new_repo hookspyz)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hooks/t.pyz"
+printf '%s\n' '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"python3 ${CLAUDE_PLUGIN_ROOT}/hooks/t.pyz"}]}]}}' > "$d/hooks/hooks.json"
+expect_pass "hook script with a longer extension" "$d"
+
 # --- glossaries -------------------------------------------------------------
 
 write_glossary() {

@@ -391,6 +391,18 @@ class CriticalPathEdges(unittest.TestCase):
         self.assertEqual(s.timing("A-003").early_start, date(2026, 3, 9))
         self.assertEqual(s.finish, date(2026, 3, 13))
 
+    def test_weekend_milestone_around_the_status_date(self):
+        def gate(dates: str, status: date) -> tuple:
+            s = schedule_of([f"A-001 | Go-live | 0 |  | {dates} | 0"], status=status)
+            t = s.timing("A-001")
+            return t.early_finish, t.total_float, [m.id for m in s.missed]
+        saturday, monday = date(2026, 3, 7), date(2026, 3, 9)
+        both, deadline = "2026-03-07 | 2026-03-07", " | 2026-03-07"
+        self.assertEqual(gate(both, date(2026, 3, 6)), (saturday, 0, []))
+        self.assertEqual(gate(both, date(2026, 3, 8)), (monday, -1, ["A-001"]))
+        self.assertEqual(gate(deadline, date(2026, 3, 6)), (saturday, 0, []))
+        self.assertEqual(gate(deadline, date(2026, 3, 8)), (monday, -1, ["A-001"]))
+
     def test_report_escapes_a_pipe_in_a_name(self):
         s = schedule_of([r"A-001 | Build a \| b | 2 |  |  |  | 0"])
         self.assertIn(r"| Build a \| b |", cpm.report(s, cpm.WorkCalendar(MON_FRI, frozenset()), "x", None, None))
