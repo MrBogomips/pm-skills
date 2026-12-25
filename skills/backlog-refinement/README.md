@@ -1,5 +1,5 @@
 ---
-summary: For product owners and project managers - checks the readiness of the top of the backlog, proposes splits and an order with reasons, flags stale and duplicate items, and writes back to the issues tool only on confirmation.
+summary: For product owners and project managers - checks the readiness of the top of the backlog, proposes splits and an order with reasons, and flags stale and duplicate items.
 ---
 
 # backlog-refinement

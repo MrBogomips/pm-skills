@@ -43,8 +43,8 @@ Ask "triage the inbox" or "what's in the inbox". The skill:
 | a document to file (contract, spec, report) | file only, no handoff |
 | not relevant or unclear | stays in the inbox, with the reason |
 
-A route needs the register declared in `PROJECT.md`: otherwise the skill says it is not declared and offers
-`/pm-skills:project-setup`, or to file only. A file that is several things (minutes holding a change request) gets its
+A route to a register needs it declared in `PROJECT.md`: otherwise the skill says it is not declared and offers its
+keeper, which sets it up and declares it, or to file only. A file that is several things (minutes holding a change request) gets its
 main route, and the table names the others. When unsure, the skill asks.
 
 ## Guarantees

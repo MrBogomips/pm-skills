@@ -1,5 +1,5 @@
 ---
-summary: For project managers - a coach that reads your project's registers, asks a few questions and gives reasoned advice, a straight answer or Socratic questions, and points to the skill that does the next step.
+summary: For project managers - a coach that reads your project's registers, asks a few questions, gives reasoned advice or a straight answer, and points to the skill for the next step.
 ---
 
 # pm-coach

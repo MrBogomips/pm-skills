@@ -1,6 +1,6 @@
 ---
 name: lessons-learned
-description: Writes the lessons learned of a project or a phase, at its close or at a gate - what worked, what did not, recommendations and owned follow-up, each backed by facts from retrospectives, gates, decisions, changes and risks; never about people. Use for "lessons learned", "post-mortem", "what did we learn"; not to decide whether the project can close (phase-gate-review).
+description: Writes the lessons learned of a project or a phase, at its close or at a gate - what worked, what did not, recommendations and owned follow-up, each backed by facts from retrospectives, gates, decisions, changes and risks; never about people. Use for "lessons learned", "post-mortem", "what did we learn"; not to decide whether the project can close (phase-gate-review) or a sprint retrospective.
 ---
 
 # Lessons learned
@@ -39,9 +39,11 @@ differently, each point backed by a fact. It can be written at any gate, not onl
 5. **Apply the people rule** to every line before showing it: remove who said what, quotes with names and judgments of
    a person; rephrase a point about one person as a condition of the way of working, or leave it out and say why.
 6. **Follow-up**: actions the project itself will take, each with an owner (a team register slug or a role) and a due
-   date; a point without both stays a recommendation.
+   date; a point without both stays a recommendation. Once the document is written, hand each one to
+   `/pm-skills:action-log` when the user agrees, with the document as its source, and put the `AC-` ID it reports in the
+   table, as a patch revision when the document is already issued: the project manager's backlog does not read this document.
 7. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type lessons-learned --date <end of period>`.
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type lessons-learned --date <end of period> [--slug <phase>] [--version X.Y.Z]`.
    Show it; write after the user agrees, `status: draft` until they approve it, then `issued`. Suggest
    `/pm-skills:publish-deliverable` to share it with the organization.
 8. **Report** what you read, inferred and could not read; suggest `/pm-skills:risk-register` or
@@ -58,8 +60,7 @@ differently, each point backed by a fact. It can be written at any gate, not onl
 - Never record who said what, attribute a point to a person, or judge, rank or appraise anyone.
 - Never write a follow-up action without an owner and a due date.
 - Never write to the registers from here: propose a handoff to the keeper (`${CLAUDE_PLUGIN_ROOT}/shared/handoff.md`)
-  for what should go in a register, and hand it over only when the user agrees. Follow-ups for the project manager may
-  go to `/pm-skills:action-log`.
+  for what should go in a register, and hand it over only when the user agrees.
 - Never write to a tool.
 - Never apply a tailoring rule that loosens a guardrail; say that it was ignored and why.
 

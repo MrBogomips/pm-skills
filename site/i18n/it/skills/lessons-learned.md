@@ -1,6 +1,6 @@
 ---
 source: "skills/lessons-learned/README.md"
-sourceHash: "7f263bbf99fc42a4"
+sourceHash: "3ce6742f1695f440"
 title: "Guida alla skill lessons-learned"
 description: "Scrive le lezioni apprese di un progetto o di una fase da retrospettive, gate, decisioni e rischi; sono basate su fatti, mai riferite alle persone."
 ---
@@ -45,4 +45,4 @@ Chiedi con parole tue ("lezioni apprese", "cosa abbiamo imparato") oppure esegui
 ## Limitazioni
 
 - Non attribuisce mai un punto a una persona ed elimina o riformula quelli che riguardano qualcuno.
-- Non scrive in nessun registro né strumento: passa i rischi e le decisioni individuati come proposte ai custodi dei rispettivi registri.
+- Non scrive in nessun registro né strumento: le azioni conseguenti che accetti vanno a `/pm-skills:action-log`; passa i rischi e le decisioni individuati come proposte ai custodi dei rispettivi registri.

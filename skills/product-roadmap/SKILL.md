@@ -15,7 +15,7 @@ expected, every item tied to an epic or a release and marked committed or intend
 
 - **The project register**: `PROJECT.md`, declared by `` - Project register: `PROJECT.md` `` in the project's
   `AGENTS.md` (or `CLAUDE.md`): `Project name`, `Internal code`, `Deliverable language`, the Profile keys
-  `Delivery approach`, `Agile framework`, `Sprint length`, the naming Conventions and the Registers. With no project
+  `Delivery approach`, the naming Conventions and the Registers. With no project
   register, suggest `/pm-skills:project-setup`; you may still draft in the session if the user wants, asking for what
   you would have read there and inventing no configuration.
 - **Tool capabilities** (through `TOOLS.md`): `issues` for epics, their status and links; `releases` for releases
@@ -44,9 +44,9 @@ expected, every item tied to an epic or a release and marked committed or intend
 6. **Draft or revise** in the format, in the `Deliverable language`. On a revision, fill "Changes from the previous
    version" with what moved, was added or dropped, and why. When the user asks when something will be done, say
    that the roadmap does not forecast and that a forecast from throughput is the job of
-   `/pm-skills:delivery-forecast` (planned).
+   `/pm-skills:delivery-forecast`.
 7. **Name and show.** A new roadmap is named with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type product-roadmap`
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type product-roadmap [--version X.Y.Z]`
    in the folder the Working documents section gives (else ask once). A revision keeps its file and raises the
    version with `doc_naming.py bump <version> major|minor|patch` (major when the Product Goal or the themes change,
    minor when items move or are added, patch for form); with the version in the file name, it is a new file. Show

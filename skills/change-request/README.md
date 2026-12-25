@@ -1,5 +1,5 @@
 ---
-summary: For project managers - keeps CHANGES.md, the change log, with each change request's impact on scope, schedule, cost and risk, a critical review of the analysis, who decided and when, and its implementation.
+summary: For project managers - keeps CHANGES.md, the change log, with the impact of each request on scope, schedule, cost and risk, who decided and when, and its implementation.
 ---
 
 # change-request
@@ -55,7 +55,7 @@ Without a change log the skill starts by setting one up.
 ## Inputs and outputs
 
 - Reads `PROJECT.md` (declared in `AGENTS.md` or `CLAUDE.md`), the `change-request` section of `TAILORING.md`,
-  the risk register, decision log, team register and capacity register, and the project's tools by capability
+  the risk register, decision log, team, capacity, schedule and budget registers, and the project's tools by capability
   (issues, schedule, costs, releases) as listed in `TOOLS.md`.
 - Writes `CHANGES.md` in the format of [`shared/registers/changes.md`](../../shared/registers/changes.md), and once,
   with your consent, the `Change log` line in `PROJECT.md`.
@@ -71,7 +71,7 @@ approvers come from `rules` in `TAILORING.md`; without them the skill asks who d
 
 ## Limitations
 
-- Effort and cost come from your estimates and the rates the costs tool holds; the skill does not estimate.
+- Effort and cost come from your estimates and the rates of the budget register or the costs tool; the skill does not estimate.
 - The decision log and the risk register are not written here: decisions and risks go to their keepers,
   `/pm-skills:decision-log` and `/pm-skills:risk-register`, as handoff proposals.
 - A decided request is not rewritten: a change of mind is a new request.

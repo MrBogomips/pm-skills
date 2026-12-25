@@ -22,7 +22,7 @@ HEADER = ("item", "type", "state", "entered_at")
 TIMESTAMP_RE = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})"
                           r"(?:[T ]([0-9]{2}):([0-9]{2})(?::([0-9]{2})(?:\.([0-9]{1,6}))?)?"
                           r"(Z|([+-])([0-9]{2}):([0-9]{2}))?)?")
-NAME_DATE_RE = re.compile(r"^([0-9]{4}-[0-9]{2}-[0-9]{2})-flow-snapshot\.csv$")
+NAME_DATE_RE = re.compile(r"^([0-9]{4}-[0-9]{2}-[0-9]{2})-flow-snapshot(?:-from-([0-9]{4}-[0-9]{2}-[0-9]{2}))?\.csv$")
 PERCENTILES = (50, 85, 95)
 WEEK_DAYS = 7
 MAX_WEEKS = 1000
@@ -271,6 +271,15 @@ def snapshot_today(path: Path, found: tuple[Item, ...], given: Optional[date]) -
         return named, "from the file name"
     latest = max((t.entered_at.date() for i in found for t in i.transitions), default=date.today())
     return latest, "the latest transition in the file"
+
+
+def collected_from(path: Path) -> Optional[date]:
+    """The first day of the window the history was collected over, when the file name has it."""
+    match = NAME_DATE_RE.match(path.name)
+    try:
+        return date.fromisoformat(match.group(2)) if match and match.group(2) else None
+    except ValueError:
+        return None
 
 
 def main(argv: list[str]) -> int:

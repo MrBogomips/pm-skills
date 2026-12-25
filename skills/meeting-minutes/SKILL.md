@@ -42,7 +42,7 @@ risks, change requests and actions to the keepers of the registers, and links th
    `proposed` (assessed later); assess now (`/pm-skills:change-request`); record and reject at once (that skill
    handles the authority); or do not record it, and then it is noted only under Internal notes.
 5. **Name the file**: the folder from the Working documents section (ask once if none), the name from
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type meeting-minutes --date <meeting date> [--slug <slug>]`.
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type meeting-minutes --date <meeting date> [--slug <slug>] [--version X.Y.Z]`.
    Exit status 3: propose a slug, or revise the existing minutes.
 6. **Show the draft and the path**, with `status: draft` in what you show. The user corrects it until they approve
    the content.
@@ -50,10 +50,11 @@ risks, change requests and actions to the keepers of the registers, and links th
    `shared/handoff.md`: decisions to `decision-log`, risks to `risk-register`, change requests (as decided in
    step 4) to `change-request`, actions to `action-log`. A decision that replaces another, or a change to a known
    risk, is an `update` or `supersede` proposal. Fill fields from the discussion; mark inferred ones.
-8. **Hand off** what the user accepts, one keeper at a time, then fill in the IDs the keepers report under
-   Decisions, Actions, Risks raised and Open questions. Declined proposals are not recorded; a declined change
-   request goes under Internal notes if the user wants a trace.
-9. **Write the minutes**: `version: 1.0.0`, `status: issued` once approved, or `draft` if held back.
+8. **Write the minutes** the user approved, `version: 1.0.0`, `status: draft`, before any hand-off: the registers
+   cite the file as their source.
+9. **Hand off** what the user accepts, one keeper at a time, then fill in the IDs the keepers report under
+   Decisions, Actions, Risks raised and Open questions, and set `status: issued` (or leave `draft` if held back).
+   Declined proposals are not recorded; a declined change request goes under Internal notes if the user wants a trace.
 10. **Report** what you read, inferred and could not read, what was handed off, written and declined; suggest
     `/pm-skills:publish-deliverable` if the minutes have to be sent.
 

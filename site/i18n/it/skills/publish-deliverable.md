@@ -1,6 +1,6 @@
 ---
 source: "skills/publish-deliverable/README.md"
-sourceHash: "34eda2b84e5bfde1"
+sourceHash: "d90dd3cbb86d72be"
 title: "Guida alla skill publish-deliverable"
 description: "Converte un deliverable Markdown in Word, PDF, slide, email o in un artefatto tramite il renderer dichiarato dal progetto."
 ---
@@ -38,7 +38,7 @@ Chiedi con parole tue ("esporta in Word", "crea un PDF", "pubblica il documento"
 - Legge il documento Markdown (con il frontmatter), `PROJECT.md`, `TOOLS.md` e la sezione `publish-deliverable` di `TAILORING.md`.
 - Scrive il file generato, con lo stesso nome base del sorgente, dove indicato dalla sezione Working documents del progetto.
 - Con il tuo consenso, può passare una riga per il renderer a `/pm-skills:project-setup`, custode del registro `TOOLS.md`.
-- Rimuove sempre la sezione intitolata `Internal notes` (`Note interne`) dai verbali di riunione generati o inviati e lo segnala; il sorgente Markdown la conserva.
+- Rimuove sempre dai verbali di riunione generati o inviati la sezione delle note interne, in qualunque lingua sia il titolo (`Internal notes`, `Note interne`), e indica quale ha tolto; il sorgente Markdown la conserva.
 - Invia o carica solo tramite uno strumento in Mode `write`, dopo che hai confermato cosa inviare e dove.
 
 ## Requisiti
@@ -47,5 +47,5 @@ Serve un renderer accessibile nella sessione: una skill, un server MCP, una CLI 
 
 ## Limitazioni
 
-- Non crea renderer: se ne serve uno specifico per il progetto, vedi `/pm-skills:pm-tailoring` (pianificato).
+- Non crea renderer: se ne serve uno specifico per il progetto, vedi `/pm-skills:pm-tailoring`.
 - Non modifica il contenuto: correggi il Markdown e rigenera.

@@ -8,6 +8,8 @@ Usage:
     estimate.py pert --items CSV [--unit LABEL]       CSV header: item,optimistic,likely,pessimistic
     estimate.py cost --budget BUDGET.md --role ROLE --effort N --unit day|hour [--date YYYY-MM-DD]
                      [--hours-per-day H]
+    estimate.py cost --budget BUDGET.md --items CSV [--date YYYY-MM-DD] [--hours-per-day H]
+                     CSV header: role,effort,unit,date (an empty date is --date); prints each cost and the total
     exit 0 ok, 1 invalid data, 2 usage or I/O error
 """
 from __future__ import annotations
@@ -27,6 +29,7 @@ from typing import Optional
 import budget_register as br
 
 ITEM_COLUMNS = ("item", "optimistic", "likely", "pessimistic")
+COST_COLUMNS = ("role", "effort", "unit", "date")
 NUMBER_RE = re.compile(r"[0-9]{1,%d}(\.[0-9]{1,%d})?" % (br.MAX_DIGITS, br.MAX_DIGITS))
 PERCENTILES = (50, 85, 95)
 RANGES = ((1, "68%"), (2, "95%"), (3, "99.7%"))
@@ -194,23 +197,66 @@ def _effort_in(effort: Decimal, unit: str, rate_unit: str, hours: Optional[Decim
                        f"{plain(converted)} {rate_unit}"]
 
 
+def _cost(register: br.Register, name: str, role: str, amount: Decimal, unit: str, day: date,
+          hours: Optional[Decimal]) -> tuple[Decimal, list[str]]:
+    rate = br.rate_on(register, role, day)
+    if rate is None:
+        roles = sorted({r.role for r in register.rates})
+        raise _Exit(1, f"no rate for the role '{role}' on {day}; the roles with a rate are: "
+                       f"{', '.join(roles) or 'none'}")
+    effort, working = _effort_in(amount, unit, rate.unit, hours)
+    cur = register.currency
+    cost = effort * rate.rate
+    lines = [f"Rate in force for {rate.role} on {day}: {br.money(rate.rate)} {cur} per {rate.unit} "
+             f"(from {rate.start}, line {rate.line} of {name})"] + working
+    lines.append(f"Cost = {plain(effort)} {rate.unit} × {br.money(rate.rate)} {cur} = {fmt(cost)} {cur}")
+    return cost, lines
+
+
+def _cost_rows(text: str, default: date) -> list[tuple[int, str, Decimal, str, date]]:
+    rows, errors = [], []
+    reader = csv.reader(io.StringIO(text), strict=True)
+    try:
+        if tuple(c.strip() for c in next(reader, [])) != COST_COLUMNS:
+            raise _Exit(1, f"line 1: the header must be {','.join(COST_COLUMNS)}")
+        for row in reader:
+            values = [c.strip() for c in row]
+            if not any(values):
+                continue
+            n = reader.line_num
+            try:
+                role, effort, unit, day = values
+                if not role or unit not in br.UNITS:
+                    raise ValueError(f"a role and a unit among {', '.join(br.UNITS)} are required")
+                rows.append((n, role, _number(effort), unit, date.fromisoformat(day) if day else default))
+            except (ValueError, argparse.ArgumentTypeError) as exc:
+                errors.append(f"line {n}: {exc}")
+    except csv.Error as exc:
+        errors.append(f"line {max(reader.line_num, 1)}: {exc}")
+    if errors or not rows:
+        raise _Exit(1, "\n".join(errors) or "there are no rows")
+    return rows
+
+
 def cost_report(args: argparse.Namespace) -> str:
+    single = (args.role, args.effort, args.unit)
+    if any(v is not None for v in single) if args.items else any(v is None for v in single):
+        raise _Exit(2, "give either --items or --role, --effort and --unit")
     register, errors = br.parse(_read(args.budget))
     if errors:
         raise _Exit(1, "\n".join([f"{args.budget} is not a valid budget register:"] + errors))
     day = args.date or date.today()
-    rate = br.rate_on(register, args.role, day)
-    if rate is None:
-        roles = sorted({r.role for r in register.rates})
-        raise _Exit(1, f"no rate for the role '{args.role}' on {day}; the roles with a rate are: "
-                       f"{', '.join(roles) or 'none'}")
-    effort, working = _effort_in(args.effort, args.unit, rate.unit, args.hours_per_day)
-    cur = register.currency
-    cost = effort * rate.rate
-    lines = [f"Rate in force for {rate.role} on {day}: {br.money(rate.rate)} {cur} per {rate.unit} "
-             f"(from {rate.start}, line {rate.line} of {args.budget.name})"] + working
-    lines.append(f"Cost = {plain(effort)} {rate.unit} × {br.money(rate.rate)} {cur} = {fmt(cost)} {cur}")
-    return "\n".join(lines)
+    if not args.items:
+        return "\n".join(_cost(register, args.budget.name, *single, day, args.hours_per_day)[1])
+    spent, lines = Decimal(0), []
+    for n, role, effort, unit, when in _cost_rows(_read(args.items), day):
+        try:
+            cost, working = _cost(register, args.budget.name, role, effort, unit, when, args.hours_per_day)
+        except _Exit as exc:
+            raise _Exit(exc.code, f"line {n}: {exc}") from exc
+        spent += Decimal(fmt(cost))
+        lines += working
+    return "\n".join(lines + [f"Total cost = {fmt(spent)} {register.currency}"])
 
 
 def _pert_command(args: argparse.Namespace) -> str:
@@ -242,9 +288,10 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--unit", default="")
     c = commands.add_parser("cost")
     c.add_argument("--budget", type=Path, required=True)
-    c.add_argument("--role", required=True)
-    c.add_argument("--effort", type=_number, required=True)
-    c.add_argument("--unit", choices=br.UNITS, required=True)
+    c.add_argument("--role")
+    c.add_argument("--effort", type=_number)
+    c.add_argument("--unit", choices=br.UNITS)
+    c.add_argument("--items", type=Path, help="CSV role,effort,unit,date: one cost per row and the total")
     c.add_argument("--date", type=date.fromisoformat)
     c.add_argument("--hours-per-day", dest="hours_per_day", type=_number)
     return parser

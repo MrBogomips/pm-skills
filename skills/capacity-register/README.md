@@ -1,5 +1,5 @@
 ---
-summary: For project managers - keeps CAPACITY.md, the project calendar and each member's allocation and absences with no reasons, and answers how many person-days a member or the team has in a period, with the computation shown.
+summary: For project managers - keeps CAPACITY.md, the project calendar with each member's allocation and absences, no reasons, and answers how many person-days a period has.
 ---
 
 # capacity-register

@@ -50,7 +50,7 @@ An agenda item has the same four parts in both documents:
   afterwards.
 - Items the brief brings in carry their register IDs (`AC-012`, `D-003`, `R-004`, `CR-002`, `G-001`); the minutes use
   the same IDs when they report what happened to them.
-- Without a brief, the minutes stand alone, as before.
+- Without a brief, the minutes stand alone.
 
 ## Rules
 

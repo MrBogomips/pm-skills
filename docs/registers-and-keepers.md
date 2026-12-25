@@ -41,13 +41,16 @@ project register says where each register is in your project.
 | Budget register | `BUDGET.md` | `budget-tracker` |
 | Action log | `ACTIONS.md` | `action-log` |
 
-Flow snapshots are data files, not registers: the skills that compute them write them.
+Flow snapshots are data files, not registers: the skills that compute them write them. Their name
+carries the day the history was read and, when it was collected over a window, the first day of that window, so that
+no metric counts the days before.
 
 ## The handoff
 
 When a skill finds something another register should hold (a decision in a meeting, a risk in a charter, a change
 request in a transcript, a follow-up for you), it does not write it. It prepares a **handoff proposal** for the
-keeper. Everything else in the plugin composes through shared files; this is the only time one skill runs another.
+keeper. Everything else in the plugin composes through shared files; this is the only time one skill runs another,
+with one exception: `inbox-triage` gives minutes and transcripts to `meeting-minutes`, when you agree.
 
 A proposal looks like this:
 
@@ -79,7 +82,9 @@ inferred is marked `(inferred)`; a field it could not fill is left out, and the 
 
 A declined proposal is not recorded as a register entry. Some documents have a place for it as a note.
 
-Even if you ask, a skill will not write a register it does not keep: it hands off instead.
+Even if you ask, a skill will not write a register it does not keep: it hands off instead. The exceptions are two: the
+line that declares a register (below), and `project-setup`, which removes the `Sources:` line from the team register
+of a project from before version 1.0.
 
 ## One register, one declaration
 

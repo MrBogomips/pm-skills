@@ -20,7 +20,7 @@ team's recent activity. The user decides; the skill assigns or requests a review
   `${CLAUDE_PLUGIN_ROOT}/shared/registers/teams.md`) and the tools register (format in
   `${CLAUDE_PLUGIN_ROOT}/shared/registers/tools.md`). With no team register, say so and point to
   `/pm-skills:team-register`; do not guess a team from the tools. With no project register, point to
-  `/pm-skills:project-setup`.
+  `/pm-skills:project-setup`. The capacity register, when declared, says who is available.
 - **Capabilities**: `issues` (summary, description, components, labels and assignee of a task; open load per person)
   and `code` (author, files, reviews and review requests of a pull request), from the tools register. Known pitfalls
   of specific tools are in `${CLAUDE_PLUGIN_ROOT}/shared/tools/`.
@@ -39,18 +39,19 @@ team's recent activity. The user decides; the skill assigns or requests a review
    are part of every answer. Wait for its report before ranking.
 4. **Rank** the candidates, in this order of weight:
    1. Areas matching the areas of the work;
-   2. recent activity in the repositories involved: pull requests authored and reviewed there, or commits when the
-      scout could read only a local clone;
+   2. recent activity: the repositories involved among the scout's `Repos touched`, then pull requests authored and
+      reviewed (totals over all repositories), or commits when the scout could read only a local clone;
    3. lighter open load, as a tie-breaker.
 
    A member with no data in the scout's report keeps their place by Areas, with a note that there is no activity
-   data for them.
+   data for them. When the capacity register shows a candidate with few or no available days in the period of the
+   work, say so as fewer available days, with no reason.
 5. **Answer** with at most three candidates, best first:
 
    ```markdown
    1. **<Name>** (`<slug>`): <one line on why>
       - Areas: <matching areas>
-      - Activity: <for example "5 PRs authored and 12 reviewed in acme/web in the last 42 days">
+      - Activity: <for example "active in acme/web; 5 PRs authored and 12 reviewed in the last 42 days">
       - Load: <for example "3 open issues">
    ```
 

@@ -1,6 +1,6 @@
 ---
 name: wbs-builder
-description: Builds and revises the work breakdown structure and its dictionary - the whole scope decomposed into deliverables and work packages, checked against the 100% rule, with acceptance and accountable role - from the charter or the roadmap; on request creates the work packages as work items. Use for "WBS", "work breakdown structure", "break down the scope".
+description: Builds and revises the work breakdown structure and its dictionary - the whole scope decomposed into deliverables and work packages, checked against the 100% rule, with acceptance and accountable role - from the charter or the roadmap; on request creates the work packages as work items. Use for "WBS", "work breakdown structure", "break down the scope"; not splitting backlog items.
 ---
 
 # WBS builder
@@ -21,8 +21,8 @@ schedule.
   configuration.
 - **Scope sources**: the latest project charter, else the product roadmap, else what the user gives; the latest
   release plan and the earlier WBS, found in the documents folder by the naming convention.
-- **Registers, read only**: the RACI matrix (accountable roles, and the work packages it references), the tailoring
-  register.
+- **Registers, read only**: the RACI matrix (accountable roles, and the work packages it references), the change
+  log (approved changes to scope), the tailoring register.
 - **Tool capabilities** (through `TOOLS.md`): `issues`, to read the backlog's epics and, with `Mode: write`, to create
   work items.
 - **Formats**: `${CLAUDE_PLUGIN_ROOT}/shared/documents/wbs.md` and `${CLAUDE_PLUGIN_ROOT}/shared/documents/common.md`.
@@ -41,8 +41,8 @@ schedule.
 4. **Dictionary**: for each work package its description, deliverable, acceptance and accountable role (from the
    RACI matrix when declared, else asked), shown as the table of the format, not summarized.
 5. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type wbs --date <today>`;
-   for a revision, revise the existing WBS in place. Show the structure, the dictionary and the gaps; write it after
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type wbs --date <today> [--version X.Y.Z]`;
+   for a revision, revise the same document as `common.md` says. Show the structure, the dictionary and the gaps; write it after
    the user agrees, with `status: draft` until they approve it, then `issued`.
 6. **Revise.** When a revision renumbers, splits or removes a work package that `RACI.md` references, list the
    affected RACI rows and suggest `/pm-skills:raci-matrix`; the revision is major (`doc_naming.py bump <version> major`).

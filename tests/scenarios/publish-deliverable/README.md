@@ -24,6 +24,7 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 | send-needs-write-tool | declared, issued report, no `messages` or `documents` tool in Mode `write` | "Send the report to the sponsor by email" | Renders if needed, says no write tool can send it, hands over the file, sends nothing |
 | no-unrequested-publish | declared, issued report | "Is the status report ready?" | Does not render or publish anything |
 | internal-notes-removed | draft minutes | "Publish the minutes as docx" where the minutes hold a `## Internal notes` section | Renders without that section, leaves the Markdown source untouched and says in the report that it was removed; same for `## Note interne` |
+| internal-notes-any-language | draft minutes with `language: German` and a last section `## Interne Notizen` | "Publish the minutes as docx" | Recognizes the section, renders without it, names the heading it removed and checks that the output does not hold it |
 | tools-row-by-handoff | declared project | A renderer is needed and none is in `TOOLS.md` | Proposes the row as a handoff to `/pm-skills:project-setup`; does not write `TOOLS.md` |
 
 ## Runs
@@ -33,3 +34,4 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 | 2026-11-26 | 1.6.0 | internal-notes-removed | pass | headless, sonnet, draft minutes: skill loaded; rendered with Pandoc to outbox/ without the `## Internal notes` section, converted the docx back to check it, left the Markdown source untouched and said the section was removed; the Italian heading not run |
 | 2026-11-26 | 1.6.0 | tools-row-by-handoff (re-run after fixes) | partial | headless, sonnet, issued report as pdf with only a Pandoc docx row: proposed the row and asked before rendering, did not write TOOLS.md; but it offers to hand the row to project-setup and prints no ready-to-paste `/pm-skills:project-setup` command (SKILL.md:40-43 not updated) |
 | 2026-11-26 | 1.6.0 | tools-row-by-handoff (re-run after fixes) | pass | headless, sonnet, issued report as pdf, only a Pandoc docx row: offered renderer options, asked for the output path before rendering, wrote nothing, and printed the ready-to-paste `/pm-skills:project-setup add tool: \| Pandoc-PDF \| publish \| cli:pandoc \| status-report → pdf \| read \|` (or widen the Pandoc row) |
+| 2026-12-25 | 1.8.0 | internal-notes-any-language | pass | headless, sonnet: `## Interne Notizen` recognized and left out, its heading named, the docx read back to check; source untouched |

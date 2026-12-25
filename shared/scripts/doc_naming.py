@@ -5,7 +5,10 @@ The rules are in shared/documents/common.md. Python 3 standard library only.
 
 Usage:
     doc_naming.py next --project PROJECT.md --dir DIR --type TYPE [--date YYYY-MM-DD] [--slug SLUG] [--version X.Y.Z]
-        prints the path, relative to DIR, of a new document of TYPE; exit 3 when that name is already taken
+        prints the path, relative to DIR, of a new document of TYPE; exit 3 when that name is already taken, or when a
+        document of TYPE with the same date and slug is already there
+    doc_naming.py revise FILE --project PROJECT.md --version X.Y.Z
+        prints the path of FILE revised to that version: a new name when the version is in the file name, else FILE
     doc_naming.py bump VERSION major|minor|patch
         prints the next version
 Exit 2 on a usage error or an unreadable or invalid project register.
@@ -39,6 +42,9 @@ DEFAULT_CODES = {
     "phase-gate-review": "GR",
 }
 TYPE_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+VERSION_IN_NAME_RE = re.compile(r"-[0-9]+\.[0-9]+\.[0-9]+(?:\+[0-9]+)?$")
+DATE_LINE_RE = re.compile(r"^date:\s*[\"']?([0-9]{4}-[0-9]{2}-[0-9]{2})", re.MULTILINE)
+TYPE_LINE_RE = re.compile(r"^type:\s*[\"']?([a-z0-9-]+)", re.MULTILINE)
 SEMVER_RE = re.compile(r"^([0-9]+)\.([0-9]+)\.([0-9]+)$")
 
 
@@ -84,6 +90,34 @@ def _free(base: Path, relative: str, versioned: bool) -> str:
     return f"{stem}+{n}.md"
 
 
+def _same_document(base: Path, prefix: str, suffix: str, doc_type: str, when: date) -> Optional[str]:
+    """The latest revision of the coded document of this type, slug and date: coded names do not show the date."""
+    same = []
+    for path in base.glob(f"{prefix}*.md"):
+        rest = VERSION_IN_NAME_RE.sub("", path.stem[len(prefix):])
+        if not re.fullmatch(r"[0-9]{3,}" + re.escape(suffix), rest):
+            continue
+        try:
+            parts = path.read_text(encoding="utf-8", errors="replace").split("---", 2)
+        except OSError:  # a folder or an unreadable file: its number still counts in next_name
+            continue
+        front = parts[1] if len(parts) == 3 and not parts[0].strip() else ""
+        found, kind = DATE_LINE_RE.search(front), TYPE_LINE_RE.search(front)
+        if found and found.group(1) == when.isoformat() and (not kind or kind.group(1) == doc_type):
+            same.append(path.name)
+    return max(same, key=lambda name: [int(n) for n in re.findall(r"[0-9]+", name[len(prefix):])], default=None)
+
+
+def revision_name(project: project_register.Project, path: Path, version: str) -> str:
+    """The path of a revision of a document, in the same folder."""
+    if not SEMVER_RE.match(version):
+        raise NamingError("give --version as X.Y.Z")
+    if project.get("Conventions", "Version in file name") != "yes":
+        return str(path)
+    stem = VERSION_IN_NAME_RE.sub("", path.stem)
+    return str(path.parent / _free(path.parent, f"{stem}-{version}.md", True))
+
+
 def next_name(project: project_register.Project, base: Path, doc_type: str, when: date,
               slug: Optional[str] = None, version: Optional[str] = None) -> str:
     if not TYPE_RE.match(doc_type):
@@ -99,6 +133,9 @@ def next_name(project: project_register.Project, base: Path, doc_type: str, when
         raise NamingError("the coded preset needs Internal code in the Identity of PROJECT.md")
     code = type_code(doc_type, project.type_codes())
     prefix = f"{proj}-{code}-"
+    same = _same_document(base, prefix, suffix, doc_type, when)
+    if same:
+        raise FileExistsError(same)
     pattern = re.compile(re.escape(prefix) + r"([0-9]{3,})")
     numbers = [int(m.group(1)) for p in base.glob(f"{prefix}*.md") if (m := pattern.match(p.name))]
     stem = _with_version(f"{prefix}{max(numbers, default=0) + 1:03d}{suffix}", version, versioned)
@@ -127,6 +164,10 @@ def _cli(argv: list[str]) -> int:
     nxt.add_argument("--date", default=date.today().isoformat())
     nxt.add_argument("--slug")
     nxt.add_argument("--version")
+    rev = sub.add_parser("revise")
+    rev.add_argument("file")
+    rev.add_argument("--project", required=True)
+    rev.add_argument("--version", required=True)
     bmp = sub.add_parser("bump")
     bmp.add_argument("version")
     bmp.add_argument("part")
@@ -142,6 +183,9 @@ def _cli(argv: list[str]) -> int:
         if errors:
             print(f"{args.project} is not valid: run project_register.py validate", file=sys.stderr)
             return 2
+        if args.command == "revise":
+            print(revision_name(project, Path(args.file), args.version))
+            return 0
         print(next_name(project, Path(args.dir), args.type, date.fromisoformat(args.date), args.slug, args.version))
         return 0
     except FileExistsError as exc:

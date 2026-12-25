@@ -18,8 +18,8 @@ The log holds the actions that have no other home:
 - next steps a skill recommends to you;
 - requests you received.
 
-Each action has an owner (a team register slug such as `ada-l`, or a role such as `Project manager`), a due date, a
-source and a status: `open`, `done` or `dropped`. "We" or "someone" is not an owner: the skill asks. A date like
+Each action has an owner (a team register slug such as `ada-l`, or a role such as `Project manager`, written so
+in every language), a due date, a source and a status: `open`, `done` or `dropped`. "We" or "someone" is not an owner: the skill asks. A date like
 "next week" is turned into a day and shown for your confirmation. An action is never deleted; one that is no longer
 needed is dropped, with the reason. Actions state facts and work, never a judgment of a person.
 
@@ -58,7 +58,7 @@ recompute the days.
 
 It lists:
 
-- the open actions of the owner (by default the project manager; you can ask for another owner or everyone);
+- the open actions of the owner (by default the project manager, by role and by the slug of who holds it; you can ask for another owner or everyone);
 - the live risks and active stakeholders the owner reviews;
 - for the project manager's view and for everyone: the change requests to assess or implement, the open gates with
   a planned date, and the conditions of gates passed with conditions.
@@ -71,6 +71,6 @@ which skill keeps it and offers to run it; it never edits that register from the
 
 Skills that find something for you to do hand it to `action-log` as a proposal: `meeting-minutes` (actions from the
 meeting), `meeting-prep` (preparation tasks), `inbox-triage` (a request for the project manager), `change-request`
-(follow-ups) and others. The skill checks each proposal, looks for an open duplicate, asks for what is missing,
+(follow-ups), `lessons-learned` (the follow-ups of the document) and others. The skill checks each proposal, looks for an open duplicate, asks for what is missing,
 shows you the action and writes it once you agree; it then reports the IDs (`AC-021`) back. See
 [Registers and their keepers](registers-and-keepers.md).

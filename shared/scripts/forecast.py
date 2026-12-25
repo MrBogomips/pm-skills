@@ -165,7 +165,8 @@ def _go(command: str, args: argparse.Namespace) -> int:
     types = sorted({i.type for i in items})
     if args.item_type is not None and args.item_type not in types:
         raise NoThroughput(f"no item of type '{args.item_type}' in the snapshot; its types are: {', '.join(types)}")
-    h = history(items, wf, today, args.weeks_history, args.item_type, args.covered_from)
+    h = history(items, wf, today, args.weeks_history, args.item_type,
+                args.covered_from or fd.collected_from(args.file))
     if not h.weeks:
         raise NoThroughput(f"the snapshot covers less than one whole week before {today}")
     start = args.start or today + timedelta(days=1)

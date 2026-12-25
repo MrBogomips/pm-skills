@@ -1,6 +1,6 @@
 ---
 name: backlog-refinement
-description: Reviews the top of the product backlog from the issues tool - readiness of each item, proposed splits, a proposed order with reasons, stale and duplicate items - and writes back only through a write tool, on confirmation. The Product Owner decides. Use to refine or groom the backlog ("refine the backlog", "groom the backlog", "is the backlog ready"); not to plan a sprint.
+description: Reviews the top of the product backlog from the issues tool - readiness of each item, proposed splits, a proposed order with reasons, stale and duplicate items - and writes back only through a write tool, on confirmation. The Product Owner decides. Use to refine or groom the backlog ("refine the backlog", "is the backlog ready", "split this story"); not to plan a sprint or estimate effort.
 ---
 
 # Backlog refinement
@@ -15,7 +15,7 @@ the Product Owner's decision.
 ## Inputs
 
 - **The project register**: `PROJECT.md`, declared by `` - Project register: `PROJECT.md` `` in the project's
-  `AGENTS.md` (or `CLAUDE.md`): `Deliverable language`, the Profile keys `Delivery approach`, `Agile framework`,
+  `AGENTS.md` (or `CLAUDE.md`): `Deliverable language`, the Profile keys `Agile framework`,
   `Sprint length`, `Definition of Done`, `Definition of Workflow`, and the Registers. With no project register,
   suggest `/pm-skills:project-setup`; you may still work on items the user pastes, inventing no configuration.
 - **Tool capabilities** (through `TOOLS.md`): `issues` for the backlog, its order, estimates, links and history;
@@ -36,11 +36,10 @@ the Product Owner's decision.
    items the user pastes and suggest `/pm-skills:project-setup`.
 3. **Check readiness** of each item: a clear outcome for a user or the client, testable acceptance criteria, a size
    that fits in a sprint (or in the Service Level Expectation for Kanban), known dependencies that are resolved or
-   planned, and the Definition of Ready when there is one. Mark each `ready`, `nearly` (name the one thing missing)
+   planned, nothing that keeps it from meeting the Definition of Done, and the Definition of Ready when there is one. Mark each `ready`, `nearly` (name the one thing missing)
    or `not ready` (name what is missing). Do not invent acceptance criteria: propose them as drafts to confirm.
-4. **Propose splits** for items too big or mixing several outcomes: name the split you chose (by workflow step,
-   business rule, data variation, interface, happy path first, spike then build) and why it fits this item, and give
-   each part a title, an outcome and its acceptance criteria. Each part still delivers something usable.
+4. **Propose splits** for items too big or mixing several outcomes: name the split you chose and why
+   it fits this item, and give each part a title, an outcome and its acceptance criteria. Each part still delivers something usable.
 5. **Propose an order** for the items in scope, each with its reason: value or theme of the roadmap, risk reduced
    (IDs from the risk register), dependency, cost of delay, a commitment (decision, approved change request,
    release). Show where it differs from the current order. It is a proposal for the Product Owner.

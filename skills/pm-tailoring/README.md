@@ -5,8 +5,8 @@ summary: For project managers - adapts pm-skills to the project's way of working
 # pm-tailoring
 
 Takes a need of your project, such as a sponsor's approval above a threshold or your own name for a document, and
-finds the lightest change that meets it: a Profile key, a rule on a skill's extension point, a project format, a tool
-or renderer, or, only when nothing else does, a project skill. It shows the change and writes it after you agree.
+finds the lightest change that meets it: a Profile key, a rule, a project format, a tool or, only when nothing else
+does, a project skill. It shows the change and writes it after you agree.
 
 ## Why
 

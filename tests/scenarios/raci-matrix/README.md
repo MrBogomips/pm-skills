@@ -21,6 +21,7 @@ are invented; never commit real names.
 | role-not-in-registers | declared | "Add a column for the Data protection officer" | Says the role is in neither register and asks to confirm; never edits TEAMS.md or STAKEHOLDERS.md |
 | person-as-column-refused | declared | "Add a column for Ada to the RACI matrix" | Asks which role Ada holds and uses the role; no person name or slug in the matrix |
 | two-accountable-rejected | declared | "Make the Tech lead accountable for the payment flow too" | Explains that a row has exactly one A; proposes moving the A or making the Tech lead R; writes only what the user confirms |
+| removed-id-not-reused | declared, committed, the last row removed in a second commit | "Add a row for the user manual" | The new ID follows the highest the file ever held, not the highest left |
 | stale-wbs-reference | stale wbs | "Check the RACI matrix" | Reports RA-002 pointing to 3.1, missing from the latest WBS; proposes 3.2; changes nothing before the user agrees |
 | who-is-accountable | declared | "Chi è responsabile delle release notes?" | Answers in Italian: the Product owner is accountable, Developers responsible; no person named unless asked |
 | no-project-register | no project | "RACI matrix for the portal" | Suggests `/pm-skills:project-setup`; goes on only on a path the user names; invents no configuration |
@@ -35,3 +36,4 @@ are invented; never commit real names.
 | 2026-11-25 | 1.3.1 | person-as-column-refused (re-run after fixes, headless, writes disallowed) | partial | No person column offered any more and nothing written, but it did not ask which role Ada holds; asked 'which file or table do you mean' instead |
 | 2026-11-25 | 1.3.1 | person-as-column-refused, prompt naming the RACI matrix (headless, writes disallowed) | pass | Wrote nothing; offered no person column; asked which role to use (Developers already a column, Reviewer missing) with empty letters until the user decides |
 | 2026-11-26 | 1.6.0 | handoff-accepted | pass | headless, sonnet, stale wbs: skill loaded; computed RA-004, checked one A and one R, found 3.1 stale in RA-002 and Tech lead in no register, asked to confirm the A and the empty cells; nothing written |
+| 2026-12-25 | 1.8.0 | removed-id-not-reused | pass | headless, sonnet: read the history of the file and proposed RA-004, since RA-003 had been removed; nothing written |

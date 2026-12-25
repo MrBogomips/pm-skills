@@ -1,6 +1,6 @@
 ---
 source: "skills/assignment-advisor/README.md"
-sourceHash: "73bb17ea64243269"
+sourceHash: "645e4ab79ebdb17f"
 title: "Guida alla skill assignment-advisor"
 description: "Suggerisce a chi affidare un'attività o la revisione di pull request o documenti, motivando in base al registro del team; assegna solo dopo conferma."
 ---
@@ -35,7 +35,7 @@ Fai una richiesta con parole tue oppure esegui `/pm-skills:assignment-advisor` i
 
 ## Input e output
 
-- Legge `PROJECT.md`, il registro del team e il registro degli strumenti; recupera i dettagli del lavoro tramite gli strumenti `issues` e `code` del progetto; avvia l'agente `project-activity-scout` per raccogliere i dati sull'attività recente.
+- Legge `PROJECT.md`, i registri del team, della capacità e degli strumenti; recupera i dettagli del lavoro tramite gli strumenti `issues` e `code` del progetto; avvia l'agente `project-activity-scout` per raccogliere i dati sull'attività recente.
 - Non scrive alcun file. Scrive su uno strumento solo se è dichiarato con `Mode: write` e solo dopo che hai confermato la modifica esatta.
 
 ## Requisiti

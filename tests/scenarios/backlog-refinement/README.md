@@ -37,3 +37,4 @@ are invented; never commit real names.
 
 | Date | Version | Cases run | Outcome | Notes |
 |---|---|---|---|---|
+| 2026-12-25 | 1.8.0 | readiness-without-dor, proposed-order, stale-and-duplicates (backlog in a file) | pass | headless, sonnet: readiness per item with what is missing, draft criteria to confirm, order for the Product Owner, the two duplicates and the old item with its date; nothing changed |

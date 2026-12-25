@@ -14,8 +14,8 @@ what the numbers say: how long items take, how many finish, how much is in progr
 ## Inputs
 
 - **The project register**: `PROJECT.md`, declared by `` - Project register: `PROJECT.md` `` in the project's
-  `AGENTS.md` (or `CLAUDE.md`): `Project name`, `Deliverable language`, the Profile keys `Definition of Workflow`
-  and `Agile framework`, and the Registers. With no project register, suggest `/pm-skills:project-setup`; you may
+  `AGENTS.md` (or `CLAUDE.md`): `Project name`, `Deliverable language`, the Profile key `Definition of Workflow`
+  and the Registers. With no project register, suggest `/pm-skills:project-setup`; you may
   still compute from data the user gives, asking for the workflow mapping and inventing no configuration.
 - **Registers**, when declared: tools register, tailoring register.
 - **The Definition of Workflow** file: the work item types, the started and finished points, the states, the WIP
@@ -36,16 +36,17 @@ what the numbers say: how long items take, how many finish, how much is in progr
    before the start.
 3. **Get the data.** Snapshots are in the folder the project's Working documents section gives for flow data (else
    `flow/`), named as the format says. Offer the latest one when it is recent enough for the question; otherwise
-   dispatch `flow-data-scout` with the path of `PROJECT.md`, the window (default 180 days) and the scope, and wait
+   dispatch `flow-data-scout` with the path of `PROJECT.md`, the window (default 180 days), the scope and the item types, and wait
    for its report, including its Coverage, Gaps and Sources checked.
-4. **Save the snapshot.** Put the agent's CSV in a temporary file named as the format says (the date in the
-   name is the snapshot's today) and run
+4. **Save the snapshot.** Put the agent's CSV in a temporary file named as the format says (the day of the
+   reading, which is the snapshot's today, and the first day of the window in the agent's Coverage) and run
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/flow_data.py" validate <file>`; on errors, show them and stop.
    Show the path, the number of items and rows, and the date range; write it into the project only after the user
    agrees. A snapshot of the same day is replaced only on agreement; git keeps the old one.
 5. **Compute.** Run
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/flow_metrics.py" <snapshot> --started <states> --finished <states> [--from D] [--to D] [--today D] [--sle-days N --sle-percent P]`
-   and show its working. Never compute, round or extrapolate a metric by hand.
+   and show its working. The scripts take the first day collected from the file name; for a snapshot without it, ask or
+   pass `--from`, since the weeks before the collection look empty. Never compute, round or extrapolate a metric by hand.
 6. **Explain**, team level, in the user's language: cycle time percentiles and what the 85th means for a new item;
    the throughput trend and its spread; WIP now against the limits; the items in progress past the SLE, or close
    to it, by key, as candidates for the team's attention. Point to likely causes only as questions for the team
@@ -53,7 +54,7 @@ what the numbers say: how long items take, how many finish, how much is in progr
    you infer.
 7. **Compare**, when an earlier snapshot exists or the user asks: run
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/flow_metrics.py" compare <old> <new> --started <states> --finished <states> [--weeks N] [--sle-days N]`
-   with the same mapping (`--weeks` gives both the same window length), and say what moved. A change of mapping between the two makes them incomparable: say so.
+   with the same mapping (`--weeks`, no longer than the shorter history, gives both the same window length), and say what moved. A change of mapping between the two makes them incomparable: say so.
 8. **DORA**, when the tools allow: deployments with their dates (`releases`), the commit time of each deployed change
    (`code`), failed deployments (`ci` or `releases`) and incidents with their restore time (`incidents`). Write them
    to temporary files as the format's DORA inputs (never into the project) and run

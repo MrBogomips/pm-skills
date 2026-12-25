@@ -1,5 +1,5 @@
 ---
-summary: For project managers, Scrum Masters and Kanban teams - computes the team's cycle time, throughput, WIP and work item age against the SLE from a saved snapshot of the transition history, compares snapshots over time, and adds the DORA metrics when the tools allow.
+summary: For project managers, Scrum Masters and Kanban teams - cycle time, throughput, WIP and work item age against the SLE, from saved snapshots, with the DORA metrics when the tools allow.
 ---
 
 # flow-metrics

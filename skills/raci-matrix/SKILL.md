@@ -1,6 +1,6 @@
 ---
 name: raci-matrix
-description: Keeps the project's RACI matrix (RACI.md) - for each deliverable or activity, which role is responsible, accountable, consulted and informed - built from the charter, the WBS and the team and stakeholder roles, with exactly one accountable role per row; answers who is accountable for what. Use for "RACI", "responsibility matrix", "who is accountable for", "who is responsible for".
+description: Keeps the project's RACI matrix (RACI.md) - for each deliverable or activity, which role is responsible, accountable, consulted and informed - built from the charter, the WBS and the team and stakeholder roles, one accountable role per row; answers who is accountable for what. Use for "RACI", "responsibility matrix", "who is accountable for", "who is responsible for"; not who should take a task.
 ---
 
 # RACI matrix
@@ -21,6 +21,7 @@ activity, by role. Roles survive turnover; who holds a role is in the team regis
   Read it before writing; do not restate it to the user.
 - **Tailoring**: the `## raci-matrix` section of the tailoring register, when declared.
 - **Read only**: the team register (the `Roles` column, never people), the stakeholder register (roles and groups),
+  the decision log (approvals),
   the latest `wbs` document (work package IDs and names) and the latest `project-charter` (deliverables), found in
   the documents folder by the naming convention.
 - **Handoff proposals** from other skills, per `${CLAUDE_PLUGIN_ROOT}/shared/handoff.md`: input checked against
@@ -45,7 +46,8 @@ activity, by role. Roles survive turnover; who holds a role is in the team regis
 4. **Check against the registers** and report, without changing them: role columns found in neither the team nor
    the stakeholder register; `WBS` values missing from the latest `wbs` (renumbered or removed packages); roles in
    the team register with no letter anywhere.
-5. **Write.** New rows get the next ID: the highest `RA-` number plus one, never reused. Show the rows (or the
+5. **Write.** New rows get the next ID: the highest `RA-` number the matrix ever held plus one, removed rows included
+   (`git log -p -- <RACI.md>` shows them). A row no longer relevant is removed when the user agrees; git keeps it. Show the rows (or the
    changed cells), write after the user agrees, then validate:
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/raci_register.py" validate <path>` and fix until it exits 0.
 6. **Answer** questions such as "who is accountable for the runbook?" or "what is the Tech lead responsible for?"

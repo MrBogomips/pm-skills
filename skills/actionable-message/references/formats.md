@@ -7,6 +7,8 @@ Anything else (nested lists, quotes, code, images, underline, HTML) is out: the 
 (a code fence's lines are still read as Markdown: the draft holds none). Consecutive lines are joined into one
 paragraph, a sign-off too: a blank line separates paragraphs. Subject and recipients stay outside the draft.
 
+Contents: choosing the format; strong; friendly; emphasis; emoji; links; examples.
+
 ## Choosing the format
 
 An option the user gives, as an argument or in words, wins; then a `format` rule in `TAILORING.md`; then:

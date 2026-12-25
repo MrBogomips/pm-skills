@@ -1,6 +1,6 @@
 ---
 name: schedule-check
-description: Checks the project schedule - critical path, float and dates over the working calendar, slip against the approved baseline - from the schedule tool or SCHEDULE.md; records a new baseline only with who approved it and when, and imports a tool's plan as the fallback register. Use for "schedule check", "critical path", "are we late", "new baseline".
+description: Checks the project schedule - critical path, float and dates over the working calendar, slip against the approved baseline - from the schedule tool or SCHEDULE.md; records a new baseline only with who approved it and when, and imports a tool's plan as the fallback register. Use for "schedule check", "critical path", "are we late", "new baseline"; not a release's forecast (release-plan).
 ---
 
 # Schedule check
@@ -36,8 +36,9 @@ history of baselines.
      scratchpad with header `id,activity,duration,predecessors,start,finish,progress` (durations in working days);
      say what the tool did not give (dependencies, durations) instead of filling it in;
    - `register`: the `## Activities` table.
-   With no register: a `schedule` tool alone is enough to check (go on, and offer to set up the register for the
-   baseline history); with neither, offer to build the plan with the user (step 7).
+   With no register, a `schedule` tool alone is enough to check: the script still needs a register file, so write a
+   temporary one in the session scratchpad with only the title and `Source:` naming the tool, go on, and offer to set
+   up the real one for the baseline history. With neither, offer to build the plan with the user (step 7).
 3. **Compute**:
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/schedule_register.py" cpm <SCHEDULE.md> [--activities <csv>] [--capacity <CAPACITY.md>] [--start <D>] [--status-date <D>] [--baseline B-NN|latest]`,
    with the capacity register whenever it is declared, today (or the date of the progress data) as status date, and
@@ -57,7 +58,7 @@ history of baselines.
 5. **Record a baseline** only when the user reports that it was approved, and by whom:
    - the next `## Baseline B-NN <name>` section after the last one, with `- Approved:` (the day of the approval),
      `- Approved by:` (the role or body that approved, as reported, never inferred), `- Change: CR-NNN` when an
-     approved change caused it (it must exist in the change log, approved);
+     approved change caused it (it must exist in the change log, `approved` or `implemented`);
    - its table holds every activity with its planned Start and Finish, both required, from the cpm output (early
      dates) or the tool;
    - an existing baseline is never edited or deleted: a correction is a new baseline.

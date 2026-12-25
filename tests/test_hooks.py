@@ -148,7 +148,7 @@ class SummaryLines(unittest.TestCase):
         self.assertNotIn("\n", line)
         self.assertTrue(line.startswith("pm-skills: Project register `PROJECT.md`: Acme Portal (ACME), hybrid; "),
                         line)
-        self.assertIn("Tools register `TOOLS.md`: 4 tools, 2 with write access", line)
+        self.assertIn("Tools register `TOOLS.md`: 4 tools, 1 with write access", line)
         self.assertIn("Risk register `RISKS.md`: 3 open, 1 past their review date", line)
         self.assertIn("Decision log `DECISIONS.md`: 2 decisions, 1 in force, latest D-002 on 2026-09-18", line)
         self.assertIn("Stakeholder register `STAKEHOLDERS.md`: 3 active, 2 below their desired engagement, "

@@ -1,6 +1,6 @@
 ---
 source: "skills/wbs-builder/README.md"
-sourceHash: "52b3f856dbf7e957"
+sourceHash: "d47cbf0fe97675c4"
 title: "Guida alla skill wbs-builder"
 description: "Costruisce la WBS e il suo dizionario a partire dal project charter o dalla roadmap, verificandoli secondo la regola del 100%."
 ---
@@ -35,7 +35,7 @@ Chiedilo a parole tue ("WBS", "struttura di scomposizione del lavoro", "scomponi
 
 ## Input e output
 
-- Legge `PROJECT.md`, `TAILORING.md`, `RACI.md`, il project charter, la roadmap, il piano di rilascio, le versioni precedenti della WBS e lo strumento di issue tracking tramite `TOOLS.md`.
+- Legge `PROJECT.md`, `TAILORING.md`, `RACI.md`, `CHANGES.md`, il project charter, la roadmap, il piano di rilascio, le versioni precedenti della WBS e lo strumento di issue tracking tramite `TOOLS.md`.
 - Scrive una WBS nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/wbs.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/wbs.md).
 - Su richiesta, crea i work item tramite uno strumento di issue tracking dichiarato con Mode `write`, dopo che hai confermato l'elenco.
 

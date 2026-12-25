@@ -48,7 +48,7 @@ and why.
 
 ## Usage
 
-Ask in your own words ("stakeholder register", "mappa degli stakeholder") or run `/pm-skills:stakeholder-register`.
+Ask in your own words ("stakeholder register", "stakeholder map") or run `/pm-skills:stakeholder-register`.
 Without a register the skill starts by setting one up and warns that the file may be shared.
 
 ## Inputs and outputs

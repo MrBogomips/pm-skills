@@ -1,5 +1,5 @@
 ---
-summary: For project managers and Product Owners - forecasts when a number of items will be done, or how many by a date, with a Monte Carlo simulation of the team's weekly throughput, always as 50/85/95% ranges with their assumptions.
+summary: For project managers and Product Owners - forecasts when items will be done, or how many by a date, from the team's throughput, as 50/85/95% ranges with their assumptions.
 ---
 
 # delivery-forecast

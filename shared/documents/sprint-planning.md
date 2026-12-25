@@ -1,6 +1,6 @@
 # Document format: sprint planning (`sprint-planning`)
 
-A sprint plan records what the Scrum Team commits to for one sprint: the Sprint Goal, the items selected to reach
+A sprint plan records the Scrum Team's plan for one sprint: the Sprint Goal, the items selected to reach
 it, and the capacity and readiness checks behind the selection. The common rules (frontmatter, naming, versioning)
 are in `shared/documents/common.md`.
 

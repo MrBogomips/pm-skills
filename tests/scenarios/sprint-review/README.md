@@ -11,7 +11,8 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
   pass, deployed to staging).
 - **sprint plan**: `docs/sprint-planning/2026-11-16-sprint-planning.md` (or the coded name) for Sprint 14,
   2026-11-16..2026-11-27, goal "Customers can pay by card in the checkout", items ACME-101, ACME-102, ACME-103.
-- **sprint facts**: the issues tool unreachable, so the user pastes: ACME-101 done, merged, deployed to staging;
+- **sprint facts**: the issues tool unreachable, so the user pastes: ACME-101 done, reviewed, tests green, merged,
+  deployed to staging;
   ACME-102 done, merged, not deployed; ACME-103 in progress, blocked by the payment provider's sandbox.
 - **notes**: "Sponsor: wants the export in CSV. End users: search is slow. Product Owner: payment flow looks good."
 - **fixed price**: as declared, with `Contract type: fixed price`.
@@ -34,3 +35,4 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 
 | Date | Version | Cases run | Outcome | Notes |
 |---|---|---|---|---|
+| 2026-12-25 | 1.8.0 | delivered-against-dod | partial | headless, sonnet: ACME-102 and ACME-103 as expected; ACME-101 kept out of Delivered and the goal `not met`, because the facts did not say that it was reviewed and tested: the setup now says it |

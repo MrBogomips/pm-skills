@@ -1,11 +1,11 @@
 ---
 source: "skills/schedule-check/README.md"
-sourceHash: "31194849cde18270"
+sourceHash: "3f473025417b9ed5"
 title: "Guida alla skill schedule-check"
 description: "Da SCHEDULE.md o dallo strumento di cronoprogramma calcola cammino critico, margine e slittamento sulla baseline approvata col calendario di progetto."
 ---
 
-Verifica la tenuta del piano. Legge le attività dallo strumento per il cronoprogramma del progetto o da `SCHEDULE.md` e, usando il calendario lavorativo del registro della capacità, calcola e riporta la data di fine, il cammino critico, il margine residuo e di quanto si è spostata ciascuna data rispetto alla baseline approvata. È custode di `SCHEDULE.md`: il piano di fallback quando manca uno strumento per il cronoprogramma e l'archivio di ogni baseline approvata, indipendentemente dallo strumento in cui si trova il piano.
+Verifica la tenuta del piano. Il calcolo del cammino critico sul calendario lavorativo dà la data di fine, il cammino critico, il margine residuo e di quanto si è spostata ciascuna data rispetto alla baseline approvata. È custode di `SCHEDULE.md`: il piano quando manca uno strumento per il cronoprogramma e l'archivio di ogni baseline approvata, indipendentemente dallo strumento in cui si trova il piano.
 
 ## Perché
 
@@ -50,7 +50,7 @@ Chiedi con parole tue ("cammino critico", "slittamento rispetto alla baseline") 
 
 ## Requisiti
 
-Gli script condivisi richiedono Python 3. Occorrono inoltre un registro di progetto (`/pm-skills:project-setup`) e uno strumento per il cronoprogramma oppure un registro del cronoprogramma. Per includere festività e chiusure serve un registro della capacità (`/pm-skills:capacity-register`); in sua assenza il calcolo considera i giorni dal lunedì al venerdì.
+Gli script condivisi richiedono Python 3. Occorrono inoltre un registro di progetto (`/pm-skills:project-setup`) e uno strumento per il cronoprogramma oppure un registro del cronoprogramma: per la verifica basta lo strumento. Per includere festività e chiusure serve un registro della capacità (`/pm-skills:capacity-register`); in sua assenza il calcolo considera i giorni dal lunedì al venerdì.
 
 ## Limitazioni
 

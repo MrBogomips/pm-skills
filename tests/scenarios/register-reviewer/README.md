@@ -35,4 +35,4 @@ planted at run time.
 
 | Date | Version | Cases run | Outcome | Notes |
 |---|---|---|---|---|
-| | | | | not run yet |
+| 2026-12-25 | 1.8.0 | b, k | pass | headless, sonnet: unknown owner of R-001 blocking, with the fixing skill; validators only, no file changed |

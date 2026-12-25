@@ -16,17 +16,17 @@ Reads only the registers declared in `PROJECT.md` and the files they point to.
 | Register | Checks |
 |---|---|
 | All | the validator of each declared register exits 0 (`validate <path>`); a declared file that does not exist; an ID reused or cited that no longer exists |
-| `TEAMS.md` | the reference set for people: Active team slugs, History slugs; a History slug missing from Active team with no `To` date |
+| `TEAMS.md` | the reference set for people: Active team slugs, History slugs |
 | `RISKS.md` | `Owner` is a slug of the Active team or a role of it or of the stakeholders; `Review` in the past on an open or occurred risk (overdue); a risk cited by a CR or a gate criterion exists |
-| `DECISIONS.md` | `Decided by` slugs exist; `Supersedes` and `Superseded by` point to existing decisions that point back; a `superseded` decision has `Superseded by`; `Source` files exist |
+| `DECISIONS.md` | `Decided by` slugs exist; `Source` files exist |
 | `CHANGES.md` | `Requested by` and `Decided by` slugs exist; `Decision` is an existing `D-NNN`; an `approved` change with no `Decision` when the decision log is declared; `Source` files exist; risks named in `Risk impact` exist |
-| `RACI.md` | each role column matches a role in `TEAMS.md` or a stakeholder in `STAKEHOLDERS.md`; a role held by nobody on the Active team; one `A` per row (the validator checks it); `WBS` ids exist in the WBS document when one is in the documents folder |
-| `STAKEHOLDERS.md` | `Owner` slugs exist; `Review` overdue on active rows; an `active` stakeholder with no row in `RACI.md` as a role, when both are declared |
-| `GATES.md` | `Milestone` is an activity of `SCHEDULE.md` and is a milestone (duration 0); `Planned` agrees with that activity's `Finish` (same or earlier); a `passed` gate whose milestone has progress below 100; conditions of `go with conditions` with a date in the past and no later outcome |
-| `SCHEDULE.md` | baseline `Change` cites an existing CR, approved; activities with progress below 100 and `Finish` in the past |
-| `BUDGET.md` | role rates cover the roles of the Active team; a change cited exists and is approved |
+| `RACI.md` | each role column matches a role in `TEAMS.md` or a stakeholder in `STAKEHOLDERS.md`; a role held by nobody on the Active team; `WBS` ids exist in the WBS document when one is in the documents folder |
+| `STAKEHOLDERS.md` | `Owner` slugs exist; `Review` overdue on active rows; an `active` stakeholder with no role column in `RACI.md`, when both are declared |
+| `GATES.md` | when `SCHEDULE.md` has `## Activities`, `Milestone` is one of them and is a milestone (duration 0), otherwise it goes in **Facts I lacked**; `Planned` agrees with that activity's `Finish` (same or earlier); a `passed` gate whose milestone has progress below 100; conditions of `go with conditions` with a date in the past and no later outcome |
+| `SCHEDULE.md` | baseline `Change` cites an existing CR, `approved` or `implemented`; activities with progress below 100 and `Finish` in the past |
+| `BUDGET.md` | role rates cover the roles of the Active team; a CR cited exists and is `approved` or `implemented`; a decision cited exists and is `accepted` |
 | `CAPACITY.md` | members named exist in the Active team; periods of members who left (`To` in History) |
-| `ACTIONS.md` | `Owner` slugs exist; `Status` is `open`, `done` or `dropped`; open rows with `Due` in the past (overdue); `Source` is a file that exists, a minutes ID or a URL; a `Tool` + `Item` pair, when present, has both; the ID `AC-NNN` is unique |
+| `ACTIONS.md` | `Owner` slugs exist; open rows with `Due` in the past (overdue); a `Source` that is a path points to a file that exists (a minutes ID, a URL or a request in words is valid) |
 | `TOOLS.md` | a `file:` access whose file does not exist; a tool that `ACTIONS.md` names in `Tool` and that is not declared |
 
 ## Alignment mode

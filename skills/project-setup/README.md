@@ -6,8 +6,7 @@ summary: For project managers - sets up and reviews the project's configuration 
 
 Builds the two files every pm-skills skill reads: `PROJECT.md`, with who the project is for, how it is delivered,
 how its documents are named and which registers it keeps; and `TOOLS.md`, with the tools the project uses and what
-skills may do with each. It works section by section, over as many sessions as you need, and reviews both when the
-project changes.
+skills may do with each. It works section by section, and reviews both when the project changes.
 
 ## Why
 

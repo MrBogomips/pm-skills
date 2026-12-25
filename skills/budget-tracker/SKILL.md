@@ -37,7 +37,8 @@ completion, reserves kept apart, every figure from a script. Costs are by role a
 3. **Keep the register.**
    - A new rate is a new row with its From date; the old row stays.
    - A change to the budget is a row in `## Approved changes`, with the line, the signed amount and the `CR-NNN` or
-     `D-NNN` that approved it; check that it exists in the change log or decision log and is approved or accepted.
+     `D-NNN` that approved it; check that it exists in the change log or decision log and is approved (or already
+     implemented) or accepted.
      Never edit a line's Amount to absorb a change.
    - Contingency and management reserve are lines of their own kind; drawing on a reserve is two approved changes
      with the same reference, negative on the reserve and positive on the line it funds.
@@ -45,8 +46,9 @@ completion, reserves kept apart, every figure from a script. Costs are by role a
    - from a `costs` tool: actual cost to date, by line where it can;
    - else hours or days by role from `issues` or `schedule`, times the rate in force. Ask the tool for totals by
      role or line; if it returns per-person rows, aggregate them to roles in the working and never show them. Run
-     `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/estimate.py" cost --budget <BUDGET.md> --role <role> --effort <N> --unit day|hour --date <D> [--hours-per-day <H>]`
-     per role and rate period, and show each run; `--hours-per-day` only when hours meet a daily rate (or the
+     `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/estimate.py" cost --budget <BUDGET.md> --items <csv> [--hours-per-day <H>]`
+     on a temporary CSV `role,effort,unit,date` in the session scratchpad, one row per role and rate period, and show
+     its output: the total is the actual cost; `--hours-per-day` only when hours meet a daily rate (or the
      reverse), as the user gives it, never assumed. Aggregate effort by role before costing; never by person.
    - planned value and earned value: from the `costs` or `schedule` tool, or from the user (planned spend to date,
      percent complete of each line's work). Say where each figure comes from; never estimate a percent complete

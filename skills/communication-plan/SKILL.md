@@ -19,7 +19,8 @@ is reached at the right level. It builds on the stakeholder register and the RAC
   `/pm-skills:project-setup`; you may still draft in the session if the user wants, asking for what you would have
   read there and inventing no configuration.
 - **Registers, read only**: the stakeholder register (roles, levels, engagement gap, approach, owner), the RACI matrix
-  (roles consulted and informed per deliverable), the gate register (gates and who decided earlier outcomes), the tailoring register.
+  (roles consulted and informed per deliverable), the gate register (gates and who decided earlier outcomes), the team register (the role behind an
+  owner's slug), the tailoring register.
 - **Documents**: the earlier communication plan, the project charter (authority, who approves and decides gates,
   escalation).
 - **Tools register**: tools with Purpose `publish` (how reports are distributed) and `meetings`.
@@ -42,8 +43,8 @@ is reached at the right level. It builds on the stakeholder register and the RAC
    whose register approach names an action the plan does not carry; audiences flooded by several communications
    with the same content.
 6. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type communication-plan --date <today>`,
-   or revise the existing plan in place (`doc_naming.py bump`). Show it; write after the user agrees, `status: draft`
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type communication-plan --date <today> [--version X.Y.Z]`,
+   or revise the existing plan as `common.md` says. Show it; write after the user agrees, `status: draft`
    until they approve it, then `issued`.
 7. **Report** what you read, inferred and could not read; suggest `/pm-skills:stakeholder-register` when an entry
    needs a new approach, owner or review.

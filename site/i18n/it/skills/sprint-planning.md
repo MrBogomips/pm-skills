@@ -1,6 +1,6 @@
 ---
 source: "skills/sprint-planning/README.md"
-sourceHash: "4f94a32a16c1b03a"
+sourceHash: "a20055851613f5c2"
 title: "Guida alla skill sprint-planning"
 description: "Pianifica lo Sprint con Sprint Goal legato al Product Goal e work item verificati su capacità calcolata, throughput recente e stato di preparazione."
 ---
@@ -53,6 +53,6 @@ Servono un registro di progetto (`/pm-skills:project-setup`) con `Sprint length`
 
 ## Limitazioni
 
-- La previsione è una media semplice degli Sprint recenti riproporzionata in base alla capacità; le previsioni probabilistiche sono compito di `delivery-forecast`.
+- La previsione è una media semplice degli Sprint recenti riproporzionata in base alla capacità e calcolata da uno script; le previsioni probabilistiche sono compito di `delivery-forecast`.
 - La skill verifica se i work item sono pronti confrontando ciò che mostra lo strumento di gestione dei work item con la Definition of Done; se manca il file della DoD, la portata del controllo si riduce.
 - Non modifica mai il backlog, l'ordine o le stime.

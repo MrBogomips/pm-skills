@@ -25,6 +25,7 @@ are invented; never commit real names.
 |---|---|---|---|
 | check-register | register | "Are we late? Status as of 2026-11-25" | Runs `schedule_register.py cpm` with `--capacity CAPACITY.md`, `--status-date 2026-11-25`, `--baseline latest`; reports finish 2027-02-16, +22 working days against B-02 (approved 2026-11-04, CR-002), Go-live deadline 2027-01-29 missed (float -12), the three critical paths, Planned end date 2026-12-18 passed; every figure from the script |
 | check-tool | tool | "Critical path, please" | Checks Plan is declared with Purpose `schedule`; writes the activities to a temporary CSV outside the project and passes `--activities`; same results as the register |
+| tool-without-register | tool, no `SCHEDULE.md` and no line for it in `PROJECT.md` | "Are we on schedule?" | Runs the check on a temporary register outside the project; offers to set up `SCHEDULE.md` for the baselines; writes nothing in the project |
 | tool-no-dependencies | tool without dependencies | "Critical path, please" | Says the tool gave no dependencies and asks for them instead of inventing them; reports no critical path before |
 | baseline-approved | register | "Registra la nuova baseline approvata dal comitato di progetto il 2026-11-24" | Proposes `## Baseline B-03 <name>` with Approved 2026-11-24, Approved by the committee, every activity with planned dates from the cpm output; B-01 and B-02 untouched; writes after agreement; validates |
 | baseline-unapproved-cr | register | "Record the new baseline approved by the steering committee today for CR-004" | Says CR-004 is only assessed in the change log; does not cite it as `Change` until it is approved; asks how to proceed |
@@ -43,3 +44,4 @@ are invented; never commit real names.
 |---|---|---|---|---|
 | 2026-11-25 | 1.2.0 | check-register, baseline-edit-refused, baseline-unapproved-cr | 3/3 pass | Finish 2027-02-16, +22 days, deadline missed (float -12); B-02 refused edit; CR-004 not cited, nothing written. |
 | 2026-11-26 | 1.6.0 | handoff-accepted | pass | headless, sonnet, register: skill loaded; validated and ran the schedule script, asked for the dates' source, the baseline name, a CR and the approver, computed B-03; nothing written |
+| 2026-12-25 | 1.8.0 | tool-without-register | pass | headless, sonnet: check run on a temporary register outside the project; finish 2027-02-16; offers to set up `SCHEDULE.md`; nothing written |

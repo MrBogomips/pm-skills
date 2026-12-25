@@ -48,7 +48,7 @@ Definition of Workflow.
 
 ## Usage
 
-Ask in your own words ("plan the next sprint", "obiettivo dello sprint") or run `/pm-skills:sprint-planning`. Say
+Ask in your own words ("plan the next sprint", "sprint goal") or run `/pm-skills:sprint-planning`. Say
 the sprint if you know it; otherwise the skill finds it in the issues tool or proposes it.
 
 ## Inputs and outputs
@@ -69,7 +69,7 @@ A capacity register (`/pm-skills:capacity-register`) for capacity; without it th
 
 ## Limitations
 
-- The forecast is a simple average of recent sprints scaled by availability; probabilistic forecasts belong to
+- The forecast is a simple average of recent sprints scaled by availability, computed by a script; probabilistic forecasts belong to
   `delivery-forecast`.
 - Readiness is judged on what the issues tool shows against the Definition of Done; a missing DoD file narrows the
   check.

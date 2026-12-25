@@ -50,7 +50,7 @@ A role cell is empty or one of:
 4. Role names and `WBS` values are not checked against the other registers by the validator: `raci-matrix` reports
    the roles it cannot find in the team or stakeholder register and the work packages missing from the latest `wbs`
    document.
-5. A row no longer relevant is removed; git keeps it.
+5. A row no longer relevant is removed; git keeps it, and its ID is not given to another row.
 
 ## Validation
 

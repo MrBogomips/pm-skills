@@ -72,7 +72,8 @@ One `## CR-NNN <title>` section per change request, with `- Key: value` entries,
    notes.
 2. IDs are `CR-` and at least three digits, unique, in increasing order; an ID is never reused and a request is
    never deleted, whatever its outcome.
-3. After a decision only `Status` (to `implemented`), `Implemented on` and corrections of form change; a change of
+3. After a decision only `Status` (to `implemented`), `Implemented on`, `Decision` (once the decision log has the
+   entry) and corrections of form change; a change of
    mind is a new request.
 4. A request may be rejected at once, without an impact assessment, by whoever has the authority to reject it:
    `Status: rejected`, `Recommendation: not assessed`, and `Decided by` and `Decided on` as for any decision.

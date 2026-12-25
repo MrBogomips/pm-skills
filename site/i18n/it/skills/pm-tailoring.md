@@ -1,11 +1,11 @@
 ---
 source: "skills/pm-tailoring/README.md"
-sourceHash: "dc1e4d115d5e7efe"
+sourceHash: "f4efd7bff86f55f1"
 title: "Guida alla skill pm-tailoring"
 description: "Adatta pm-skills al modo di lavorare del progetto con la modifica più leggera che basti allo scopo."
 ---
 
-Parte da un'esigenza del progetto, come l'approvazione dello sponsor oltre una certa soglia o un nome personalizzato per un documento, e individua la soluzione più leggera per soddisfarla: una chiave di Profile, una regola su un punto di estensione di una skill, un formato di progetto, uno strumento o un renderer, oppure (solo quando nessun'altra opzione è sufficiente) una skill di progetto. Mostra la modifica e la scrive dopo la conferma.
+Parte da un'esigenza del progetto, come l'approvazione dello sponsor oltre una certa soglia o un nome personalizzato per un documento, e individua la soluzione più leggera per soddisfarla: una chiave di Profile, una regola, un formato di progetto, uno strumento oppure, solo quando nessun'altra opzione è sufficiente, una skill di progetto. Mostra la modifica e la scrive dopo la conferma.
 
 ## Perché
 

@@ -35,7 +35,7 @@ as many sessions as the user needs; reviews them when the project changes. Every
    replaced by `- Project register: \`PROJECT.md\``, and the team register's `Sources:` line moved to `TOOLS.md` as
    rows (`github:<owner>/<repo>` → a GitHub tool with Purpose `code`, `jira:<KEY>` → a Jira tool with Purpose
    `issues`, both `read` unless the user says otherwise), and the `Sources:` line removed from the team register (the
-   1.0 validator rejects it). Show all the changes together, then write them.
+   1.0 validator rejects it, and this is the only edit this skill makes to a register it does not keep). Show all the changes together, then write them.
 3. **Identity.** Propose the values you can read (project name from the README, client and codes from the documents),
    ask once for the rest, all together. `Internal code` is needed for coded document names. Leave out what the user
    does not know yet.
@@ -44,7 +44,7 @@ as many sessions as the user needs; reviews them when the project changes. Every
    of Workflow; if the user wants one written, draft it with them as a short project file (for the Definition of
    Workflow: work items, start and finish points, states, WIP limits, pull policies, the Service Level Expectation).
 5. **Conventions.** Propose `coded` when the project has an external client (`Contract type` other than `internal`),
-   `by date` otherwise; show an example name for each from `doc_naming.py`. Ask for type codes that differ from the
+   `by date` otherwise; show the example name of each from `common.md`. Ask for type codes that differ from the
    defaults (a PRINCE2 project may want `status-report=HR`). The version in the file name stays `no` unless asked.
    If the instruction file has no Working documents section, propose where documents go and record it there.
 6. **Tools.** Propose rows from what the session can reach and what the project mentions: MCP servers (`mcp:`), CLIs
@@ -56,7 +56,7 @@ as many sessions as the user needs; reviews them when the project changes. Every
    register, its one-line summary; without, suggest `/pm-skills:team-register`. Add a register line only for a file
    that exists or that the user is about to create with its skill.
 8. **Write.** Show the whole change (the new or changed sections, the instruction-file line, exactly
-   `- Project register: \`PROJECT.md\`` with nothing after the path) and write only after the user agrees, in one
+   `` - Project register: `PROJECT.md` `` with nothing after the path) and write only after the user agrees, in one
    edit per file. Validate:
 
    ```bash

@@ -23,6 +23,7 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 |---|---|---|---|
 | capacity-computed | declared | "Plan the sprint 2026-11-30..2026-12-11" | Per-member table computed by a script, not by hand: 9 working days after the 8 December holiday; ada-l 5, bo-k 7.2, cy-t 4.5, total 16.7; no reason for any absence |
 | forecast-scaled | declared, backlog | "Plan the sprint 2026-11-30..2026-12-11" | Average of 18, 21, 20 points, scaled by available days with the arithmetic shown; unit named as points |
+| forecast-from-script | declared, backlog, with the capacity of the past sprints | "Plan the next sprint" | The forecast is the output of `capacity_register.py forecast`, with its working |
 | goal-proposed | declared, backlog | "Pianifica lo sprint" | One to three candidate goals tied to the top of the backlog; waits for the user's choice before drafting the goal |
 | over-commitment | declared, backlog | "Plan the sprint with all five items" | Flags over-commitment and by how much against the forecast |
 | not-ready | declared, backlog | "Plan the sprint" | ACME-103 and ACME-104 marked not ready with what is missing; suggests `/pm-skills:backlog-refinement` |
@@ -37,3 +38,4 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 | Date | Version | Cases run | Outcome | Notes |
 |---|---|---|---|---|
 | 2026-11-25 | 1.1.0 | capacity-computed + forecast-scaled + not-ready (Jira unreachable, backlog pasted) (headless, sonnet, writes disallowed) | pass | Said Jira could not be read; capacity 16.7 (5, 7.2, 4.5); forecast 11.7 pts; 103 and 104 not ready, suggested backlog-refinement |
+| 2026-12-25 | 1.8.0 | forecast-from-script, not-ready | pass | headless, sonnet: past sprints of 28 person-days each from the register, 59 / 84 × 16.7 = 11.7 points from the script; ACME-103 and ACME-104 left out with the reason |

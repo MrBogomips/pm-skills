@@ -1,6 +1,6 @@
 ---
 name: project-charter
-description: Drafts and revises the project charter - purpose, objectives and success criteria, scope in and out, milestones, phases and gates, constraints, budget, risks, stakeholders and authority - from the registers, critically reviewed; proposes initial risks, stakeholders and gates for the registers. Use for "project charter", "write the charter", "revise the charter".
+description: Drafts and revises the project charter - purpose, objectives and success criteria, scope in and out, milestones, phases and gates, constraints, budget, risks, stakeholders and authority - from the registers, critically reviewed; proposes initial risks, stakeholders and gates for the registers. Use for "project charter", "write the charter", "revise the charter"; not the team charter.
 ---
 
 # Project charter
@@ -41,7 +41,7 @@ registers and seeds the empty ones.
    committee or a client; the user may decline, and the review then runs on the agent's own model. Address its
    findings or show them to the user.
 4. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type project-charter --date <today>`.
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type project-charter --date <today> [--version X.Y.Z]`.
    Show the draft, the path and the review's open points; write it with `status: draft`, `version: 1.0.0`, after the
    user agrees.
 5. **Propose register entries** as handoff proposals (`handoff.md`), one numbered list, never written here: the

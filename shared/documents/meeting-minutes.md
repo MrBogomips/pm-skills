@@ -38,7 +38,7 @@ The headings below, in this order, translated into the document's language (in I
 | Agenda | the items, as planned (the brief's, when there is one) or as discussed; the agenda item structure of `meetings.md` |
 | Discussion | per agenda item, the points that lead to a decision or an action; not a transcript |
 | Decisions | one line per decision: what, who decided; with the decision log ID once its keeper reports it |
-| Actions | a table `| # | Action | Owner | Due |`, with the `AC-NNN` ID of the action log once its keeper reports it; every action has an owner and a due date, or is listed under open questions |
+| Actions | a table `| # | Action | Owner | Due |`, with the `AC-NNN` ID of the action log in `#` once its keeper reports it; every action has an owner and a due date, or is listed under open questions |
 | Risks raised | new risks or changes to known ones, with the risk register ID once recorded |
 | Open questions | what was left unresolved, and who will bring it back |
 | Internal notes | last heading; notes for internal use only, for future reference: a change request not recorded, a reservation about a decision, context the client should not read. Optional: omitted when empty. `publish-deliverable` removes it before any distribution |

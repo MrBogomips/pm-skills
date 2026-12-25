@@ -268,6 +268,7 @@ Schedule, Sprint Goal, Working agreements) use that row.
 | ready to close? | possiamo chiudere? | `phase-gate-review` |
 | who is on the team | chi c'è nel team | `team-register` |
 | coach me, advise me | consigliami, aiutami a ragionare | `pm-coach` |
+| let me think it through | fammi ragionare | `pm-coach` |
 | just tell me | dimmi cosa fare | `pm-coach` |
 | set up the project | configura il progetto, imposta pm-skills | `project-setup` |
 | review the configuration | rivedi la configurazione | `project-setup` |

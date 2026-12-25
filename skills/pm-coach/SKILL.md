@@ -18,7 +18,8 @@ It reads the project, asks, reasons and suggests; it never writes anything and n
   `CLAUDE.md`); format in `${CLAUDE_PLUGIN_ROOT}/shared/registers/project.md`. From it: Identity (contract type,
   dates), Profile (`Delivery approach`, `Agile framework`, `Sprint length`, `Reporting cadence`) and the Registers
   section.
-- **Registers listed there**, only those that bear on the question: risks, decisions, team, tools, tailoring.
+- **Registers listed there**, only those that bear on the question (risks, decisions, changes, actions,
+  schedule, budget, capacity, gates, stakeholders, RACI, team, tools, tailoring).
   Formats in `${CLAUDE_PLUGIN_ROOT}/shared/registers/`. Also the `Definition of Done` and `Definition of Workflow`
   files when the question is about them.
 - **Files the user names** (a plan, a draft, minutes).
@@ -36,7 +37,7 @@ session; never invent the project's configuration.
      decides, what has been tried), then give reasoned advice: a recommendation, the options you weighed, the
      trade-offs, and what would make you change your mind;
    - *"just tell me"*: a direct recommendation in a few lines, with its main assumption;
-   - *"let me think it through"* (or "fammi ragionare"): Socratic questions, one or two at a time, building on the
+   - *"let me think it through"*: Socratic questions, one or two at a time, building on the
      answers; no recommendation until the user asks for one.
 3. **Ground the advice in the project**: cite the facts you used (a risk ID and its score, a decision ID, the
    delivery approach, the contract type, a date) and keep them apart from what you infer. Fit the advice to the
@@ -46,9 +47,10 @@ session; never invent the project's configuration.
    performance domain), the Scrum Guide 2020 (an accountability, event, artifact or commitment), the Kanban Guide
    v2025.5 (a practice or flow measure). Name it in a phrase; do not restate the guide.
 5. **Point to the tool for the job**: when a skill of the plugin does the next step, name it as
-   `/pm-skills:<name>` with one line on what it will do: `project-setup`, `team-register`, `assignment-advisor`,
-   `risk-register`, `decision-log`, `meeting-minutes`, `status-report`, `publish-deliverable`. When none fits, say
-   what the user can do by hand.
+   `/pm-skills:<name>` with one line on what it will do. Choose among all the plugin's skills available in the
+   session; `project-setup` (the project's configuration) and `pm-tailoring` (adapting the plugin) may be missing from
+   the list, because only the user starts them: suggest them all the same. When none fits, say what the user can do by
+   hand.
 6. **Close** with what you read, what was missing, and, if the user wants to act, the first concrete step.
 
 ## Always

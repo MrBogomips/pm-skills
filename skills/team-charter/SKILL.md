@@ -47,9 +47,8 @@ when the team or its way of working changes.
    person, judgments of a person and personal circumstances; working hours are team agreements, never one person's
    situation.
 5. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type team-charter --date <workshop day>`;
-   when a draft for that day exists, complete it instead; a later revision of an issued charter is revised in place
-   with `doc_naming.py bump`. Set `review` to the date the team gives, or propose one in three to six months. Show it;
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type team-charter --date <workshop day> [--version X.Y.Z]`;
+   when a draft for that day exists, complete it instead; an issued charter is revised as `common.md` says. Set `review` to the date the team gives, or propose one in three to six months. Show it;
    write after the user agrees, with `status: issued` when they approve it.
 6. **Report** what you read, inferred and could not read; suggest `/pm-skills:retrospective` to check the agreements
    in practice.

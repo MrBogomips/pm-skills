@@ -1,6 +1,6 @@
 ---
 name: action-log
-description: Keeps the action log (ACTIONS.md) - actions, follow-ups and next steps with owner and due date, linked to work items - and shows the project manager's backlog, sorted by due date, across the registers. Use for "PM backlog", "my to-do", "what do I have to do", "open actions", "follow-ups", "add an action"; not the product backlog (backlog-refinement) or a meeting's minutes.
+description: Keeps the action log (ACTIONS.md) - actions, follow-ups and next steps with owner and due date, linked to work items - and shows the project manager's backlog, sorted by due date, across the registers. Use for "PM backlog", "my to-do", "what do I have to do", "open actions", "follow-ups", "add an action"; not the product backlog (backlog-refinement), a meeting's minutes or a retro's actions.
 ---
 
 # Action log
@@ -57,8 +57,9 @@ manager's backlog: those actions plus what the other registers say is due, by da
 6. **Close or drop.** `done` with `Closed` (and `Outcome` when something is worth keeping), or `dropped` with the
    reason in `Outcome`. Never delete a row. A new `Due` or `Owner` is shown and agreed first.
 7. **The backlog** ("PM backlog", "my to-do", "what do I have to do", "open actions"). Run, with the owner the user
-   means (default the project manager) and a horizon if asked:
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/pm_backlog.py" <path to PROJECT.md> [--owner NAME] [--days N] [--today YYYY-MM-DD]`
+   means and a horizon if asked. For the project manager, pass `--owner "Project manager"` and `--owner <slug>`, the
+   slug of who holds that role in the team register, since a register may name either:
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/pm_backlog.py" <path to PROJECT.md> [--owner NAME ...] [--days N] [--today YYYY-MM-DD]`
    (`--today` when the user gives the date) and present the table as printed: do not reorder it, recompute days or
    add rows. Group by what is overdue, due this week and later or undated when the user wants a summary. Name what
    the script could not read. For an item that is not an `AC-` action, say which skill keeps it (`R-` risk-register, `S-` stakeholder-register, `CR-`

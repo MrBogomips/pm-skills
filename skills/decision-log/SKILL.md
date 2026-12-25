@@ -1,6 +1,6 @@
 ---
 name: decision-log
-description: Keeps the project decision log (DECISIONS.md): records a decision with context, options and who took it, supersedes or revokes it without rewriting history, and answers what was decided and why. Use to record or look up a single decision ("record a decision", "what did we decide about", "why did we decide", "decision log"); not for whole-meeting minutes.
+description: Keeps the project decision log (DECISIONS.md) - records a decision with context, options and who took it, supersedes or revokes it without rewriting history, and answers what was decided and why. Use to record or look up a single decision ("record a decision", "what did we decide about", "why did we decide", "decision log"); not for whole-meeting minutes.
 ---
 
 # Decision log

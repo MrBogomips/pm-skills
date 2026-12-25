@@ -1,11 +1,11 @@
 ---
 source: "skills/release-plan/README.md"
-sourceHash: "3ca7ffd3e999ef40"
+sourceHash: "053f5de33938ff84"
 title: "Guida alla skill release-plan"
 description: "Crea il piano di rilascio con obiettivo, date al 50/85/95% e ambito diviso in probabile, a rischio e improbabile secondo la previsione del throughput."
 ---
 
-Prepara il piano di un rilascio: a cosa serve, quali work item hanno buone probabilità di rientrare entro la data prevista, quando è probabile che esca, quali requisiti deve soddisfare prima del rilascio e da cosa dipende. Le date e la suddivisione dell'ambito derivano da una previsione Monte Carlo del throughput del team; gli impegni provengono solo dal contratto, dal registro delle decisioni o dalle richieste di modifica approvate.
+Prepara il piano di un rilascio: a cosa serve, quali work item hanno buone probabilità di rientrare entro la data prevista, quando è probabile che esca, quali requisiti deve soddisfare e da cosa dipende. Le date e la suddivisione dell'ambito derivano da una previsione del throughput del team; gli impegni provengono dal contratto, dal registro delle decisioni o dalle richieste di modifica approvate.
 
 ## Perché
 

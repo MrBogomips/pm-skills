@@ -42,7 +42,7 @@ Ask in your own words ("WBS", "work breakdown structure", "break down the scope"
 
 ## Inputs and outputs
 
-- Reads `PROJECT.md`, `TAILORING.md`, `RACI.md`, the charter, roadmap, release plan and earlier WBS, and the issues
+- Reads `PROJECT.md`, `TAILORING.md`, `RACI.md`, `CHANGES.md`, the charter, roadmap, release plan and earlier WBS, and the issues
   tool through `TOOLS.md`.
 - Writes one WBS in the folder of the project's Working documents section, named by `shared/scripts/doc_naming.py`,
   in the format of [`shared/documents/wbs.md`](../../shared/documents/wbs.md).

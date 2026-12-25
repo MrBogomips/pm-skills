@@ -657,6 +657,32 @@ class Estimates(unittest.TestCase):
             self.assertIn("line 2", result.stdout + result.stderr)
             self.assertIn("line 3", result.stdout + result.stderr)
 
+    def test_cost_of_several_roles(self):
+        budget = str(FIXTURES / "BUDGET.md")
+        single = [run("estimate.py", "cost", "--budget", budget, "--role", r, "--effort", e, "--unit", "day", "--date",
+                      "2026-11-24", "--hours-per-day", "8").stdout.split("= ")[-1].split()[0]
+                  for r, e in (("developer", "10"), ("tester", "2"))]
+        with tempfile.TemporaryDirectory() as tmp:
+            items = Path(tmp) / "effort.csv"
+            items.write_text("role,effort,unit,date\ndeveloper,10,day,2026-11-24\ntester,2,day,\n", encoding="utf-8")
+            args = ("estimate.py", "cost", "--budget", budget, "--date", "2026-11-24", "--hours-per-day", "8", "--items")
+            result = run(*args, str(items))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            total = sum(Decimal(s) for s in single)
+            self.assertIn(f"Total cost = {total} ", result.stdout)
+            self.assertEqual(result.stdout.count("Rate in force"), 2)
+            for text, where in (("role,effort\n", "line 1"), ("role,effort,unit,date\ndeveloper,x,day,\n", "line 2"),
+                                ("role,effort,unit,date\ndeveloper,1,week,\n", "line 2"),
+                                ("role,effort,unit,date\ndeveloper,1,day,24/11/2026\n", "line 2"),
+                                ("role,effort,unit,date\narchitect,1,day,\n", "line 2"),
+                                ("role,effort,unit,date\n", "no rows")):
+                items.write_text(text, encoding="utf-8")
+                bad = run(*args, str(items))
+                self.assertEqual(bad.returncode, 1, text)
+                self.assertIn(where, bad.stderr)
+            self.assertEqual(run(*args, str(items), "--role", "developer").returncode, 2)
+        self.assertEqual(run("estimate.py", "cost", "--budget", budget, "--role", "developer").returncode, 2)
+
     def test_cost_cli(self):
         budget = str(FIXTURES / "BUDGET.md")
         result = run("estimate.py", "cost", "--budget", budget, "--role", "developer", "--effort", "10",
