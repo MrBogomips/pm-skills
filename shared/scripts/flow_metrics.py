@@ -6,6 +6,7 @@ The snapshot format and the rules are in shared/registers/flow-snapshot.md. Pyth
 Usage:
     flow_metrics.py FILE --started S[,S...] --finished S[,S...] [--from D] [--to D] [--today D]
                     [--sle-days N] [--sle-percent P]
+                    (--from: the first day the snapshot covers, when it was collected over a window)
     flow_metrics.py compare OLD.csv NEW.csv --started ... --finished ... [--weeks N]
                     [--old-today D] [--new-today D] [--sle-days N] [--sle-percent P]
 Exit 0 on success, 1 when a snapshot holds invalid data, 2 on a usage or I/O error.
@@ -65,8 +66,8 @@ class Group:
 
 
 def _finished(items: Sequence[fd.Item], wf: fd.Workflow, start: date, end: date) -> tuple[Finished, ...]:
-    rows = [Finished(i.key, i.type, i.started_on(wf), f, i.cycle_time(wf))
-            for i in items for f in [i.finished_on(wf)] if f and start <= f <= end]
+    rows = [Finished(i.key, i.type, i.started_on(wf) if cycle else None, f, cycle)
+            for i in items for cycle in [i.cycle_time(wf)] for f in [i.finished_on(wf)] if f and start <= f <= end]
     return tuple(sorted(rows, key=lambda r: (r.finished, r.key)))
 
 
@@ -128,7 +129,7 @@ def _finished_lines(group: Group) -> list[str]:
     lines = [f"Finished in the window: {len(group.finished)}"
              + (f" ({no_start} without a started state, so without cycle time)" if no_start else "")]
     for f in group.finished:
-        span = f"started {f.started}, " if f.started else "never in a started state, "
+        span = f"started {f.started}, " if f.started else "never in a started state before, "
         cycle = f"cycle time {_days(f.cycle_time)}" if f.cycle_time is not None else "no cycle time"
         lines.append(f"  {f.key} {f.type}: {span}finished {f.finished}, {cycle}")
     return lines
@@ -198,17 +199,18 @@ def compare_rows(old: Optional[Group], new: Optional[Group]) -> list[tuple[str, 
                 ("WIP now", lambda g: str(len(g.wip))),
                 ("WIP average per day", lambda g: _num(round(g.wip_average, 2))),
                 ("Oldest item in progress (days)", lambda g: str(g.wip[0].age) if g.wip else "-"),
-                ("Items past the SLE", lambda g: str(sum(1 for w in g.wip if w.past_sle)))]
+                ("Items past the SLE", lambda g: str(sum(1 for w in g.wip if w.past_sle)) if g.within_sle is not None else "-")]
     return [(name, cell(old, fn), cell(new, fn)) for name, fn in metrics]
 
 
 def compare_report(old: tuple[Group, ...], new: tuple[Group, ...], heads: tuple[str, str]) -> str:
-    olds, news = {g.label: g for g in old}, {g.label: g for g in new}
-    labels = [ALL] + sorted((set(olds) | set(news)) - {ALL})
+    # The first group is the total; the others are the item types, and a type may be named "all" too.
+    olds, news = {g.label: g for g in old[1:]}, {g.label: g for g in new[1:]}
+    pairs = [(ALL, old[0], new[0])] + [(t, olds.get(t), news.get(t)) for t in sorted(set(olds) | set(news))]
     lines: list[str] = []
-    for label in labels:
+    for label, before, after in pairs:
         lines += ["", f"== {label} ==", f"| Metric | {heads[0]} | {heads[1]} |", "|---|---|---|"]
-        lines += [f"| {n} | {a} | {b} |" for n, a, b in compare_rows(olds.get(label), news.get(label))]
+        lines += [f"| {n} | {a} | {b} |" for n, a, b in compare_rows(before, after)]
     return "\n".join(lines)
 
 
@@ -234,9 +236,13 @@ def _common(args: argparse.Namespace) -> tuple[fd.Workflow, Optional[Sle]]:
     return wf, Sle(args.sle_days, args.sle_percent) if args.sle_days is not None else None
 
 
+def _first_day(items: tuple[fd.Item, ...], default: date) -> date:
+    return min((t.entered_at.date() for i in items for t in i.transitions), default=default)
+
+
 def _window(items: tuple[fd.Item, ...], start: Optional[date], end: date) -> tuple[date, date]:
     """The window aligned to whole weeks ending on end. ValueError when shorter than a week."""
-    earliest = start or min((t.entered_at.date() for i in items for t in i.transitions), default=end)
+    earliest = start or _first_day(items, end)
     weeks = fd.weeks_ending(end, earliest)
     if not weeks:
         raise ValueError(f"the window {earliest} to {end} is shorter than one week")
@@ -275,8 +281,15 @@ def _metrics_cli(argv: list[str]) -> int:
         wf, sle = _common(args)
         items = fd.load(args.file)
         today, source = fd.snapshot_today(args.file, items, args.today)
-        start, end = _window(items, args.start, args.end or today)
+        end = min(args.end or today, today)
+        start, end = _window(items, args.start, end)
         print(f"Snapshot: {args.file}; today {today} ({source})")
+        _print_unknown(items, wf)
+        if args.end and end != args.end:
+            print(f"Window end moved from {args.end} to {end}: the snapshot knows nothing after its day")
+        if not args.start:
+            print("The window starts at the first transition in the file. If the history was collected over a shorter "
+                  "period, the weeks before it look empty: pass --from with its first day")
         if args.start and start != args.start:
             print(f"Window start moved from {args.start} to {start} to cover whole weeks ending on {end}")
         print(report(compute(items, wf, start, end, today, sle), wf, start, end, today, sle))
@@ -284,13 +297,23 @@ def _metrics_cli(argv: list[str]) -> int:
     return _run(go)
 
 
+def _print_unknown(items: tuple[fd.Item, ...], wf: fd.Workflow) -> None:
+    line = fd.unknown_states(items, wf)
+    if line:
+        print(line)
+
+
 def _side(path: Path, given: Optional[date], weeks: Optional[int], wf: fd.Workflow,
           sle: Optional[Sle]) -> tuple[tuple[Group, ...], str]:
     items = fd.load(path)
     today, source = fd.snapshot_today(path, items, given)
     start = today - timedelta(days=weeks * fd.WEEK_DAYS - 1) if weeks else None
-    start, end = _window(items, start, today)
-    print(f"{path}: today {today} ({source}), window {start} to {end}")
+    covered = _first_day(items, today)
+    trimmed = start is not None and covered > start
+    start, end = _window(items, covered if trimmed else start, today)
+    print(f"{path}: today {today} ({source}), window {start} to {end}"
+          + (f" (asked for {weeks} weeks; the snapshot starts later)" if trimmed else ""))
+    _print_unknown(items, wf)
     return compute(items, wf, start, end, today, sle), f"{path.name} ({today})"
 
 

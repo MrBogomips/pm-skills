@@ -161,6 +161,16 @@ class Items(unittest.TestCase):
         self.assertIsNone(item.cycle_time(WORKFLOW))
 
 
+    def test_finish_before_any_start_is_kept_when_reopened(self):
+        rows = "item,type,state,entered_at\nA,story,To Do,2026-10-01\nA,story,Done,2026-10-05\n"
+        for restart in ("2026-10-05", "2026-11-20"):
+            item = items_of(rows + f"A,story,In Progress,{restart}\nA,story,Done,2026-11-22\n")["A"]
+            self.assertEqual(item.finished_on(WORKFLOW), date(2026, 10, 5))
+            self.assertIsNone(item.cycle_time(WORKFLOW))
+        item = items_of(rows + "A,story,In Progress,2026-11-20\n")["A"]
+        self.assertTrue(item.reopened_on(WORKFLOW, TODAY))
+
+
 class Metrics(unittest.TestCase):
     def setUp(self):
         transitions, _ = fd.parse(SNAPSHOT)
@@ -313,6 +323,73 @@ class Forecast(unittest.TestCase):
                                  "--today", "2026-11-23").returncode, 1)
 
 
+class MappingAndCoverage(unittest.TestCase):
+    """States and types that are not in the snapshot are named, and weeks it does not cover are not read as zeros."""
+
+    def snapshot(self, tmp: str, text: str, name: str = "2026-11-23-flow-snapshot.csv") -> str:
+        path = Path(tmp) / name
+        path.write_text(text, encoding="utf-8")
+        return str(path)
+
+    def test_state_with_a_comma_is_quoted(self):
+        wf = fd.Workflow.parse('"Review, QA", In Progress', "Done")
+        self.assertEqual(wf.started, frozenset({"Review, QA", "In Progress"}))
+
+    def test_unknown_state_is_named(self):
+        for script in (("flow_metrics.py",), ("forecast.py", "how-many", "--until", "2026-12-21")):
+            result = run(script[0], *script[1:2], str(FIXTURES / "flow-snapshot.csv"), *script[2:], "--started",
+                         "In Progress,Reviews", "--finished", "Done", "--today", "2026-11-23")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("Not in the snapshot: Reviews", result.stdout)
+            self.assertIn("Review,", result.stdout)
+
+    def test_forecast_refuses_a_type_or_a_history_with_nothing_finished(self):
+        snapshot = str(FIXTURES / "flow-snapshot.csv")
+        for command in (("when", "--items", "3"), ("how-many", "--until", "2026-12-21")):
+            for options, message in ((("--type", "Story", *MAPPING), "bug, story, task"),
+                                     (("--started", "In Progress", "--finished", "done"), "nothing to sample")):
+                result = run("forecast.py", command[0], snapshot, *command[1:], *options, "--today", "2026-11-23")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn(message, result.stderr)
+
+    def test_compare_uses_only_the_weeks_the_snapshot_covers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.snapshot(tmp, steady_csv(4, 5, TODAY))
+            result = run("flow_metrics.py", "compare", path, path, *MAPPING, "--weeks", "12")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("| Throughput mean per week | 5 | 5 |", result.stdout)
+        self.assertIn("the snapshot starts later", result.stdout)
+
+    def test_window_never_ends_after_today(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.snapshot(tmp, steady_csv(4, 5, TODAY))
+            result = run("flow_metrics.py", path, *MAPPING, "--to", "2026-12-26")
+        self.assertIn("mean 5 per week", result.stdout)
+        self.assertIn("moved from 2026-12-26 to 2026-11-23", result.stdout)
+
+    def test_start_of_the_collected_window(self):
+        old = "OLD-1,story,In Progress,2025-01-05\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.snapshot(tmp, steady_csv(4, 5, TODAY) + old)
+            result = run("flow_metrics.py", path, *MAPPING)
+            self.assertIn("pass --from", result.stdout)
+            result = run("flow_metrics.py", path, *MAPPING, "--from", "2026-10-27")
+            self.assertIn("mean 5 per week", result.stdout)
+            self.assertNotIn("pass --from", result.stdout)
+            result = run("forecast.py", "when", path, "--items", "5", *MAPPING, "--weeks-history", "50", "--from",
+                         "2026-10-27")
+            self.assertIn("History: 4 whole weeks", result.stdout)
+
+    def test_compare_without_an_sle_and_with_a_type_named_all(self):
+        text = "item,type,state,entered_at\nA-1,all,In Progress,2026-11-02\nA-1,all,Done,2026-11-10\nB-1,bug,In Progress,2026-11-02\nB-1,bug,Done,2026-11-11\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.snapshot(tmp, text)
+            result = run("flow_metrics.py", "compare", path, path, *MAPPING)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("| Items past the SLE | - | - |", result.stdout)
+        self.assertIn("| Finished | 2 | 2 |", result.stdout.split("== ")[1])
+
+
 class Dora(unittest.TestCase):
     def setUp(self):
         self.deployments, errors = dora.parse_deployments(fixture_text("dora-deployments.csv"))
@@ -344,6 +421,16 @@ class Dora(unittest.TestCase):
         self.assertTrue(any("after" in e for e in errors))
         _, errors = dora.parse_incidents("opened_at,restored_at\n2026-11-02T10:00:00,2026-11-01T10:00:00\n")
         self.assertTrue(any("before" in e for e in errors))
+
+    def test_a_date_and_a_time_of_the_same_day(self):
+        found, errors = dora.parse_deployments("deployed_at,commit_at,failed\n2026-11-04,2026-11-04T10:00,no\n")
+        self.assertEqual(errors, [])
+        incidents, errors = dora.parse_incidents("opened_at,restored_at\n2026-11-04T10:00,2026-11-04\n")
+        self.assertEqual(errors, [])
+        result = dora.compute(found, incidents, date(2026, 11, 1), date(2026, 11, 30))
+        self.assertEqual((result.lead_times, result.restore_times), ((0.0,), (0.0,)))
+        _, errors = dora.parse_deployments("deployed_at,commit_at,failed\n2026-11-04,2026-11-05T10:00,no\n")
+        self.assertTrue(any("after" in e for e in errors))
 
     def test_cli(self):
         result = run("dora.py", "--deployments", str(FIXTURES / "dora-deployments.csv"), "--incidents",

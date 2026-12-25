@@ -118,11 +118,13 @@ The command runs the critical path method over working days:
   start then.
 - **Status date**: with `--status-date`, progress is as of the end of that day: work not started yet starts no
   earlier than the next working day, and an activity in progress finishes its remaining work (the duration times
-  the share not done, rounded up) from then.
+  the share not done, rounded up) from then. A milestone not reached falls on the next working day at the
+  earliest.
 - **Passes**: the forward pass gives the early start and finish of each activity, the backward pass from the project
   finish (and from each deadline) the late start and finish. Total float is late finish minus early finish, in
   working days; it is negative when a deadline cannot be met. Activities done are reported with their actual dates
-  and no float; activities in progress have no late start, since they have started.
+  and no float; activities in progress have no late start, since they have started. A missing actual date is computed
+  from the plan, never after the status date, and the output lists those activities.
 - **Critical path**: the activities not done with a total float of zero or less, chained through the dependencies
   that drive them; every critical chain is listed (up to 20) with its lowest total float.
 - **Baseline**: with `--baseline`, the start and finish variance of each activity against the named baseline (or the

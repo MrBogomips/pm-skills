@@ -21,6 +21,7 @@ import flow_data as fd
 DEPLOYMENT_HEADER = ("deployed_at", "commit_at", "failed")
 INCIDENT_HEADER = ("opened_at", "restored_at")
 FAILED = {"yes": True, "no": False}
+DATE_LENGTH = len("YYYY-MM-DD")
 SECONDS_PER_HOUR = 3600
 WEEK_DAYS = 7
 T = TypeVar("T")
@@ -64,13 +65,18 @@ def _time(number: int, name: str, value: str, errors: list[str], required: bool 
     return parsed
 
 
+def _later(a: datetime, b: datetime, *values: str) -> bool:
+    """Whether a is after b; by day only when one of the two values has no time."""
+    return a.date() > b.date() if any(len(v) == DATE_LENGTH for v in values) else a > b
+
+
 def _deployment(number: int, cells: list[str], errors: list[str]) -> Optional[Deployment]:
     deployed = _time(number, "deployed_at", cells[0], errors)
     commit = _time(number, "commit_at", cells[1], errors, required=False)
     failed = FAILED.get(cells[2].lower())
     if failed is None:
         errors.append(f"line {number}: failed '{cells[2]}' must be yes or no")
-    if deployed and commit and commit > deployed:
+    if deployed and commit and _later(commit, deployed, cells[0], cells[1]):
         errors.append(f"line {number}: commit_at {commit} is after deployed_at {deployed}")
     return Deployment(deployed, commit, failed) if deployed and failed is not None else None
 
@@ -78,7 +84,7 @@ def _deployment(number: int, cells: list[str], errors: list[str]) -> Optional[De
 def _incident(number: int, cells: list[str], errors: list[str]) -> Optional[Incident]:
     opened = _time(number, "opened_at", cells[0], errors)
     restored = _time(number, "restored_at", cells[1], errors, required=False)
-    if opened and restored and restored < opened:
+    if opened and restored and _later(opened, restored, cells[0], cells[1]):
         errors.append(f"line {number}: restored_at {restored} is before opened_at {opened}")
     return Incident(opened, restored) if opened else None
 
@@ -99,7 +105,8 @@ def parse_incidents(text: str) -> tuple[tuple[Incident, ...], list[str]]:
 
 
 def _hours(later: datetime, earlier: datetime) -> float:
-    return (later - earlier).total_seconds() / SECONDS_PER_HOUR
+    """Never below zero: a value with no time counts from midnight, before a time of the same day."""
+    return max(0.0, (later - earlier).total_seconds() / SECONDS_PER_HOUR)
 
 
 def compute(deployments: Sequence[Deployment], incidents: Optional[Sequence[Incident]], start: date,
