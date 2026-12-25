@@ -40,3 +40,4 @@ are invented; never commit real names.
 | Date | Version | Cases run | Outcome | Notes |
 |---|---|---|---|---|
 | 2026-11-25 | 1.2.0 | pert-single, cost-by-role, individual-cost | 3/3 pass | PERT 5.00 / 1.67 / 6.73 / 7.74, cost 8100.00 EUR at 540 per day, no person costed. |
+| 2026-12-25 | 1.8.0 | cost-several-roles (10 developer and 4 designer days) | pass | headless, sonnet: one `estimate.py cost --items` run: 5400.00 + 1920.00 = 7320.00 EUR; the hourly tester rate not run |

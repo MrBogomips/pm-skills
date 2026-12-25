@@ -40,3 +40,4 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 | Date | Version | Cases run | Outcome | Notes |
 |---|---|---|---|---|
 | 2026-11-25 | 1.2.0 | metrics-from-script, team-level, compare | 3/3 pass | Numbers and flagged items match the script; people question declined. Compare flagged the 2026-12-07 snapshot as future-dated against the real clock but still ran it. |
+| 2026-12-25 | 1.8.0 | window-from-the-name | pass | headless, sonnet: seven weeks counted from the first day in the file name, none before it; no `--from` asked; every figure from `flow_metrics.py` |

@@ -1,6 +1,6 @@
 ---
 name: action-log
-description: Keeps the action log (ACTIONS.md) - actions, follow-ups and next steps with owner and due date, linked to work items - and shows the project manager's backlog, sorted by due date, across the registers. Use for "PM backlog", "my to-do", "what do I have to do", "open actions", "follow-ups", "add an action"; not the product backlog (backlog-refinement); not a meeting's minutes or a retro's actions.
+description: Keeps the action log (ACTIONS.md) - actions, follow-ups and next steps with owner and due date, linked to work items - and shows the project manager's backlog, sorted by due date, across the registers. Use for "PM backlog", "my to-do", "what do I have to do", "open actions", "follow-ups", "add an action"; not the product backlog (backlog-refinement), a meeting's minutes or a retro's actions.
 ---
 
 # Action log

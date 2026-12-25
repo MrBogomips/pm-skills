@@ -1,6 +1,6 @@
 ---
 name: backlog-refinement
-description: Reviews the top of the product backlog from the issues tool - readiness of each item, proposed splits, a proposed order with reasons, stale and duplicate items - and writes back only through a write tool, on confirmation. The Product Owner decides. Use to refine or groom the backlog ("refine the backlog", "groom the backlog", "is the backlog ready"); not to plan a sprint or estimate effort.
+description: Reviews the top of the product backlog from the issues tool - readiness of each item, proposed splits, a proposed order with reasons, stale and duplicate items - and writes back only through a write tool, on confirmation. The Product Owner decides. Use to refine or groom the backlog ("refine the backlog", "is the backlog ready", "split this story"); not to plan a sprint or estimate effort.
 ---
 
 # Backlog refinement

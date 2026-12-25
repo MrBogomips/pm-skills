@@ -38,3 +38,4 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 | Date | Version | Cases run | Outcome | Notes |
 |---|---|---|---|---|
 | 2026-11-25 | 1.1.0 | capacity-computed + forecast-scaled + not-ready (Jira unreachable, backlog pasted) (headless, sonnet, writes disallowed) | pass | Said Jira could not be read; capacity 16.7 (5, 7.2, 4.5); forecast 11.7 pts; 103 and 104 not ready, suggested backlog-refinement |
+| 2026-12-25 | 1.8.0 | forecast-from-script, not-ready | pass | headless, sonnet: past sprints of 28 person-days each from the register, 59 / 84 × 16.7 = 11.7 points from the script; ACME-103 and ACME-104 left out with the reason |

@@ -32,3 +32,4 @@ are invented; never commit real names.
 
 | Date | Version | Cases run | Outcome | Notes |
 |---|---|---|---|---|
+| 2026-12-25 | 1.8.0 | no-forecast, committed-vs-intended | pass | headless, sonnet: no date where none is committed, points to delivery-forecast; `committed` only with its source; shown before writing |
