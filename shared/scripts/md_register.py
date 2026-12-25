@@ -29,7 +29,7 @@ DATE_IN_TEXT_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[-.]\d{1,2}[-.]\d{
 INTERNATIONAL_RE = re.compile(r"(?<!\w)\+\d(?:[\s().-]{0,2}\d){8,}")  # a phone number however it is grouped
 NOT_PHONE_RE = re.compile("|".join((
     r"\b[A-Z]+-\d{3,}\b",  # IDs
-    rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_COUNTRY}{DOTTED_THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
+    rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_COUNTRY}{DOTTED_THOUSANDS} ?{CURRENCY}|(?<!\w)\+{THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
     rf"{NO_COUNTRY}(?!{DOTTED_PHONE})\d+(?:\.\d+){{2,}}\b",  # versions, outline numbers, IP addresses
     rf"\b\d{{4,}}\s*[-–]\s*\d{{4,}} ?{CURRENCY}|\b\d{{4}}\s*[-–]\s*\d{{4}}\b",  # ranges of amounts and of years
 )))
