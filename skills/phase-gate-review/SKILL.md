@@ -54,7 +54,7 @@ is theirs; the skill records it when the user reports it.
      to the agent with the model escalated to `fable`, because it is a decision for a steering committee or a
      client; the user may decline, and the review then runs on the agent's own model. Address its findings or show
      them to the user;
-   - name the document with `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type phase-gate-review --date <assessment day> [--version X.Y.Z]`,
+   - name the document with `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type phase-gate-review --slug <gate ID> --date <assessment day> [--version X.Y.Z]`,
      show it with Decision "pending", and write it with `status: draft` after the user agrees.
 4. **Record** a decision, only when the user reports what was decided, by whom and on what date:
    - append the outcome row (conditions as the user states them, with dates; `Review` the review the decision was

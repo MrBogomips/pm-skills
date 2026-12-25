@@ -63,7 +63,8 @@ python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PRO
 
 It prints the path relative to the folder. `--version` is required when the version is in the file name, and ignored
 otherwise. Exit status 3 means that the name is taken or, with coded names, that a document of the type with that date
-and slug is there: give a slug, or revise the existing document instead.
+and slug is there: give a slug when it is another document (another gate, phase or meeting), or revise
+the existing one instead. Dated names that carry the version never stop: look for a document of that date first.
 
 ## Versioning
 

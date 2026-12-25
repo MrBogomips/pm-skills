@@ -47,7 +47,7 @@ files it and hands it to that skill once the user agrees. It routes; it does not
    main route; name the others in the table. When unsure, ask instead of guessing.
 4. **Ask which rows to carry out**: the user may confirm all, some, change a route, or none.
 5. **Move** each confirmed file to its destination, keeping its name unless the destination's convention renames it
-   (`python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type <type> --date <the document's date> [--version X.Y.Z]`):
+   (`python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type <type> --date <the document's date> [--slug <slug>] [--version X.Y.Z]`):
    show the moves first, refuse to overwrite an existing file, and
    use `git mv` for a tracked file.
 6. **Hand off**, one file at a time, saying "Handing off to `/pm-skills:<skill>`" with the file's new path as its

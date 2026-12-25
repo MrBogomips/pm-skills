@@ -44,6 +44,7 @@ DEFAULT_CODES = {
 TYPE_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 VERSION_IN_NAME_RE = re.compile(r"-[0-9]+\.[0-9]+\.[0-9]+(?:\+[0-9]+)?$")
 DATE_LINE_RE = re.compile(r"^date:\s*[\"']?([0-9]{4}-[0-9]{2}-[0-9]{2})", re.MULTILINE)
+TYPE_LINE_RE = re.compile(r"^type:\s*[\"']?([a-z0-9-]+)", re.MULTILINE)
 SEMVER_RE = re.compile(r"^([0-9]+)\.([0-9]+)\.([0-9]+)$")
 
 
@@ -89,17 +90,22 @@ def _free(base: Path, relative: str, versioned: bool) -> str:
     return f"{stem}+{n}.md"
 
 
-def _same_document(base: Path, prefix: str, suffix: str, when: date) -> Optional[str]:
-    """A coded document with this slug whose frontmatter has this date: coded names do not show the date."""
-    for path in sorted(base.glob(f"{prefix}*.md")):
+def _same_document(base: Path, prefix: str, suffix: str, doc_type: str, when: date) -> Optional[str]:
+    """The latest revision of the coded document of this type, slug and date: coded names do not show the date."""
+    same = []
+    for path in base.glob(f"{prefix}*.md"):
         rest = VERSION_IN_NAME_RE.sub("", path.stem[len(prefix):])
         if not re.fullmatch(r"[0-9]{3,}" + re.escape(suffix), rest):
             continue
-        parts = path.read_text(encoding="utf-8", errors="replace").split("---", 2)
-        found = DATE_LINE_RE.search(parts[1]) if len(parts) == 3 and not parts[0].strip() else None
-        if found and found.group(1) == when.isoformat():
-            return path.name
-    return None
+        try:
+            parts = path.read_text(encoding="utf-8", errors="replace").split("---", 2)
+        except OSError:  # a folder or an unreadable file: its number still counts in next_name
+            continue
+        front = parts[1] if len(parts) == 3 and not parts[0].strip() else ""
+        found, kind = DATE_LINE_RE.search(front), TYPE_LINE_RE.search(front)
+        if found and found.group(1) == when.isoformat() and (not kind or kind.group(1) == doc_type):
+            same.append(path.name)
+    return max(same, key=lambda name: [int(n) for n in re.findall(r"[0-9]+", name[len(prefix):])], default=None)
 
 
 def revision_name(project: project_register.Project, path: Path, version: str) -> str:
@@ -127,7 +133,7 @@ def next_name(project: project_register.Project, base: Path, doc_type: str, when
         raise NamingError("the coded preset needs Internal code in the Identity of PROJECT.md")
     code = type_code(doc_type, project.type_codes())
     prefix = f"{proj}-{code}-"
-    same = _same_document(base, prefix, suffix, when)
+    same = _same_document(base, prefix, suffix, doc_type, when)
     if same:
         raise FileExistsError(same)
     pattern = re.compile(re.escape(prefix) + r"([0-9]{3,})")

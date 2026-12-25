@@ -43,7 +43,8 @@ readiness checks that show whether the selection holds. The team decides; the sk
    `/pm-skills:capacity-register`.
 5. **Throughput or velocity.** From the issues tool, the items (or points, if the team estimates in points) done in
    each of the last three sprints. Say which unit you used and why; with fewer than three sprints, say so. Compute the
-   forecast, with the capacity of each past sprint from the command of step 4 when there is a capacity register:
+   forecast, with the capacity of each past sprint from the command of step 4 only when the register's
+   allocation covers them all whole (else without `--days` and `--available`, saying so):
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/capacity_register.py" forecast --done <n,n,n> [--days <n,n,n> --available <n>] [--unit items|points]`
    and show its working, never computed by hand.
 6. **Propose the Sprint Goal** with the team: one to three candidate goals, each tied to the Product Goal (when a

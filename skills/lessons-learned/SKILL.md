@@ -41,9 +41,9 @@ differently, each point backed by a fact. It can be written at any gate, not onl
 6. **Follow-up**: actions the project itself will take, each with an owner (a team register slug or a role) and a due
    date; a point without both stays a recommendation. Once the document is written, hand each one to
    `/pm-skills:action-log` when the user agrees, with the document as its source, and put the `AC-` ID it reports in the
-   table: the project manager's backlog does not read this document.
+   table, as a patch revision when the document is already issued: the project manager's backlog does not read this document.
 7. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type lessons-learned --date <end of period> [--version X.Y.Z]`.
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type lessons-learned --date <end of period> [--slug <phase>] [--version X.Y.Z]`.
    Show it; write after the user agrees, `status: draft` until they approve it, then `issued`. Suggest
    `/pm-skills:publish-deliverable` to share it with the organization.
 8. **Report** what you read, inferred and could not read; suggest `/pm-skills:risk-register` or

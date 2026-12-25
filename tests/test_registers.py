@@ -737,6 +737,19 @@ class DocumentNaming(unittest.TestCase):
             self.assertEqual(dn.next_name(project, base, "status-report", day, "board"), "ACME-SAL-003-board.md")
             self.assertEqual(dn.next_name(project, base, "status-report", date(2026, 11, 26)), "ACME-SAL-003.md")
 
+    def test_the_same_document_is_the_latest_revision_of_this_type(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base, day = Path(tmp), date(2026, 11, 24)
+            project = self.project(**{"- Version in file name: no": "- Version in file name: yes"})
+            for name in ("ACME-SAL-001-1.10.0.md", "ACME-SAL-001-1.2.0.md"):
+                (base / name).write_text("---\ntype: status-report\ndate: 2026-11-24\n---\n")
+            (base / "ACME-SAL-002-1.0.0.md").mkdir()
+            with self.assertRaisesRegex(FileExistsError, "ACME-SAL-001-1.10.0.md"):
+                dn.next_name(project, base, "status-report", day, version="1.0.0")
+            for path in base.glob("ACME-SAL-001*"):
+                path.write_text("---\ntype: meeting-brief\ndate: 2026-11-24\n---\n")
+            self.assertEqual(dn.next_name(project, base, "status-report", day, version="1.0.0"), "ACME-SAL-003-1.0.0.md")
+
     def test_revision_name(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
@@ -825,7 +838,8 @@ class CommandLines(unittest.TestCase):
         self.assertEqual(plain.returncode, 0, plain.stderr)
         self.assertIn("Average per sprint = 37 / 3 = 12.3 items", plain.stdout)
         for bad in (("--done", "12,x"), ("--done", ""), ("--done", "12,10", "--days", "40", "--available", "30"),
-                    ("--done", "12", "--days", "0", "--available", "30"), ("--done", "12", "--days", "40"),
+                    ("--done", "12", "--days", "0", "--available", "30"),
+                    ("--done", "18,21,20", "--days", "0,0,10", "--available", "20"), ("--done", "12", "--days", "40"),
                     ("--done", "12", "--available", "40"), ("--done", "-1")):
             self.assertEqual(self.run_script("capacity_register.py", "forecast", *bad).returncode, 2, bad)
 

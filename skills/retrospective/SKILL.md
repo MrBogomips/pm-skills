@@ -34,7 +34,7 @@ change and try, with actions that have an owner and a date and are followed up a
 3. **Prepare** (before the meeting):
    - **Facts**, by team, from the tools, as the format's Facts heading lists them; with a Definition of Workflow,
      flow against its WIP limits and Service Level Expectation, from the latest flow snapshot when there is one
-     (`python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/flow_metrics.py" <snapshot> --started <states> --finished <states>`),
+     (`python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/flow_metrics.py" <snapshot> --started <states> --finished <states> [--sle-days <D> --sle-percent <P>]`),
      else suggest `/pm-skills:flow-metrics`: never computed by hand. Name what could not be read.
    - **Previous actions**: each action of the previous retrospective with its owner and due date, and its state
      from the facts (a linked work item, a change visible in the tools); where the facts do not show it, mark it
