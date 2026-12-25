@@ -1,6 +1,6 @@
 ---
 source: "skills/stakeholder-register/README.md"
-sourceHash: "ddfefaba453c400a"
+sourceHash: "9c9a4c8a94e8f616"
 title: "Guida alla skill stakeholder-register"
 description: "Gestisce STAKEHOLDERS.md, il registro degli stakeholder intesi come ruoli e gruppi, con i livelli di interesse, influenza e coinvolgimento che definisci."
 ---

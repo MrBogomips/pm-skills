@@ -42,8 +42,10 @@ readiness checks that show whether the selection holds. The team decides; the sk
    register, say so, ask for the availability or plan without it, and suggest
    `/pm-skills:capacity-register`.
 5. **Throughput or velocity.** From the issues tool, the items (or points, if the team estimates in points) done in
-   each of the last three sprints, and the average. Say which unit you used and why; with fewer than three sprints,
-   say so. Scale the forecast by this sprint's available days against the usual ones, and show the arithmetic.
+   each of the last three sprints. Say which unit you used and why; with fewer than three sprints, say so. Compute the
+   forecast, with the capacity of each past sprint from the command of step 4 when there is a capacity register:
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/capacity_register.py" forecast --done <n,n,n> [--days <n,n,n> --available <n>] [--unit items|points]`
+   and show its working, never computed by hand.
 6. **Propose the Sprint Goal** with the team: one to three candidate goals, each tied to the Product Goal (when a
    roadmap exists) and to the top of the ordered backlog. The user chooses or rewrites it; never write a goal they
    did not accept.
@@ -57,7 +59,7 @@ readiness checks that show whether the selection holds. The team decides; the sk
 8. **Draft** in the format, in the `Deliverable language`. Keep facts (tool data, computed numbers) apart from what
    you inferred. Put in Sources what was read, with the date of the data, and what could not be read.
 9. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type sprint-planning --date <planning day>`
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type sprint-planning --date <planning day> [--version X.Y.Z]`
    (exit status 3: a plan exists for that date; revise it instead). Show the draft and the path; write it with
    `status: draft`, `version: 1.0.0` only after the user agrees, and set `status: issued` when they approve it.
 10. **Write the sprint to the issues tool**, only when the user asks and only through an `issues` tool with

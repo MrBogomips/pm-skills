@@ -1,6 +1,6 @@
 ---
 name: stakeholder-register
-description: Keeps the project's stakeholder register (STAKEHOLDERS.md) - identifies stakeholders as roles or groups from documents, minutes and decisions, proposes interest, influence and engagement levels with reasons for the user to decide, plans the approach and reviews entries when due. Use for "stakeholder register", "who are the stakeholders", "stakeholder map".
+description: Keeps the project's stakeholder register (STAKEHOLDERS.md) - identifies stakeholders as roles or groups from documents, minutes and decisions, proposes interest, influence and engagement levels with reasons for the user to decide, plans the approach and reviews entries when due. Use for "stakeholder register", "who are the stakeholders", "stakeholder map"; not who gets which report.
 ---
 
 # Stakeholder register

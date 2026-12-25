@@ -1,6 +1,6 @@
 ---
 source: "skills/sprint-review/README.md"
-sourceHash: "9789bf829161a2f5"
+sourceHash: "90ba73bcf928e9cd"
 title: "Guida alla skill sprint-review"
 description: "Redige la Sprint Review, indicando cosa è stato consegnato rispetto allo Sprint Goal e alla Definition of Done, cosa non è stato consegnato e perché."
 ---

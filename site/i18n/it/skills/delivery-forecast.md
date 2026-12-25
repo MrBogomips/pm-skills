@@ -1,6 +1,6 @@
 ---
 source: "skills/delivery-forecast/README.md"
-sourceHash: "5c3b300ba8428907"
+sourceHash: "7634c846b0b92e22"
 title: "Guida alla skill delivery-forecast"
 description: "Prevede quando il team completerà un certo numero di work item, o quanti ne chiuderà entro una data, con una simulazione Monte Carlo del throughput settimanale."
 ---

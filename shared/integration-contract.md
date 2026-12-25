@@ -1,7 +1,7 @@
 # Integration contract for project skills
 
-A project skill is a skill in a project's `.claude/skills/`, built for a real need after the reuse ladder in
-`DESIGN.md` ("Tailoring"): a Word document in the organization's format, an email in the client's layout, a
+A project skill is a skill in a project's `.claude/skills/`, built for a real need after the reuse ladder of
+`/pm-skills:pm-tailoring`: a Word document in the organization's format, an email in the client's layout, a
 ticketing system with its quirks. It makes a tool easier or safer to use; it never duplicates a pm-skills job. The
 plugin's skills reach it as a tool, through `TOOLS.md`, and rely on what follows. A project skill that does not
 respect this contract is not recorded in `TOOLS.md`.

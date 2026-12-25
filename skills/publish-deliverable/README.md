@@ -1,5 +1,5 @@
 ---
-summary: For project managers - renders a Markdown deliverable into Word, PDF, slides, email or an artifact with the renderer the project declares, and sends it only through a declared write tool after confirmation.
+summary: For project managers - renders a Markdown deliverable into Word, PDF, slides, email or an artifact, and sends it only through a declared write tool after confirmation.
 ---
 
 # publish-deliverable
@@ -46,7 +46,7 @@ Ask in your own words ("export to Word", "make a PDF", "publish the document") o
   `TAILORING.md`.
 - Writes the rendered file, with the source's base name, where the project's Working documents section says.
 - May hand a renderer row to `/pm-skills:project-setup`, which keeps `TOOLS.md`, with your agreement.
-- Always removes a section headed `Internal notes` (`Note interne`) from minutes in what it renders or sends, and says so; the Markdown source keeps it.
+- Always removes the internal notes section of minutes, in whatever language its heading is (`Internal notes`, `Note interne`), from what it renders or sends, and names it; the Markdown source keeps it.
 - Sends or uploads only through a tool in Mode `write`, after you confirm what goes where.
 
 ## Requirements
@@ -56,5 +56,5 @@ of the `artifacts` plugin. A tools register is recommended (`/pm-skills:project-
 
 ## Limitations
 
-- Does not build renderers: for a project-specific one, see `/pm-skills:pm-tailoring` (planned).
+- Does not build renderers: for a project-specific one, see `/pm-skills:pm-tailoring`.
 - Does not change content: fix the Markdown and render again.

@@ -44,7 +44,7 @@ Last reviewed: 2026-11-20
 | Field | Meaning | Rule |
 |---|---|---|
 | `Currency` | the currency of every amount | required; an ISO 4217 code, three capital letters |
-| `Last reviewed` | the last day the budget was checked against actuals | optional; `YYYY-MM-DD` |
+| `Last reviewed` | the last day the whole register was reviewed | optional; `YYYY-MM-DD` |
 | Lines `ID` | the budget line | `B-` and at least three digits, unique, in increasing order |
 | Lines `Line` | what the money is for | not empty |
 | Lines `Kind` | `labor` and `expense` are the budget; `contingency` (the reserve for known risks) and `management reserve` (the reserve for the unforeseen) are reserves | `labor`, `expense`, `contingency` or `management reserve` |

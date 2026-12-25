@@ -282,16 +282,19 @@ def _metrics_cli(argv: list[str]) -> int:
         items = fd.load(args.file)
         today, source = fd.snapshot_today(args.file, items, args.today)
         end = min(args.end or today, today)
-        start, end = _window(items, args.start, end)
-        print(f"Snapshot: {args.file}; today {today} ({source})")
+        collected = fd.collected_from(args.file)
+        asked = args.start or collected
+        start, end = _window(items, asked, end)
+        print(f"Snapshot: {args.file}; today {today} ({source})"
+              + (f"; collected from {collected} (from the file name)" if collected else ""))
         _print_unknown(items, wf)
         if args.end and end != args.end:
             print(f"Window end moved from {args.end} to {end}: the snapshot knows nothing after its day")
-        if not args.start:
+        if not asked:
             print("The window starts at the first transition in the file. If the history was collected over a shorter "
                   "period, the weeks before it look empty: pass --from with its first day")
-        if args.start and start != args.start:
-            print(f"Window start moved from {args.start} to {start} to cover whole weeks ending on {end}")
+        if asked and start != asked:
+            print(f"Window start moved from {asked} to {start} to cover whole weeks ending on {end}")
         print(report(compute(items, wf, start, end, today, sle), wf, start, end, today, sle))
         return 0
     return _run(go)
@@ -308,7 +311,9 @@ def _side(path: Path, given: Optional[date], weeks: Optional[int], wf: fd.Workfl
     items = fd.load(path)
     today, source = fd.snapshot_today(path, items, given)
     start = today - timedelta(days=weeks * fd.WEEK_DAYS - 1) if weeks else None
-    covered = _first_day(items, today)
+    collected = fd.collected_from(path)
+    covered = collected or _first_day(items, today)
+    start = start or collected
     trimmed = start is not None and covered > start
     if trimmed:  # at least one week, so that a new snapshot can still be compared
         start = min(covered, today - timedelta(days=fd.WEEK_DAYS - 1))

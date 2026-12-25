@@ -88,3 +88,13 @@ The output is plain text and shows the working: the working days, the days off e
 member the segments of equal allocation with their days and person-days, then the total. Exit status 0 on success;
 2 on a usage error, an unreadable file, an invalid register (the validation errors go to stderr) or a member with
 no allocation rows.
+
+## Sprint forecast
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/capacity_register.py" forecast --done <n,n,n> \
+    [--days <n,n,n> --available <n>] [--unit items|points]
+```
+
+The command prints the average done per sprint; with the person-days of those sprints and of the one to plan (from
+`available`), it scales what was done to the days available and shows the working. Exit status 2 on a usage error.

@@ -1,6 +1,6 @@
 ---
 name: meeting-prep
-description: Prepares a meeting with the project manager step by step - steering committee, client meeting or any other - from the registers, open points and previous minutes, and writes a meeting brief with agenda, decisions sought and pre-reads. Use for "prepare the meeting", "agenda for the steering", "meeting brief", "pre-read"; not minutes after it (meeting-minutes) or the communication plan.
+description: Prepares a meeting step by step - steering committee, client meeting or other - from the registers, open points and previous minutes, and writes a meeting brief with agenda, decisions sought and pre-reads. Use for "prepare the meeting", "agenda for the steering", "meeting brief", "pre-read"; not minutes after it (meeting-minutes), a retrospective, a sprint review or the communication plan.
 ---
 
 # Meeting prep
@@ -42,7 +42,7 @@ item must decide, what to send beforehand. Produces a meeting brief; changes no 
 5. **Draft the brief** in the format: a short content brief per item (facts, position, expected questions), the
    open items with their IDs, the times adding up to the meeting's length.
 6. **Name the file** from the folder of the project's Working documents section (ask once if none) with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type meeting-brief --date <meeting date> [--slug <slug>]`.
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type meeting-brief --date <meeting date> [--slug <slug>] [--version X.Y.Z]`.
    Exit status 3: give a slug, or revise the existing brief.
 7. **Show the brief and the path**; write it, `status: draft`, only after the user agrees.
 8. **Hand off** what you found that a register should hold (a risk, a decision to record, a change request) and the
@@ -66,7 +66,8 @@ item must decide, what to send beforehand. Produces a meeting brief; changes no 
 - Never write, append to or edit a register: hand off to its keeper.
 - Never put contacts, sensitive personal data or evaluations of people in the brief.
 - Never run a keeper without the user's agreement on the proposals.
-- Never send the brief or the pre-reads: distribution is `/pm-skills:publish-deliverable`'s job, on request.
+- Never send anything from here: the brief stays internal, and the pre-reads go out through
+  `/pm-skills:publish-deliverable`, on request.
 
 ## Extension points
 

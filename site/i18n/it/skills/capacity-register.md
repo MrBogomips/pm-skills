@@ -1,6 +1,6 @@
 ---
 source: "skills/capacity-register/README.md"
-sourceHash: "41e939758a638371"
+sourceHash: "6ec96afe15a14fb3"
 title: "Guida alla skill capacity-register"
 description: "Gestisce CAPACITY.md, il calendario di progetto, l'allocazione e le assenze di ciascun membro, senza registrarne il motivo."
 ---

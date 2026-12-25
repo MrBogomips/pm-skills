@@ -63,7 +63,8 @@ only for registers the project declares:
 | a change request | `change-request` |
 | an action | `action-log` |
 
-You accept all, some or none. After each keeper writes, it reports the IDs (`D-004`, `R-007`, `CR-003`, `AC-021`),
+You accept all, some or none. The minutes are written as a draft first, because the registers cite them as their
+source. After each keeper writes, it reports the IDs (`D-004`, `R-007`, `CR-003`, `AC-021`),
 and the skill puts them in the minutes under Decisions, Actions, Risks raised and Open questions. A declined
 proposal is not recorded; if you want a trace, it goes under Internal notes.
 
@@ -86,7 +87,8 @@ heading is written so that it can be distributed.
 
 Ask "export the minutes to Word" or "send the minutes". The skill renders the Markdown through the renderer the
 project declares in `TOOLS.md` (a tool with the purpose `publish` whose scope maps a document type to a format) and
-always removes the Internal notes section from what it renders or sends, never from the Markdown source. If the
+always removes the Internal notes section, whatever language its heading is in, from what it renders or sends, never
+from the Markdown source. If the
 minutes are still a draft, it asks you to confirm. It sends or uploads only through a tool declared `write`, showing
 exactly what goes where and waiting for your confirmation. If no renderer is declared, it proposes one to reuse
 and offers to add it to `TOOLS.md`.

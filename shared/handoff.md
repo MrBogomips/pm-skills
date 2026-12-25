@@ -6,7 +6,8 @@ risk in a charter, a change request in a transcript, a follow-up for the project
 prepares a **handoff proposal** and hands it to the keeper, which checks it, computes the IDs, shows the change,
 writes it and validates the register.
 
-This is the only call from one skill of the plugin to another. Everything else composes through shared state.
+This is the only call from one skill of the plugin to another, except that `inbox-triage` hands minutes and
+transcripts to `meeting-minutes`, with the user's agreement. Everything else composes through shared state.
 
 ## Keepers
 
@@ -29,8 +30,9 @@ This is the only call from one skill of the plugin to another. Everything else c
 
 The file names are the usual ones; the project register says where each register is.
 
-**One exception.** A keeper that creates its register adds the line that declares it in the Registers section of
-`PROJECT.md`, and nothing else there; `project_register.py validate` checks the result. Flow snapshots are data
+**Two exceptions.** A keeper that creates its register adds the line that declares it in the Registers section of
+`PROJECT.md`, and nothing else there; `project_register.py validate` checks the result. `project-setup`, migrating a
+project from before 1.0, removes the `Sources:` line from the team register. Flow snapshots are data
 files, not registers: the skills that compute them write them.
 
 ## The proposal
@@ -76,5 +78,5 @@ its own document when its format has a place for it.
 
 - Never write, append to or edit a register you do not keep, even when the user asks: hand off instead.
 - Never run a keeper without the user's agreement on the proposals it receives.
-- Never hand off to a skill that does not keep the register, and never to a project skill: project skills do not
+- Never hand off an entry to a skill that does not keep its register, and never to a project skill: project skills do not
   edit the plugin's registers (`shared/integration-contract.md`).

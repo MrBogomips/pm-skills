@@ -41,7 +41,7 @@ path or a sentence).
 
 ## Inputs and outputs
 
-- Reads `PROJECT.md`, the team register and the tools register; reads the work through the project's `issues` and
+- Reads `PROJECT.md`, the team, capacity and tools registers; reads the work through the project's `issues` and
   `code` tools; dispatches the `project-activity-scout` agent for recent activity.
 - Writes no files. Writes to a tool only through one declared with `Mode: write`, after you confirm the exact change.
 

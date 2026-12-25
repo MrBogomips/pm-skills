@@ -1,6 +1,6 @@
 ---
 name: phase-gate-review
-description: Keeps the gate register (GATES.md) - phase gates, criteria, outcomes - and prepares gate reviews: each criterion against evidence, earlier conditions followed up, a recommendation; records an outcome only once those with authority decide. Use for "phase gate", "stage gate", "gate review", "go/no-go", "ready to close?"; not lessons learned.
+description: Keeps the gate register (GATES.md) - phase gates, criteria, outcomes - and prepares gate reviews - each criterion against evidence, earlier conditions followed up, a recommendation; records an outcome only once those with authority decide. Use for "phase gate", "stage gate", "gate review", "go/no-go", "ready to close?"; not lessons learned.
 ---
 
 # Phase gate review
@@ -36,7 +36,8 @@ is theirs; the skill records it when the user reports it.
    and whether the user wants to define gates, review one, or record a decision.
 2. **Define** (no register, or new gates):
    - with no register, propose `GATES.md` with the title, the three sections and their headers, and the line
-     `- Gate register: \`GATES.md\`` for `PROJECT.md`; validate `PROJECT.md` after writing it;
+     `- Gate register: \`GATES.md\`` for `PROJECT.md`; validate `PROJECT.md` after writing it with
+     `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/project_register.py" validate <path>`;
    - propose gates (from the charter's phases, the schedule's milestones) and criteria that evidence can show; the
      user decides them; new gates get the next `G-` number, Status `open`;
    - never change the criteria of a gate that has an outcome: propose a new gate instead.
@@ -53,13 +54,14 @@ is theirs; the skill records it when the user reports it.
      to the agent with the model escalated to `fable`, because it is a decision for a steering committee or a
      client; the user may decline, and the review then runs on the agent's own model. Address its findings or show
      them to the user;
-   - name the document with `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type phase-gate-review --date <assessment day>`,
+   - name the document with `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type phase-gate-review --date <assessment day> [--version X.Y.Z]`,
      show it with Decision "pending", and write it with `status: draft` after the user agrees.
 4. **Record** a decision, only when the user reports what was decided, by whom and on what date:
    - append the outcome row (conditions as the user states them, with dates; `Review` the review the decision was
      taken on, as the format says) and set the gate's Status as the format's rules say; fill the Decision heading of the review, `status: issued`, as a patch revision
      (`doc_naming.py bump <version> patch`); show both changes, write after agreement;
-   - propose a decision log entry only when the conditions change scope, schedule or budget;
+   - when the conditions change agreed scope, schedule or cost, propose a handoff to `/pm-skills:change-request`; for
+     another decision they carry, to `/pm-skills:decision-log`;
    - when the closing gate passes, suggest `/pm-skills:lessons-learned`.
 5. **Validate** after every write to the register:
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/gates_register.py" validate <path>` and fix until it exits 0.

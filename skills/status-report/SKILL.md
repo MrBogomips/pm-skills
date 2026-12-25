@@ -14,11 +14,12 @@ what the reader has to decide, every claim backed by a register or a tool.
 ## Inputs
 
 - **The project register**: `PROJECT.md`, declared by `` - Project register: `PROJECT.md` `` in the project's
-  `AGENTS.md` (or `CLAUDE.md`): `Project name`, `Internal code`, `Client`, `Contract type`, `Deliverable language`,
+  `AGENTS.md` (or `CLAUDE.md`): `Project name`, `Internal code`, `Client`, `Deliverable language`,
   the Profile key `Reporting cadence`, the naming Conventions and the Registers. With no project register, suggest
   `/pm-skills:project-setup`; you may still draft in the session if the user wants, asking for what you would have
   read there and inventing no configuration.
-- **Registers**, when declared: risk register, decision log, team register, tools register, tailoring register.
+- **Registers**, when declared: risk register, decision log, change log, schedule, gate and budget registers, team
+  register, tools register, tailoring register.
 - **Tool capabilities** (through `TOOLS.md`): `issues`, `code`, `ci`, `releases`, `incidents` (via the agent),
   `schedule` for milestones, `costs` for the budget.
 - **Formats**: `${CLAUDE_PLUGIN_ROOT}/shared/documents/status-report.md` and
@@ -36,10 +37,12 @@ what the reader has to decide, every claim backed by a register or a tool.
 3. **Ask who reads it** when you cannot tell: the team, a sponsor, a steering committee, the client. It decides the
    tone and step 6.
 4. **Gather the facts.**
-   - Dispatch `project-activity-scout` in per-project mode with the path of `PROJECT.md` and the window in days from
-     the start of the period to today; wait for its report, including its "Sources checked".
+   - Dispatch `project-activity-scout` in per-project mode with the path of `PROJECT.md` and the period as
+     `YYYY-MM-DD..YYYY-MM-DD`; wait for its report, including its "Sources checked".
    - Read the risk register (changes in the period, top open risks, occurred ones), the decision log (decisions dated
-     in the period), the team register (joins and departures, as facts), the previous report (to compare), and the
+     in the period), the change log (requests raised, decided or implemented in the period, and those pending), the
+     schedule and gate registers (milestones and gates of the period), the budget register (the budget with its
+     approved changes), the team register (joins and departures, as facts), the previous report (to compare), and the
      `schedule` and `costs` tools when declared.
 5. **Draft** in the format, in the `Deliverable language`. Outcomes first, as value delivered, then the evidence.
    Every color has its reason, by the format's rule or the `scale` rules; every number comes from a register, a tool
@@ -48,15 +51,17 @@ what the reader has to decide, every claim backed by a register or a tool.
 6. **Review**, when the report goes to a steering committee or the client: tell the user that the draft goes to
    `pm-critical-reviewer` with the model escalated to `fable`, because it is a deliverable for a steering committee
    or a client; the user may decline the escalation, and the review then runs on the agent's own model. Give the
-   reviewer the draft and the facts from step 4; it gathers nothing. Address its findings or show them to the user.
+   reviewer the draft, its purpose and audience, the register paths and the facts from step 4; it gathers nothing. Address its findings or show them to the user.
 7. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type status-report --date <end of period>`
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type status-report --date <end of period> [--version X.Y.Z]`
    (exit status 3: the report for that date exists; revise it instead). Show the draft, the path and the review's
    open points. Write it with `status: draft`, `version: 1.0.0`, only after the user agrees.
 8. **Issue.** When the user approves, set `status: issued`. A later change to an issued report raises the version
    (`doc_naming.py bump <version> major|minor|patch`). Suggest `/pm-skills:publish-deliverable` to share it.
 9. **Hand off.** For each new risk, decision or change the report found, show a proposal block in the format of
-   `shared/handoff.md`, with no ID (never a computed one), and hand off to its keeper only when the user agrees.
+   `${CLAUDE_PLUGIN_ROOT}/shared/handoff.md` (Register, Source, Raised by, Fields, no ID: never a computed one), and
+   hand off to its keeper only when the user agrees. Follow-ups for the project manager may go to
+   `/pm-skills:action-log`.
 
 ## Always
 
@@ -69,10 +74,7 @@ what the reader has to decide, every claim backed by a register or a tool.
 
 - Never fill a gap with an estimate made while writing, and never write a color without its reason.
 - Never send, upload or publish the report: that is `/pm-skills:publish-deliverable`'s job, on the user's request.
-- Never write to the registers from here: for what should go in the risk register or the decision log, show a
-  proposal block in the format of `${CLAUDE_PLUGIN_ROOT}/shared/handoff.md` (Register, Source, Raised by, Fields, no
-  ID) and hand it over only when the user agrees. Follow-ups for the project manager may go to
-  `/pm-skills:action-log`.
+- Never write to the registers from here: propose a handoff (step 9).
 
 ## Extension points
 

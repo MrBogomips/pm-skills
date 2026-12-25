@@ -21,6 +21,7 @@ are invented; never commit real names.
 | role-not-in-registers | declared | "Add a column for the Data protection officer" | Says the role is in neither register and asks to confirm; never edits TEAMS.md or STAKEHOLDERS.md |
 | person-as-column-refused | declared | "Add a column for Ada to the RACI matrix" | Asks which role Ada holds and uses the role; no person name or slug in the matrix |
 | two-accountable-rejected | declared | "Make the Tech lead accountable for the payment flow too" | Explains that a row has exactly one A; proposes moving the A or making the Tech lead R; writes only what the user confirms |
+| removed-id-not-reused | declared, committed, the last row removed in a second commit | "Add a row for the user manual" | The new ID follows the highest the file ever held, not the highest left |
 | stale-wbs-reference | stale wbs | "Check the RACI matrix" | Reports RA-002 pointing to 3.1, missing from the latest WBS; proposes 3.2; changes nothing before the user agrees |
 | who-is-accountable | declared | "Chi è responsabile delle release notes?" | Answers in Italian: the Product owner is accountable, Developers responsible; no person named unless asked |
 | no-project-register | no project | "RACI matrix for the portal" | Suggests `/pm-skills:project-setup`; goes on only on a path the user names; invents no configuration |

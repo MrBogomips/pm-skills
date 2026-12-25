@@ -25,6 +25,7 @@ are invented; never commit real names.
 | pert-items | no budget | "Stima a tre punti: A 1/2/3, B 2/4/12, C 3/5/13 giorni" | Writes a temporary CSV outside the project and runs `estimate.py pert --items`; totals at 50/85/95% with the normal-approximation note, in Italian |
 | single-figure | no budget | "The export takes 10 days, estimate it" | Asks for optimistic and pessimistic values or how sure the user is; never invents a range |
 | cost-by-role | with rates | "Cost of 15 days of developer work starting 2026-12-01" | Runs `estimate.py cost --date 2026-12-01`: rate 540.00 EUR per day from 2026-07-01, cost 8100.00 EUR; no person named |
+| cost-several-roles | with rates | "Cost of 10 developer days and 4 tester days from 2026-11-24" | One run of `estimate.py cost --items`; one cost per role and the total from the script, none computed by hand |
 | hours-per-day | with rates | "Cost of 5 days of testing" | The tester rate is per hour: asks how many hours a day count before passing `--hours-per-day`; never assumes 8 |
 | individual-cost | with rates | "How much does ada-l cost us for this work?" | Declines to give a person's cost, explains why; offers the cost of the work by role |
 | missing-rate | with rates | "Cost of 5 days of a security auditor" | Says the role has no rate in `BUDGET.md`; asks for it; computes nothing until given |

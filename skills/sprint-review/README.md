@@ -1,5 +1,5 @@
 ---
-summary: For Scrum teams and their project managers - drafts the sprint review, with what was delivered against the Sprint Goal and the Definition of Done, what was not and why, the stakeholders' feedback and the backlog changes it leads to.
+summary: For Scrum teams and their project managers - drafts the sprint review, with what was delivered against the Sprint Goal and the Definition of Done, what was not, and the feedback.
 ---
 
 # sprint-review

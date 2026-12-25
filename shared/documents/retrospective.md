@@ -38,7 +38,7 @@ report".
 | Keep | practices that worked and the team wants to keep |
 | Change | practices that did not work and how the team wants them to change |
 | Try | experiments for the next period, each with how the team will tell whether it worked |
-| Actions | a table `\| # \| Action \| Owner \| Due \|`: Owner a team register slug (or the team), Due a date; an action with no owner or date goes back to the team, it is not written |
+| Actions | a table `\| # \| Action \| Owner \| Due \| Item \|`: Item the work item's key, empty until there is one, Owner a team register slug (or the team), Due a date; an action with no owner or date goes back to the team, it is not written |
 | Sources | the registers, tools and the previous retrospective read, with the date of the data, and the ones that could not be read |
 
 ## Rules

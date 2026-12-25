@@ -1,6 +1,6 @@
 ---
 name: capacity-register
-description: Keeps the project's capacity register (CAPACITY.md) - the project calendar, each member's allocation and absences with no reasons, holidays imported from a calendar tool - and answers how many person-days a member or the team has in a period, showing how it was computed. Use for "capacity", "who is away", "add a holiday", "team availability", "record an absence".
+description: Keeps the project's capacity register (CAPACITY.md) - the project calendar, each member's allocation and absences with no reasons, holidays imported from a calendar tool - and answers how many person-days a member or the team has in a period, showing how it was computed. Use for "capacity", "who is away", "add a holiday", "team availability", "record an absence"; not who takes a task.
 ---
 
 # Capacity register

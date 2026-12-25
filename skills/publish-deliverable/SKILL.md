@@ -36,21 +36,23 @@ it only where and when the user says. The Markdown stays the source; the output 
    3. a script of the project, the user or the organization;
    4. for an artifact, an `artifact:<type>` renderer of the `artifacts` plugin.
 
-   Never build a new skill or script here; if nothing fits, suggest `/pm-skills:pm-tailoring` (planned) and stop.
+   Never build a new skill or script here; if nothing fits, suggest `/pm-skills:pm-tailoring` and stop.
    Prepare the `TOOLS.md` row for the chosen renderer (`| <name> | publish | <kind>:<target> | <type> → <format> | read |`,
    or `write` when it delivers outside the project) as a handoff proposal (`${CLAUDE_PLUGIN_ROOT}/shared/handoff.md`)
    and print it with the command `/pm-skills:project-setup` ready to paste: that skill only starts when the user runs
    it, then writes and validates the row. With no tools
    register, render with the chosen renderer for this session only and suggest `/pm-skills:project-setup`.
-5. **Remove internal notes.** A `meeting-minutes` document may hold a level-2 section headed `Internal notes`
-   (`Note interne` in Italian): notes for internal use only. Always take it out of what is rendered or sent, never
-   from the Markdown source, and say so in the report.
+5. **Remove internal notes.** Minutes may end with a level-2 section for internal use only, `Internal notes`, whose
+   heading is translated into the document's `language` (`Note interne` in Italian). Read the headings, find that
+   section in whatever language it is, and always take it out of what is rendered or sent, never from the Markdown
+   source. Name the heading you removed, or say that there is none; if you cannot tell whether the last section is
+   internal, ask before rendering. A `meeting-brief` is internal as a whole: render or send its pre-reads, not it.
 6. **Place the output.** Keep the base name of the Markdown source with the format's extension
    (`ACME-SR-007.docx`), in the folder the project's Working documents section gives for distribution formats or
    published material, else next to the source; with no section, ask once and suggest recording it. An existing
    output of that name is regenerated, not edited: say it will be replaced.
 7. **Render**, after the user agrees to the output path. Check the result opens and its content matches the source
-   (headings, tables, version); report anything the renderer dropped.
+   (headings, tables, version) and that nothing of the internal section is in it; report anything the renderer dropped.
 8. **Deliver**, only when the user asks to send or upload it: through a tool in Mode `write` whose Scope covers the
    destination. Show exactly what goes where (recipients or location, subject, attachment) and send only after the
    user confirms; several destinations are confirmed on the itemized list. With no such tool, hand the file to the
@@ -61,8 +63,8 @@ it only where and when the user says. The Markdown stays the source; the output 
 
 - The Markdown is the source of truth: to change the output, change the Markdown (through the skill that owns it),
   then render again.
-- Render the document as it is: no content added, removed or reworded while publishing, except the `Internal
-  notes` section of minutes, always removed.
+- Render the document as it is: no content added, removed or reworded while publishing, except the internal
+  notes of minutes, always removed.
 - Say which renderer and which tools were used, and which could not be reached.
 
 ## Never

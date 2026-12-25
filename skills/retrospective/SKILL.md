@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: Prepares and records a retrospective - before the meeting, the facts of the sprint or period and the state of the previous actions; after it, keep, change and try with owned, dated actions - about the way of working, never about people. Use for a retrospective ("retro", "prepare the retrospective", "record the retro", "retro actions").
+description: Prepares and records a retrospective - before the meeting, the facts of the sprint or period and the state of the previous actions; after it, keep, change and try with owned, dated actions - about the way of working, never about people. Use for a retrospective ("retro", "prepare the retrospective", "record the retro", "retro actions"); not a project or phase close (lessons-learned).
 ---
 
 # Retrospective
@@ -33,7 +33,9 @@ change and try, with actions that have an owner and a date and are followed up a
    retrospective; ask when neither is known. Ask whether the user is preparing the meeting or recording it.
 3. **Prepare** (before the meeting):
    - **Facts**, by team, from the tools, as the format's Facts heading lists them; with a Definition of Workflow,
-     flow against its WIP limits and Service Level Expectation. Name what could not be read.
+     flow against its WIP limits and Service Level Expectation, from the latest flow snapshot when there is one
+     (`python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/flow_metrics.py" <snapshot> --started <states> --finished <states>`),
+     else suggest `/pm-skills:flow-metrics`: never computed by hand. Name what could not be read.
    - **Previous actions**: each action of the previous retrospective with its owner and due date, and its state
      from the facts (a linked work item, a change visible in the tools); where the facts do not show it, mark it
      "to confirm with the team", never guess.
@@ -49,13 +51,13 @@ change and try, with actions that have an owner and a date and are followed up a
    person, judgments of a person, personal matters. When a point is about one person, rephrase it as a condition of
    the way of working, or leave it out and tell the user why.
 6. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type retrospective --date <retrospective day>`;
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type retrospective --date <retrospective day> [--version X.Y.Z]`;
    when a draft from step 3 exists for that date, complete it instead. Show the document and the path; write it only
    after the user agrees, with `status: issued` when they approve it (a draft already written is completed in place,
    `version` raised by `doc_naming.py bump <version> minor`).
 7. **Actions as work items**, only when the user asks and only through an `issues` tool with `Mode: write`: show the
    itemized list (title, owner, due date, a link to the retrospective) and create only those the user confirms;
-   add the item keys to the Actions table as a patch revision.
+   add the item keys to the Item column of the Actions table as a patch revision.
 8. **Report** what you read, what you inferred and what you could not read; propose a handoff to `/pm-skills:risk-register` or
    `/pm-skills:decision-log` when a point is a risk or a decision rather than an improvement; follow-ups for the
    project manager may go to `/pm-skills:action-log`.

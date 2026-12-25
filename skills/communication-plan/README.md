@@ -40,7 +40,7 @@ Ask in your own words ("communication plan", "who gets which report") or run `/p
 
 ## Inputs and outputs
 
-- Reads `PROJECT.md`, `TAILORING.md`, `STAKEHOLDERS.md`, `RACI.md`, `GATES.md`, the charter, the earlier plan and
+- Reads `PROJECT.md`, `TAILORING.md`, `STAKEHOLDERS.md`, `RACI.md`, `GATES.md`, `TEAMS.md` (roles), the charter, the earlier plan and
   the `publish` and `meetings` tools through `TOOLS.md`.
 - Writes one communication plan in the folder of the project's Working documents section, named by
   `shared/scripts/doc_naming.py`, in the format of

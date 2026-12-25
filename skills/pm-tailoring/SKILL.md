@@ -63,7 +63,8 @@ highlight report") into the lightest change that meets it, shows the change, and
 4. **Show the change**: the exact lines and the file, with the ladder step and the reason. With no tailoring
    register, propose `TAILORING.md` with its title and the line `- Tailoring register: \`TAILORING.md\`` in the
    Registers section of `PROJECT.md`, both shown together.
-5. **Write** `TAILORING.md` only after the user agrees, then validate until exit status 0; hand a `TOOLS.md` row
+5. **Write** `TAILORING.md`, and the project format or skill of steps 3.3 and 3.5 when there is one, only after the
+   user agrees, then validate until exit status 0; hand a `TOOLS.md` row
    to `project-setup` as a proposal printed with the command `/pm-skills:project-setup` ready to paste (that skill
    only starts when the user runs it, `handoff.md`), and report the result:
 
@@ -90,7 +91,7 @@ highlight report") into the lightest change that meets it, shows the change, and
   contract.
 - Never write a secret or a contact into `TAILORING.md` or `TOOLS.md`.
 - Never edit the plugin's own files: tailoring lives in the project.
-- Never write `TOOLS.md` or any register but `TAILORING.md`: hand off to the keeper.
+- Never write `TOOLS.md` or any register but `TAILORING.md` and its own line in `PROJECT.md`: hand off to the keeper.
 
 ## Extension points
 

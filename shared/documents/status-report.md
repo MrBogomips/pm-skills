@@ -38,8 +38,8 @@ report" rather than disappearing, so that readers can compare reports.
 | Summary | three to five lines a sponsor reads alone: overall status and why, the main outcome, what is needed from the reader |
 | Outcomes | what was delivered or achieved in the period, as outcomes (value for users or the client), before activities |
 | Schedule | milestones, sprint or release progress against plan, with dates; `green`, `amber` or `red` and why |
-| Scope | changes to scope in the period: accepted, pending, rejected |
-| Budget | spend against budget when the project has a `costs` tool; otherwise "not tracked here" |
+| Scope | changes to scope in the period: approved, implemented, rejected, and those still to decide, with their `CR-` IDs |
+| Budget | spend against budget, from the budget register and the `costs` tool; with the register only, the budget with its approved changes, saying that spend was not read; with neither, "not tracked here" |
 | Risks and issues | the risks whose score or status changed, the top open ones, the risks that occurred; IDs from the risk register |
 | Decisions | decisions taken in the period, with IDs from the decision log, and decisions needed, from whom and by when |
 | Next period | the outcomes planned for the next period |

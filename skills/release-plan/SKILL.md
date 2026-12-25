@@ -1,6 +1,6 @@
 ---
 name: release-plan
-description: Drafts the release plan - the release goal, its scope cut into likely, at risk and unlikely by a Monte Carlo forecast of throughput, the 50/85/95% dates, release criteria, dependencies and approved changes - and revises it as the release nears. Use for "release plan", "plan the release", "what makes the release", "release scope". Not the roadmap (product-roadmap).
+description: Drafts the release plan - the release goal, its scope cut into likely, at risk and unlikely by a Monte Carlo forecast of throughput, the 50/85/95% dates, release criteria, dependencies and approved changes - and revises it as the release nears. Use for "release plan", "plan the release", "what makes the release", "release scope". Not the roadmap (product-roadmap) or a go/no-go.
 ---
 
 # Release plan
@@ -39,14 +39,16 @@ when it is likely to ship, and what it has to meet before it goes out, every dat
    finished states and the item types from the Definition of Workflow
    (else the board) and show the mapping. Offer the latest snapshot in the flow data folder of the Working documents
    section (else `flow/`) when it is recent; otherwise dispatch `flow-data-scout` with the path of `PROJECT.md`, a
-   window of at least 180 days and the scope, validate its CSV in a temporary file named as the format says with
+   window of at least 180 days, the scope and the item types, validate its CSV in a temporary file named as the format
+   says (with the first day of the window) with
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/flow_data.py" validate <file>`, show the path and the counts, and
    save it into the project only after the user agrees.
 4. **Forecast.** Run `forecast.py when` for the number of items in scope, and with a target `forecast.py how-many`
    until the target:
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/forecast.py" when <snapshot> --items N --started <states> --finished <states> --seed S`
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/forecast.py" how-many <snapshot> --until <target> --started <states> --finished <states> --seed S`
-   Use the same seed for both and record it in Sources. Cut the ordered scope by the how-many lines as the format says. With no target, give only the `when` dates and cut no scope. Never compute a date or a count by hand.
+   Use the same seed for both and record it in Sources. Cut the ordered scope by the how-many lines as the format says. With no target, or with less than a whole week to it (the script then stops), give only the `when` dates, cut no scope
+   and say why. When the release holds one item type only, add `--type` to both. Never compute a date or a count by hand.
 5. **Gather the rest.** The Definition of Done (if missing, say so and list only release-level criteria); the
    approved change requests and decisions that touch the release; the open risks and dependencies; holidays and
    closures in the forecast window from the capacity register; the roadmap theme the release serves.
@@ -55,7 +57,7 @@ when it is likely to ship, and what it has to meet before it goes out, every dat
    facts allow (cut scope, move the date, change through `/pm-skills:change-request`) without choosing. Keep facts
    apart from inferences; put in Sources what was read, with the date of the data, and what could not be read.
 7. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type release-plan --date <forecast day> --slug <release>`
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type release-plan --date <forecast day> --slug <release> [--version X.Y.Z]`
    (exit status 3: a plan with that name exists; revise it instead). Show the draft and the path; write it with
    `status: draft`, `version: 1.0.0` only after the user agrees, and set `status: issued` when they approve it.
 8. **Revise.** For a new version, rerun the forecast on a new snapshot, fill Changes from the previous version, raise

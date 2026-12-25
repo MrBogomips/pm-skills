@@ -41,8 +41,8 @@ Ask in your own words ("RACI", "responsibility matrix", "who is accountable for"
 
 ## Inputs and outputs
 
-- Reads `PROJECT.md`, `TAILORING.md`, `TEAMS.md` (roles only), `STAKEHOLDERS.md`, the latest WBS and project
-  charter.
+- Reads `PROJECT.md`, `TAILORING.md`, `TEAMS.md` (roles only), `STAKEHOLDERS.md`, `DECISIONS.md`, the latest
+  WBS and project charter.
 - Writes `RACI.md` in the format of [`shared/registers/raci.md`](../../shared/registers/raci.md), validated by
   `shared/scripts/raci_register.py`; the plugin's hooks validate it after every edit.
 - At set-up, adds the `- RACI matrix:` line to `PROJECT.md`.

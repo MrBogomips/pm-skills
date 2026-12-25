@@ -1,13 +1,12 @@
 ---
-summary: For project managers - three-point (PERT) and analogous estimates of effort and cost, every number from a script, cost from the rates per role in BUDGET.md, and high-stakes estimates challenged before they go out.
+summary: For project managers - three-point (PERT) and analogous estimates of effort and cost, every number from a script, with the rates per role of BUDGET.md.
 ---
 
 # estimate
 
 Turns the team's ranges and the project's past work into effort and cost estimates: PERT means and confidence
-levels per item and in total, analogies with comparable past items, and cost from the rates per role in the budget
-register. The estimate is shown, with its assumptions, and written into the issues tool or a change request only if
-you ask.
+levels, analogies with comparable past items, and cost from the rates per role in the budget register. The estimate
+is shown with its assumptions, and written into the issues tool or a change request only if you ask.
 
 ## Why
 
@@ -65,5 +64,6 @@ Python 3 for the shared scripts. A project register (`/pm-skills:project-setup`)
 ## Limitations
 
 - Totals at 50, 85 and 95% use a normal approximation that assumes independent items.
+- The costs of several roles at 85% do not add up to an 85% total: the total cost is the expected one.
 - Cost is labor by role; other costs only as you give them. No individual cost, ever.
 - The skill does not store estimates; record them in a change request or the issues tool.

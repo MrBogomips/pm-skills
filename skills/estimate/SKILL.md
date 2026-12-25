@@ -18,7 +18,7 @@ each assumption written down. The estimate is shown, not stored, unless the user
   register, suggest `/pm-skills:project-setup`; the user may still estimate in the session, giving what you would
   have read there.
 - **Registers, read only**: budget register (rates per role, format `${CLAUDE_PLUGIN_ROOT}/shared/registers/budget.md`),
-  team register (roles), capacity register, risk register, change log; the `## estimate` section of the tailoring
+  team register (roles), risk register; the `## estimate` section of the tailoring
   register.
 - **Tool capabilities** (through `TOOLS.md`): `issues` for the items to estimate and for past items comparable in
   kind and size (their estimates and actual effort or elapsed time); `costs` when rates live there instead of
@@ -48,7 +48,10 @@ each assumption written down. The estimate is shown, not stored, unless the user
    deviation, ranges and the 50/85/95% values, saying they use a normal approximation that assumes independent items.
 5. **Compute cost**, per role, from the rate in force on the date of the work:
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/estimate.py" cost --budget <BUDGET.md> --role <role> --effort <N> --unit day|hour --date <D> [--hours-per-day <H>]`.
-   Run it for the effort at each confidence level the user wants. When the effort unit differs from the rate's unit
+   With several roles, write a temporary CSV `role,effort,unit,date` in the session scratchpad and pass it with
+   `--items <file>` instead of `--role`, `--effort` and `--unit`: the script prints each cost and the total. Run it for
+   the mean effort of each role, whose costs add up to the expected total; the costs at a higher confidence level are
+   given per role, because their sum overstates the total at that level. When the effort unit differs from the rate's unit
    the script needs `--hours-per-day`: ask the user for it, never assume one. Check the role against the team register's roles
    and the Rates table; a missing rate is asked for, never assumed. With rates only in a `costs` tool, read them
    there and say so; with no rates at all, give effort only. Add non-labor costs only as the user gives them.
@@ -57,10 +60,11 @@ each assumption written down. The estimate is shown, not stored, unless the user
    only: the draft estimate, purpose and audience, register paths, the past items used and the script outputs with
    their date. Fold its findings in or show them as open points.
    **Fable escalation**: for a quote to the client or an estimate for a steering committee, dispatch the reviewer
-   with the model set to `fable`; tell the user before dispatching, and why.
+   with the model set to `fable`; tell the user before dispatching, and why; the user may decline, and the
+   review then runs on the agent's own model.
 7. **Present**, in the user's language (the `Deliverable language` for a text that goes out): scope and out of
-   scope; per item O/M/P, mean and standard deviation; totals at 50/85/95%; cost per role and in total at the
-   levels chosen; the assumptions, the risks that would move the estimate (suggest `/pm-skills:risk-register` for
+   scope; per item O/M/P, mean and standard deviation; totals at 50/85/95%; cost per role at the levels chosen and the
+   expected total; the assumptions, the risks that would move the estimate (suggest `/pm-skills:risk-register` for
    new ones) and the sources read or not read. Recommend which confidence level fits the purpose, and why.
 8. **Write elsewhere only on request.**
    - Estimates on issues: only through an `issues` tool with `Mode: write`; show the itemized list (item, field,

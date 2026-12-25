@@ -71,6 +71,6 @@ which skill keeps it and offers to run it; it never edits that register from the
 
 Skills that find something for you to do hand it to `action-log` as a proposal: `meeting-minutes` (actions from the
 meeting), `meeting-prep` (preparation tasks), `inbox-triage` (a request for the project manager), `change-request`
-(follow-ups) and others. The skill checks each proposal, looks for an open duplicate, asks for what is missing,
+(follow-ups), `lessons-learned` (the follow-ups of the document) and others. The skill checks each proposal, looks for an open duplicate, asks for what is missing,
 shows you the action and writes it once you agree; it then reports the IDs (`AC-021`) back. See
 [Registers and their keepers](registers-and-keepers.md).

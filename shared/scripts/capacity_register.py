@@ -7,6 +7,8 @@ Usage:
     capacity_register.py validate FILE    exit 0 valid, 1 invalid (errors on stdout), 2 usage or I/O error
     capacity_register.py available FILE --from YYYY-MM-DD --to YYYY-MM-DD [--member SLUG]
         print the available person-days in the period, with the working; exit 2 on usage, I/O or an invalid file
+    capacity_register.py forecast --done N,N,N [--days N,N,N --available N] [--unit LABEL]
+        print what the next sprint may finish: the average of the past sprints, scaled to its person-days
 """
 from __future__ import annotations
 
@@ -15,6 +17,7 @@ import re
 import sys
 from dataclasses import dataclass
 from datetime import date, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Optional
 
@@ -354,9 +357,52 @@ def _available_cli(argv: list[str]) -> int:
     return 0
 
 
+def _numbers(text: str) -> tuple[Decimal, ...]:
+    values = tuple(v.strip() for v in text.split(","))
+    if any(not re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,2})?", v) for v in values):
+        raise argparse.ArgumentTypeError(f"'{text}' must be numbers not below zero separated by commas")
+    return tuple(Decimal(v) for v in values)
+
+
+def sprint_forecast(done: tuple[Decimal, ...], days: Optional[tuple[Decimal, ...]], free: Optional[Decimal],
+                    unit: str) -> str:
+    """What the next sprint may finish: the average of the past ones, scaled to its person-days when given."""
+    total = sum(done)
+    lines = [f"Done in the last {len(done)} sprints: {' + '.join(str(d) for d in done)} = {total} {unit}",
+             f"Average per sprint = {total} / {len(done)} = {total / len(done):.1f} {unit}"]
+    if days and free is not None:
+        lines += [f"Rate: {total} {unit} in {sum(days)} person-days",
+                  f"Forecast = {total} / {sum(days)} × {free} = {total / sum(days) * free:.1f} {unit}"]
+    return "\n".join(lines)
+
+
+def _forecast_cli(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="capacity_register.py forecast")
+    parser.add_argument("--done", required=True, type=_numbers, help="items or points done in each past sprint")
+    parser.add_argument("--days", type=_numbers, help="person-days available in each of those sprints")
+    parser.add_argument("--available", type=_numbers, help="person-days available in the sprint to plan")
+    parser.add_argument("--unit", default="items")
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit:
+        return 2
+    problem = None
+    if (args.days is None) != (args.available is None):
+        problem = "give --days and --available together"
+    elif args.days and (len(args.days) != len(args.done) or not sum(args.days) or len(args.available) != 1):
+        problem = "--days needs one number per sprint of --done, not all zero, and --available one number"
+    if problem:
+        print(problem, file=sys.stderr)
+        return 2
+    print(sprint_forecast(args.done, args.days, args.available[0] if args.available else None, args.unit))
+    return 0
+
+
 def main(argv: list[str]) -> int:
     if argv and argv[0] == "available":
         return _available_cli(argv[1:])
+    if argv and argv[0] == "forecast":
+        return _forecast_cli(argv[1:])
     return md.validate_cli(argv, "capacity_register.py", validate)
 
 

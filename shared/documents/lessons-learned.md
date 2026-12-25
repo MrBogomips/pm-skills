@@ -37,7 +37,7 @@ report".
 | What worked | practices, decisions and conditions worth repeating, each with the fact that shows it |
 | What did not work | what caused delay, rework, cost or risk, each with the fact that shows it and its cause where known |
 | Recommendations | what to do differently, each addressed to the next phase, the next project or the organization |
-| Follow-up | a table `\| # \| Action \| Owner \| Due \|` for the recommendations the project itself will act on; Owner a role or team register slug, Due a date |
+| Follow-up | a table `\| # \| Action \| Owner \| Due \|`, with the `AC-NNN` ID of the action log in `#` once its keeper reports it, for the recommendations the project itself will act on; Owner a role or team register slug, Due a date |
 | Sources | the retrospectives, gate reviews, registers and tools read, with their date, and the ones that could not be read |
 
 ## Rules

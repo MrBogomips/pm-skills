@@ -361,6 +361,26 @@ class MappingAndCoverage(unittest.TestCase):
         self.assertIn("| Throughput mean per week | 5 | 5 |", result.stdout)
         self.assertIn("the snapshot starts later", result.stdout)
 
+    def test_first_day_collected_in_the_file_name(self):
+        rows = ("item,type,state,entered_at\nA,story,In Progress,2026-06-01\nB,story,In Progress,2026-11-02\n"
+                "B,story,Done,2026-11-10\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            named = self.snapshot(tmp, rows, "2026-11-23-flow-snapshot-from-2026-10-27.csv")
+            plain = self.snapshot(tmp, rows)
+            metrics = run("flow_metrics.py", named, *MAPPING)
+            both = run("flow_metrics.py", "compare", named, named, *MAPPING)
+            cast = run("forecast.py", "when", named, "--items", "3", *MAPPING, "--seed", "1")
+            given = run("forecast.py", "when", plain, "--items", "3", *MAPPING, "--seed", "1", "--from", "2026-10-27")
+            wide = run("flow_metrics.py", plain, *MAPPING)
+        for result in (metrics, both, cast, given, wide):
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("today 2026-11-23 (from the file name)", metrics.stdout)
+        self.assertIn("collected from 2026-10-27", metrics.stdout)
+        self.assertNotIn("pass --from", metrics.stdout)
+        self.assertIn("pass --from", wide.stdout)
+        self.assertIn("| Weeks in the window | 4 | 4 |", both.stdout)
+        self.assertEqual(cast.stdout.splitlines()[1:], given.stdout.splitlines()[1:])
+
     def test_compare_with_less_than_a_week_covered(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = self.snapshot(tmp, "item,type,state,entered_at\nA,story,In Progress,2026-11-20\nA,story,Done,2026-11-22\n")

@@ -64,7 +64,7 @@ One `## AC-NNN <title>` section per action, with `- Key: value` entries, each on
 | Key | Meaning | Rule |
 |---|---|---|
 | `Raised` | the day the action was agreed or received | required; `YYYY-MM-DD` |
-| `Owner` | who does it: a team register slug or a role (`Project manager`) | required |
+| `Owner` | who does it: a team register slug or a role (`Project manager`, written so in every language: the backlog looks for it) | required |
 | `Status` | `open`, `done` or `dropped` (no longer needed, with the reason in `Outcome`) | required |
 | `Due` | the day it is due | required when `open`; `YYYY-MM-DD`, not before `Raised` |
 | `Action` | what to do, as a verb phrase | required |
@@ -96,11 +96,12 @@ Exit status 0 means valid; 1 prints one error per line as `line N: <message>`; 2
 ## The project manager's backlog
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/pm_backlog.py" <path to PROJECT.md> [--owner NAME ...] [--days N]
+python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/pm_backlog.py" <path to PROJECT.md> [--owner NAME ...] [--days N] \
+    [--today YYYY-MM-DD]
 ```
 
 Prints a Markdown table `Due | Days | Origin | Owner | What`, sorted by due date with the undated items last. It
-lists the open actions of the owner (default `Project manager`; `all` for everyone) and, from the other registers,
+lists the open actions of the owners given (default `Project manager`; `all` for everyone) and, from the other registers,
 the live risks and active stakeholders the owner reviews, and, in the project manager's view and in `all`, the change
 requests to assess or implement, the open gates with a planned date and the conditions of gates passed `go with
 conditions`. `Days` is the distance from today, negative when overdue. `--days N` keeps what is due within N days,

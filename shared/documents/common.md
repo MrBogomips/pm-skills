@@ -61,8 +61,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PRO
   --type <type> [--date YYYY-MM-DD] [--slug <slug>] [--version X.Y.Z]
 ```
 
-It prints the path relative to the folder; exit status 3 means that name is taken (give a slug, or revise the
-existing document instead).
+It prints the path relative to the folder. `--version` is required when the version is in the file name, and ignored
+otherwise. Exit status 3 means that the name is taken or, with coded names, that a document of the type with that date
+and slug is there: give a slug, or revise the existing document instead.
 
 ## Versioning
 
@@ -76,7 +77,12 @@ Projects are under git, which keeps every version; a revision changes the docume
 python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" bump <version> major|minor|patch
 ```
 
-When the version is in the file name, a revision is a new file with the new version, and the old one stays.
+When the version is in the file name, a revision is a new file with the new version, and the old one stays. The path
+to write, the same file or the new one, comes from:
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" revise <file> --project <PROJECT.md> --version <new version>
+```
 
 ## Where documents go
 

@@ -110,7 +110,8 @@ knowledge, the skill names what matters instead of presuming it: for example the
 
 ### Skills compose through shared state, not calls
 
-A skill never invokes another skill, with one exception: the handoff to the keeper of a register (below). Skills share
+A skill never invokes another skill, with two exceptions: the handoff to the keeper of a register (below), and
+`inbox-triage` handing minutes and transcripts to `meeting-minutes` on the user's agreement. Skills share
 registers and agents, and may suggest another skill to the user ("set up the project first:
 `/pm-skills:project-setup`"). Artifacts (visual, interactive pages for project managers)
 are built in the `artifacts` repository and plugin; see [Publishing and artifacts](#publishing-and-artifacts).
@@ -124,8 +125,9 @@ charter, a change request in a transcript, a follow-up for the project manager) 
 the user's agreement, runs the keeper with it; the keeper checks the proposal against its own rules, computes the IDs,
 shows the change, writes and validates. `shared/handoff.md` holds the proposal format, the flow and the table of
 keepers. The routing is exact: a proposal goes to the keeper of that register and to no other skill, and
-`tests/validate.sh` checks that only the keeper's `SKILL.md` runs its register's validator. The one exception: a
-keeper adds the line that declares its own register in `PROJECT.md`.
+`tests/validate.sh` checks that only the keeper's `SKILL.md` runs its register's validator. Two exceptions: a
+keeper adds the line that declares its own register in `PROJECT.md`, and `project-setup` removes the `Sources:` line
+from the team register of a project from before 1.0.
 
 ## Patterns
 
@@ -178,8 +180,8 @@ only that register:
 | `Reporting cadence` | `weekly`, `biweekly`, `monthly` or free text | `status-report` |
 | `Agile framework` | `scrum`, `kanban` or free text | `sprint-planning`, `sprint-review`, `retrospective`, `backlog-refinement` |
 | `Sprint length` | a number of weeks | `sprint-planning`, `sprint-review` |
-| `Definition of Done` | the path of the project's Definition of Done | `sprint-planning`, `sprint-review`, `release-plan` |
-| `Definition of Workflow` | the path of the Kanban Definition of Workflow | `sprint-planning` (Kanban replenishment), `flow-metrics`, `delivery-forecast` |
+| `Definition of Done` | the path of the project's Definition of Done | `sprint-planning`, `sprint-review`, `backlog-refinement`, `release-plan`, `phase-gate-review` |
+| `Definition of Workflow` | the path of the Kanban Definition of Workflow | `sprint-planning` (Kanban replenishment), `backlog-refinement`, `retrospective`, `flow-metrics`, `delivery-forecast`, `release-plan` |
 
 The Definition of Done and the Definition of Workflow are short, stable texts of the project, kept by
 `project-setup`, with no validator. A skill that uses the Definition of Workflow names the elements it needs (work
@@ -200,7 +202,7 @@ reviews them when the project changes. Another skill that needs a missing key as
 | Jira | issues | `mcp:atlassian` | project ACME | write |
 | GitHub | code | `cli:gh` | acme/portal | read |
 | Plan | schedule | `file:plan/acme-schedule.xlsx` | baseline and actuals | read |
-| Word | publish | `skill:acme-docx` | status-report → docx | write |
+| Word | publish | `skill:acme-docx` | status-report → docx | read |
 
 - **Purpose** is a capability from a fixed vocabulary in the register's format (such as `issues`, `code`, `ci`,
   `releases`, `incidents`, `schedule`, `costs`, `publish`); skills ask for capabilities, never for a tool by name.
@@ -382,7 +384,7 @@ Scrum (Scrum Guide 2020) and Kanban (Kanban Guide v2025.5), by event, artifact a
 | Sprint Review | `sprint-review` |
 | Sprint Retrospective | `retrospective` |
 | Product Backlog and Product Goal | `backlog-refinement`, `product-roadmap` |
-| Increment and Definition of Done | the `Definition of Done` file in the Profile, read by `sprint-planning`, `sprint-review`, `release-plan` |
+| Increment and Definition of Done | the `Definition of Done` file in the Profile, read by `sprint-planning`, `sprint-review`, `backlog-refinement`, `release-plan`, `phase-gate-review` |
 
 | Kanban | Skills |
 |---|---|

@@ -1,11 +1,11 @@
 ---
 source: "skills/status-report/README.md"
-sourceHash: "e00a5340f857f3bd"
+sourceHash: "a2974b621f4c3840"
 title: "Guida alla skill status-report"
 description: "Redige il report di avanzamento per il periodo di rendicontazione a partire dai registri e dagli strumenti del progetto, mettendo in primo piano i risultati."
 ---
 
-Il report copre il periodo corrente e comprende sintesi, risultati, cronoprogramma, ambito, budget, rischi e problemi, decisioni, prossimo periodo e fonti. La skill raccoglie i fatti dagli strumenti del progetto (tramite l'agente `project-activity-scout`), dal registro dei rischi, dal registro delle decisioni e dal report precedente.
+Il report copre il periodo corrente e comprende sintesi, risultati, cronoprogramma, ambito, budget, rischi e problemi, decisioni, prossimo periodo e fonti. La skill raccoglie i fatti dagli strumenti del progetto (tramite l'agente `project-activity-scout`), dai registri e dal report precedente.
 
 ## Perché
 
@@ -35,7 +35,7 @@ Chiedi il report con parole tue ("report di avanzamento", "stato di avanzamento"
 
 ## Input e output
 
-- Legge `PROJECT.md` (cadenza, denominazione, lingua, registri), `TAILORING.md`, `RISKS.md`, `DECISIONS.md`, `TEAMS.md` e il report precedente; consulta inoltre gli strumenti del progetto tramite `TOOLS.md`.
+- Legge `PROJECT.md` (cadenza, denominazione, lingua, registri), `TAILORING.md`, `RISKS.md`, `DECISIONS.md`, `CHANGES.md`, `SCHEDULE.md`, `GATES.md`, `BUDGET.md`, `TEAMS.md` e il report precedente; consulta inoltre gli strumenti del progetto tramite `TOOLS.md`.
 - Scrive il report nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/status-report.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/status-report.md): prima come `draft`, poi come `issued` quando lo approvi.
 
 ## Requisiti
@@ -45,5 +45,5 @@ Servono un registro di progetto (`/pm-skills:project-setup`) e, per raccogliere 
 ## Limitazioni
 
 - Riporta solo ciò che risulta dai registri e dagli strumenti; se manca una fonte, dichiara la lacuna e non la sostituisce mai con una stima.
-- In assenza di uno strumento `costs`, indica il budget come "non tracciato qui".
+- Con un registro del budget ma senza strumento `costs` riporta il budget approvato, non la spesa; se mancano entrambi, indica il budget come "non tracciato qui".
 - Non invia mai il report: per farlo usa `/pm-skills:publish-deliverable`.

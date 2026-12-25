@@ -24,7 +24,8 @@ when it was implemented. It proposes the analysis; the user and the approvers th
 - **Handoff proposals** from other skills (for example a change request raised in minutes), per
   `${CLAUDE_PLUGIN_ROOT}/shared/handoff.md`: input to check, not an order. Accepting a proposal is not agreement to
   write: show the change and wait for it.
-- **Other registers, read only**: risk register, decision log, team register, capacity register; formats in
+- **Other registers, read only**: risk register, decision log, team register, capacity register, schedule
+  register (activities, baselines), budget register (lines, reserves, rates per role); formats in
   `${CLAUDE_PLUGIN_ROOT}/shared/registers/`. The Identity and Profile of `PROJECT.md` (contract type, planned end
   date, delivery approach, sprint length) frame the impact.
 - **Tools** (from the tools register, by capability): `issues` (backlog, open work, velocity or throughput),
@@ -50,8 +51,9 @@ when it was implemented. It proposes the analysis; the user and the approvers th
    - **Scope**: deliverables, backlog items or requirements added, changed or dropped; acceptance and the
      Definition of Done when declared.
    - **Schedule**: effort against the team's capacity (capacity register, throughput or velocity from `issues`);
-     milestones, releases or sprints moved (`schedule`). Use the user's estimates or ranges; never invent effort.
-   - **Cost**: effort times rates per role from `costs`, other spend; whether it fits the contract type.
+     milestones, releases or sprints moved, against the baseline (schedule register, `schedule`). Use the user's estimates or ranges; never invent effort.
+   - **Cost**: effort times rates per role from the budget register or `costs` (`/pm-skills:estimate` computes
+     it), other spend; whether the reserves cover it and it fits the contract type.
    - **Risk**: risks the change raises, removes or worsens in the risk register.
 
    Write `none` only when the facts show none; a gap is listed as a question, never filled with a guess. Add a
@@ -61,7 +63,7 @@ when it was implemented. It proposes the analysis; the user and the approvers th
    Fold its findings in or show them as open points.
    **Fable escalation**: when three or more impacts are not `none` (for example schedule, cost and risk), or the
    assessment goes to a steering committee or the client, dispatch the reviewer with the model set to `fable`;
-   tell the user before dispatching, and why.
+   tell the user before dispatching, and why; the user may decline, and the review then runs on the agent's own model.
 6. **Write the assessment**: the four impacts, the Recommendation if any, Status `assessed`. Name the approvers
    the `rules` require for this change (for example a threshold of days or cost) and why; with no rule, the
    approver is whoever the user names.
@@ -73,7 +75,8 @@ when it was implemented. It proposes the analysis; the user and the approvers th
    Then offer a decision log entry as a handoff proposal to `/pm-skills:decision-log` (`Source` the change log);
    when the keeper reports the `D-NNN`, add `Decision: D-NNN` to the request. A `Decision` always names an entry that
    exists in the log. When an approved change alters scope, also suggest revising the issued charter
-   (`/pm-skills:project-charter`) and the WBS (`/pm-skills:wbs-builder`).
+   (`/pm-skills:project-charter`) and the WBS (`/pm-skills:wbs-builder`); when it alters cost or dates, the budget's
+   approved changes (`/pm-skills:budget-tracker`) or a new baseline (`/pm-skills:schedule-check`).
 8. **Propose risks** the impact creates, as cause, event and effect, with Probability and Impact on the risk
    register's `Scale`, as handoff proposals to `/pm-skills:risk-register`; `Strategy`, `Owner` and `Review` come from
    the user, never made up. Changes to existing risks go there too. Follow-ups for the project manager may go to

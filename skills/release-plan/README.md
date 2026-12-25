@@ -1,13 +1,12 @@
 ---
-summary: For project managers and Product Owners - drafts the release plan with its goal, a scope cut into likely, at risk and unlikely by a throughput forecast, 50/85/95% dates, release criteria from the Definition of Done, dependencies and approved changes.
+summary: For project managers and Product Owners - drafts the release plan, with the scope cut into likely, at risk and unlikely by a throughput forecast, 50/85/95% dates and release criteria.
 ---
 
 # release-plan
 
 Drafts the plan of a release: what it is for, which items are likely to make it by the date, when it is likely to
-ship, what it has to meet before it goes out, and what it depends on. Dates and the scope cut come from a Monte Carlo
-forecast of the team's throughput; commitments come only from the contract, the decision log or approved change
-requests.
+ship, what it has to meet and what it depends on. Dates and the scope cut come from a forecast of the team's
+throughput; commitments from the contract, the decision log or approved changes.
 
 ## Why
 

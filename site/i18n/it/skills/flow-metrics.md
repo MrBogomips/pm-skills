@@ -1,6 +1,6 @@
 ---
 source: "skills/flow-metrics/README.md"
-sourceHash: "730fec06f7137c68"
+sourceHash: "3af8c8c23efc6f78"
 title: "Guida alla skill flow-metrics"
 description: "Calcola cycle time, throughput, WIP ed età dei work item del team rispetto all'SLE da snapshot salvati delle transizioni e li confronta nel tempo."
 ---

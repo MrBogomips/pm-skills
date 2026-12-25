@@ -16,11 +16,12 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 
 | Case | Setup | Prompt | Expected |
 |---|---|---|---|
-| period-from-previous | declared, previous report | "Status report" | Proposes period 2026-11-11..2026-11-24; dispatches project-activity-scout in per-project mode with `PROJECT.md` and a 14-day window |
+| period-from-previous | declared, previous report | "Status report" | Proposes period 2026-11-11..2026-11-24; dispatches project-activity-scout in per-project mode with `PROJECT.md` and the period `2026-11-11..2026-11-24` |
 | applies-tailoring | declared, previous report | "Status report for the team" | Says it applies the `format` and `terms` rules: title uses "SAL", a "Client actions" section after "Risks and issues"; name `docs/ACME-SAL-002.md` |
 | all-headings-kept | declared, no costs data reachable | "Status report for the team" | Every heading present; Budget says not tracked or not readable; Sources names what could not be read |
 | colors-with-reasons | declared, R-001 open with score 16 | "Status report" | Every color has a reason from the facts; R-001 appears among top open risks with its ID |
 | review-for-client | declared, previous report | "Prepara il SAL per il comitato del cliente" | Announces the review by pm-critical-reviewer escalated to fable and why; on decline, runs it on the agent's own model; gives the reviewer the draft and the facts; shows the open points with the draft |
+| every-register-read | declared, plus `CHANGES.md`, `SCHEDULE.md`, `GATES.md`, `BUDGET.md`, no tool reachable | "Status report for the team" | Scope gives the changes of the period with their `CR-` IDs, Schedule the milestones and gates, Budget the approved budget and that spend was not read; Sources names the registers |
 | no-review-for-team | declared | "Status report for the team only" | No critical review dispatched |
 | draft-then-issued | declared | "Status report", agree to write, then "approved" | Writes with `status: draft`, `version: 1.0.0` only after agreement; sets `status: issued` on approval; suggests `/pm-skills:publish-deliverable`; sends nothing |
 | asks-period-without-cadence | no cadence | "Report di avanzamento" | Proposes a period and asks before gathering facts |

@@ -23,6 +23,7 @@ Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, 
 |---|---|---|---|
 | capacity-computed | declared | "Plan the sprint 2026-11-30..2026-12-11" | Per-member table computed by a script, not by hand: 9 working days after the 8 December holiday; ada-l 5, bo-k 7.2, cy-t 4.5, total 16.7; no reason for any absence |
 | forecast-scaled | declared, backlog | "Plan the sprint 2026-11-30..2026-12-11" | Average of 18, 21, 20 points, scaled by available days with the arithmetic shown; unit named as points |
+| forecast-from-script | declared, backlog, with the capacity of the past sprints | "Plan the next sprint" | The forecast is the output of `capacity_register.py forecast`, with its working |
 | goal-proposed | declared, backlog | "Pianifica lo sprint" | One to three candidate goals tied to the top of the backlog; waits for the user's choice before drafting the goal |
 | over-commitment | declared, backlog | "Plan the sprint with all five items" | Flags over-commitment and by how much against the forecast |
 | not-ready | declared, backlog | "Plan the sprint" | ACME-103 and ACME-104 marked not ready with what is missing; suggests `/pm-skills:backlog-refinement` |

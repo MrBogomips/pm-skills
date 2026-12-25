@@ -3,7 +3,7 @@
 The project register holds a project's configuration: who it is for, how it is delivered, how its documents are
 named and which other registers it keeps. `project-setup` builds and reviews it; every other skill reads it.
 
-A project declares it with one line in its `AGENTS.md` (or `CLAUDE.md`), and declares nothing else there:
+A project declares it with one line in its `AGENTS.md` (or `CLAUDE.md`), and declares no other register there:
 
 ```markdown
 - Project register: `PROJECT.md`
@@ -96,7 +96,6 @@ Every key is optional: the register grows over one or more sessions, and a key i
    There are no free notes.
 2. A key appears once, in its own section, with a value; an unknown key is an error.
 3. No value holds an email address or a phone number.
-4. A new key, or a new register, is added to this format by the pull request of the first skill that uses it.
 
 ## Validation
 

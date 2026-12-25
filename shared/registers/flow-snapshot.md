@@ -1,11 +1,13 @@
-# Flow snapshot format (`flow/<YYYY-MM-DD>-flow-snapshot.csv`)
+# Flow snapshot format (`flow/<YYYY-MM-DD>-flow-snapshot-from-<YYYY-MM-DD>.csv`)
 
 A flow snapshot is the transition history of a board's work items over a window, saved in the project so that flow
 metrics and forecasts can be recomputed and compared over time. `flow-metrics`, `delivery-forecast` and
 `release-plan` write it, after showing it, from the history the `flow-data-scout` agent collects. It is a data
 file, not a register: it is not declared in `PROJECT.md`, and it lives where the Working documents section of
 the project places data (default folder `flow/`).
-The name carries the day the history was read: `2026-11-23-flow-snapshot.csv`.
+The name carries the day the history was read and the first day of the window it was collected over:
+`2026-11-23-flow-snapshot-from-2026-05-27.csv`. The second date is left out only when the file holds the whole history
+of the board, or when nobody knows it.
 
 A snapshot holds work items and their transitions only. It has no assignee and no person column, and its validator
 rejects any column outside the header: flow metrics are team-level.
@@ -99,12 +101,12 @@ python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/forecast.py" how-many <snapshot> -
 - `flow_metrics.py` prints, for all items and then for each item type: the finished items with their cycle time,
   the cycle time percentiles, the throughput of each week and its mean, the WIP with each item's age (reopened and
   past-SLE items marked) and the average WIP, and the SLE check. The default window runs from the first transition
-  in the file to `--to` (default today, and never after it). When the history was collected over a window, pass
-  its first day with `--from`: the snapshot holds the full history of the items still open but not the items finished
+  in the file to `--to` (default today, and never after it). When the history was collected over a window, it
+  starts at the first day collected, from the file name or `--from`: the snapshot holds the full history of the items still open but not the items finished
   before the window, so the earlier weeks would look empty. `compare` computes both snapshots with the same mapping, each over its
   own window ending on its own today (the last N weeks with `--weeks`, or those the snapshot covers), and prints the metrics side by side.
 - `forecast.py` samples the weekly throughput of the last `--weeks-history` whole weeks ending on today (only the
-  weeks the snapshot covers: from `--from`, the first day collected, else from its first transition; `--type` counts
+  weeks the snapshot covers: from the first day collected, in the file name or `--from`, else from its first transition; `--type` counts
   only that item type). `when` runs weeks until N items are finished: a
   run that needs w weeks ends on `start + 7w - 1` days, start defaulting to the day after today; `p%` is the date by
   which p% of the runs finished. `how-many` adds the whole weeks from start to `--until`; `p%` means at least this

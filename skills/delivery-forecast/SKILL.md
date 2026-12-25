@@ -1,6 +1,6 @@
 ---
 name: delivery-forecast
-description: Forecasts when a number of work items will be done, or how many will be done by a date, with a simulation over the team's weekly throughput from a saved snapshot, always as 50/85/95% ranges with their assumptions. Use for "when will it be done", "how many items by", "forecast", "delivery date".
+description: Forecasts when a number of work items will be done, or how many will be done by a date, with a simulation over the team's weekly throughput from a saved snapshot, always as 50/85/95% ranges with their assumptions. Use for "when will it be done", "how many items by", "forecast", "delivery date"; not a release's scope (release-plan) or a dated plan (schedule-check).
 ---
 
 # Delivery forecast
@@ -40,14 +40,16 @@ own throughput history, and states what the forecast assumes so the reader knows
 4. **Get the data.** Snapshots are in the folder the project's Working documents section gives for flow data (else
    `flow/`), named as the format says. Offer the latest one when it is recent; otherwise dispatch `flow-data-scout`
    with the path of `PROJECT.md`, a window covering at least the throughput history (default 180 days) and the
-   scope, then validate its CSV in a temporary file named as the format says with
+   scope and the item types, then validate its CSV in a temporary file named as the format says (with the first day of
+   the window) with
    `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/flow_data.py" validate <file>`, show the path and the counts, and
    save it into the project only after the user agrees.
 5. **Run the forecast.**
    - when: `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/forecast.py" when <snapshot> --items N --started <states> --finished <states> [--weeks-history 12] [--start D] [--type T] --seed S`
    - how many: `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/forecast.py" how-many <snapshot> --until D --started <states> --finished <states> [--weeks-history 12] [--type T] --seed S`
    Pass a seed and report the one the output prints, so a rerun with it repeats exactly; `--type`
-   forecasts one item type only. Never compute, interpolate or round a date or a count by hand.
+   forecasts one item type only. For a date less than a whole week away the script stops: say so and give the `when`
+   dates. Never compute, interpolate or round a date or a count by hand.
 6. **Present** in the user's language: the 50%, 85% and 95% lines, with what each means ("85%: done on or before
    this date in 85% of runs"; for how many, "at least this many in 85% of runs"). Recommend the 85% line for a
    commitment and say why. Then the assumptions, every time:
@@ -77,5 +79,5 @@ own throughput history, and states what the forecast assumes so the reader knows
 
 - `scale`: the throughput history in weeks, the percentiles shown, the line recommended for commitments.
 - `rules`: extra checks, such as a minimum history before a forecast is given, or item types always excluded.
-- `steps`: extra steps after the forecast, such as recording it in the decision log.
+- `steps`: extra steps after the forecast, such as a handoff of the date chosen to `/pm-skills:decision-log`.
 - `terms`: the project's words for items, throughput and the forecast lines.

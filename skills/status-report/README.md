@@ -1,12 +1,12 @@
 ---
-summary: For project managers - drafts the status report for the reporting period from the project's registers and tools, outcomes first, with colors backed by facts and a critical review for steering committees and clients.
+summary: For project managers - drafts the period's status report from the project's registers and tools, outcomes first, with colors backed by facts and a critical review when it matters.
 ---
 
 # status-report
 
 Drafts the status report for the current reporting period: summary, outcomes, schedule, scope, budget, risks and
 issues, decisions, next period and sources. The facts come from the project's tools, through the
-`project-activity-scout` agent, and from the risk register, the decision log and the previous report.
+`project-activity-scout` agent, and from the registers and the previous report.
 
 ## Why
 
@@ -42,8 +42,8 @@ period or the audience if you know them; otherwise the skill proposes them and a
 
 ## Inputs and outputs
 
-- Reads `PROJECT.md` (cadence, naming, language, registers), `TAILORING.md`, `RISKS.md`, `DECISIONS.md`, `TEAMS.md`
-  and the previous report, and the project's tools through `TOOLS.md`.
+- Reads `PROJECT.md` (cadence, naming, language, registers), `TAILORING.md`, `RISKS.md`, `DECISIONS.md`, `CHANGES.md`,
+  `SCHEDULE.md`, `GATES.md`, `BUDGET.md`, `TEAMS.md` and the previous report, and the project's tools through `TOOLS.md`.
 - Writes one report in the folder of the project's Working documents section, named by
   `shared/scripts/doc_naming.py`, in the format of
   [`shared/documents/status-report.md`](../../shared/documents/status-report.md): first as `draft`, then `issued`
@@ -57,5 +57,6 @@ A project register (`/pm-skills:project-setup`) and, for facts from the tools, a
 ## Limitations
 
 - Reports only what the registers and tools show; a missing source leaves a stated gap, never an estimate.
-- Budget is "not tracked here" without a `costs` tool.
+- With a budget register and no `costs` tool it reports the approved budget, not the spend; with neither, budget is
+  "not tracked here".
 - Never sends the report: use `/pm-skills:publish-deliverable`.

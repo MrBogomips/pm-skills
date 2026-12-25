@@ -1,6 +1,6 @@
 ---
 source: "skills/pm-coach/README.md"
-sourceHash: "1531786d73b6a7e6"
+sourceHash: "1655a599b9f05662"
 title: "Guida alla skill pm-coach"
 description: "Un coach che legge i registri del progetto, fa qualche domanda e offre consigli ragionati, una risposta diretta o domande socratiche."
 ---

@@ -1,11 +1,11 @@
 ---
 source: "skills/project-setup/README.md"
-sourceHash: "fff891303fdb64cc"
+sourceHash: "07798279f9ba66d5"
 title: "Guida alla skill project-setup"
 description: "Imposta e rivede la configurazione del progetto per pm-skills (PROJECT.md e TOOLS.md), una sezione alla volta, e migra i progetti dalle versioni precedenti."
 ---
 
-Prepara i due file letti da ogni skill di pm-skills. `PROJECT.md` definisce per chi è il progetto, come viene gestito, come vanno nominati i documenti e quali registri prevede; `TOOLS.md` elenca gli strumenti usati nel progetto e indica ciò che le skill possono fare con ciascuno. Procede una sezione alla volta, in tutte le sessioni necessarie, e rivede entrambi i file quando il progetto cambia.
+Prepara i due file letti da ogni skill di pm-skills. `PROJECT.md` definisce per chi è il progetto, come viene gestito, come vanno nominati i documenti e quali registri prevede; `TOOLS.md` elenca gli strumenti usati nel progetto e indica ciò che le skill possono fare con ciascuno. Procede una sezione alla volta e rivede entrambi i file quando il progetto cambia.
 
 ## Perché
 

@@ -1,6 +1,6 @@
 ---
 name: team-register
-description: Keeps a project's team register (TEAMS.md) - current and former members with accounts, roles and areas - and reconciles it with recent activity in the project's tools. Use to set up, update or reconcile the team, record a join, departure or role change, or ask who is on the team ("update the team", "reconcile the team", "who is on the team").
+description: Keeps a project's team register (TEAMS.md) - current and former members with accounts, roles and areas - and reconciles it with recent activity in the project's tools. Use to set up, update or reconcile the team, record a join, departure or role change, or ask who is on the team ("update the team", "reconcile the team", "who is on the team"); not availability (capacity-register).
 ---
 
 # Team register
@@ -55,8 +55,9 @@ was written. Accepting a proposal is not agreement to write: show the change and
    - leave out everything outside the schema (contacts, leave, allocation, notes) and tell the user what you left
      out and why.
 4. **Show the whole proposed register and the declaration line** for the Registers section of `PROJECT.md`,
-   exactly `- Team register: \`<path>\``. Write both only after the user agrees.
-5. Validate, then offer to reconcile. Reconciling reads the project's `code` and `issues` tools from its tools
+   exactly `` - Team register: `<path>` ``. Write both only after the user agrees.
+5. Validate both files, `PROJECT.md` with
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/project_register.py" validate <path>`, then offer to reconcile. Reconciling reads the project's `code` and `issues` tools from its tools
    register; without one, suggest `/pm-skills:project-setup` to declare them.
 
 ## Reconcile
@@ -93,8 +94,8 @@ Then validate.
 ## Always
 
 - **People rule**: no contacts, health or reasons for absences, individual cost, appraisals or personal notes. If the
-  user asks to record them, leave them out and explain why; availability by period belongs to a capacity register,
-  not here.
+  user asks to record them, leave them out and explain why; availability by period belongs to the capacity register
+  (`/pm-skills:capacity-register`), not here.
 - **Nothing written outside the project**: this skill writes only the register and the declaration line.
 - **One write per change**: write the whole change to the register in a single edit, so that the validation after
   the edit never sees a half-done state.

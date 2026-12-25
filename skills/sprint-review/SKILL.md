@@ -22,7 +22,8 @@ it drew and the changes to the Product Backlog that follow, every claim backed b
   tools register, tailoring register.
 - **Documents**: the sprint plan of the sprint (the Sprint Goal and the selection), the latest product roadmap.
 - **Feedback**: notes the user gives, a minutes document, or a tool with Purpose `meetings`.
-- **Tool capabilities** (through `TOOLS.md`): `issues`, `code`, `ci`, `releases` (via the agent).
+- **Tool capabilities** (through `TOOLS.md`): `issues`, `code`, `ci`, `releases` (totals via the agent, the evidence of
+  each item read here).
 - **Formats**: `${CLAUDE_PLUGIN_ROOT}/shared/documents/sprint-review.md` and
   `${CLAUDE_PLUGIN_ROOT}/shared/documents/common.md`.
 - **Agent**: `project-activity-scout` (facts).
@@ -36,7 +37,8 @@ it drew and the changes to the Product Backlog that follow, every claim backed b
    Goal. With no plan and no goal in the tool, ask the user for the goal; never reconstruct it.
 3. **Gather the facts.** Dispatch `project-activity-scout` in per-project mode with the path of `PROJECT.md` and the
    sprint's period; wait for its report, including "Sources checked". Read from the issues tool the state of every
-   item of the sprint, and the Definition of Done file (if missing, say so and judge done-ness by the tool's state
+   item of the sprint and its linked pull requests, whose merge and checks you read through `code` and `ci` (the
+   agent reports totals, not items), and the Definition of Done file (if missing, say so and judge done-ness by the tool's state
    only, stating that limit).
 4. **Delivered or not.** An item is delivered when it is done and the facts show it meets the Definition of Done
    (merged, checks passed, released or releasable, as the DoD asks); place the others as the format says. For each
@@ -54,7 +56,7 @@ it drew and the changes to the Product Backlog that follow, every claim backed b
 7. **Draft** in the format, in the `Deliverable language`. Keep facts apart from inferences; put in Sources what was
    read, with the date of the data, and what could not be read.
 8. **Name and show.** Name the file with
-   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type sprint-review --date <review day>`
+   `python3 "${CLAUDE_PLUGIN_ROOT}/shared/scripts/doc_naming.py" next --project <PROJECT.md> --dir <folder> --type sprint-review --date <review day> [--version X.Y.Z]`
    (exit status 3: a review exists for that date; revise it instead). Show the draft and the path; write it with
    `status: draft`, `version: 1.0.0` only after the user agrees, and set `status: issued` when they approve it.
 9. **Backlog items**, only when the user asks and only through an `issues` tool with `Mode: write`: show the

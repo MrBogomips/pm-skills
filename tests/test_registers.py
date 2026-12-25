@@ -725,6 +725,33 @@ class DocumentNaming(unittest.TestCase):
             self.assertEqual(dn.next_name(project, base, "status-report", date(2026, 11, 24), version="1.0.0"),
                              "status-report/2026-11-24-status-report-1.0.0+1.md")
 
+    def test_coded_document_of_the_same_date_is_found(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base, project, day = Path(tmp), self.project(), date(2026, 11, 24)
+            (base / "ACME-SAL-001.md").write_text("---\ntype: status-report\ndate: 2026-11-24\n---\n")
+            (base / "ACME-SAL-002-board.md").write_text("---\ndate: '2026-11-25'\n---\n")
+            with self.assertRaisesRegex(FileExistsError, "ACME-SAL-001.md"):
+                dn.next_name(project, base, "status-report", day)
+            with self.assertRaises(FileExistsError):
+                dn.next_name(project, base, "status-report", date(2026, 11, 25), "Board")
+            self.assertEqual(dn.next_name(project, base, "status-report", day, "board"), "ACME-SAL-003-board.md")
+            self.assertEqual(dn.next_name(project, base, "status-report", date(2026, 11, 26)), "ACME-SAL-003.md")
+
+    def test_revision_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            versioned = self.project(**{"- Version in file name: no": "- Version in file name: yes"})
+            for project, name, expected in ((self.project(), "ACME-PC-001.md", "ACME-PC-001.md"),
+                                            (versioned, "ACME-PC-001-1.0.0.md", "ACME-PC-001-1.1.0.md"),
+                                            (versioned, "ACME-PC-001-kick-off-1.0.0+2.md", "ACME-PC-001-kick-off-1.1.0.md"),
+                                            (versioned, "ACME-PC-001.md", "ACME-PC-001-1.1.0.md")):
+                self.assertEqual(dn.revision_name(project, base / name, "1.1.0"), str(base / expected))
+            (base / "ACME-PC-001-1.1.0.md").write_text("x")
+            self.assertEqual(dn.revision_name(versioned, base / "ACME-PC-001-1.0.0.md", "1.1.0"),
+                             str(base / "ACME-PC-001-1.1.0+1.md"))
+            with self.assertRaises(dn.NamingError):
+                dn.revision_name(versioned, base / "ACME-PC-001-1.0.0.md", "2")
+
     def test_slug_keeps_accented_letters_as_plain_ones(self):
         with tempfile.TemporaryDirectory() as tmp:
             for slug, name in (("Attività", "ACME-SAL-001-attivita.md"), ("Comité d'été", "ACME-SAL-001-comite-d-ete.md")):
@@ -782,8 +809,25 @@ class CommandLines(unittest.TestCase):
             result = self.run_script("doc_naming.py", "next", "--project", str(project), "--dir", tmp,
                                      "--type", "status-report", "--date", "2026-11-24")
             self.assertEqual((result.returncode, result.stdout.strip()), (0, "ACME-SAL-001.md"))
+            revised = self.run_script("doc_naming.py", "revise", "docs/ACME-SAL-001.md", "--project", str(project),
+                                      "--version", "1.1.0")
+            self.assertEqual((revised.returncode, revised.stdout.strip()), (0, "docs/ACME-SAL-001.md"))
             self.assertEqual(self.run_script("doc_naming.py", "bump", "0.9.1", "minor").stdout.strip(), "0.10.0")
             self.assertEqual(self.run_script("doc_naming.py", "bump", "x", "minor").returncode, 2)
+
+    def test_capacity_forecast_cli(self):
+        result = self.run_script("capacity_register.py", "forecast", "--done", "12,10,14", "--days", "40,38,42",
+                                 "--available", "30", "--unit", "points")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("36 points in 120 person-days", result.stdout)
+        self.assertIn("Forecast = 36 / 120 × 30 = 9.0 points", result.stdout)
+        plain = self.run_script("capacity_register.py", "forecast", "--done", "12,10,15")
+        self.assertEqual(plain.returncode, 0, plain.stderr)
+        self.assertIn("Average per sprint = 37 / 3 = 12.3 items", plain.stdout)
+        for bad in (("--done", "12,x"), ("--done", ""), ("--done", "12,10", "--days", "40", "--available", "30"),
+                    ("--done", "12", "--days", "0", "--available", "30"), ("--done", "12", "--days", "40"),
+                    ("--done", "12", "--available", "40"), ("--done", "-1")):
+            self.assertEqual(self.run_script("capacity_register.py", "forecast", *bad).returncode, 2, bad)
 
     def test_tailoring_points_cli(self):
         result = self.run_script("tailoring_register.py", "points")

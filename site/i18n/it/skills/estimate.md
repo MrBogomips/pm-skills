@@ -1,11 +1,11 @@
 ---
 source: "skills/estimate/README.md"
-sourceHash: "4dbc4694372ce891"
+sourceHash: "73236dc1ddb342ac"
 title: "Guida alla skill estimate"
 description: "Stime di effort e costo a tre punti (PERT) e per analogia, con ogni numero calcolato da uno script e i costi ricavati dalle tariffe per ruolo in BUDGET.md."
 ---
 
-Trasforma gli intervalli forniti dal team e il lavoro già svolto nel progetto in stime di effort e costo: medie PERT e livelli di confidenza per singola voce e in totale, analogie con lavori precedenti comparabili e costi calcolati in base alle tariffe per ruolo nel registro del budget. Mostra la stima con le relative ipotesi e la scrive nello strumento per i work item o in una richiesta di modifica solo se lo chiedi.
+Trasforma gli intervalli forniti dal team e il lavoro già svolto nel progetto in stime di effort e costo: medie PERT e livelli di confidenza, analogie con lavori precedenti comparabili e costi calcolati in base alle tariffe per ruolo nel registro del budget. Mostra la stima con le relative ipotesi e la scrive nello strumento per i work item o in una richiesta di modifica solo se lo chiedi.
 
 ## Perché
 
@@ -54,5 +54,6 @@ Servono Python 3 per gli script condivisi, un registro di progetto (`/pm-skills:
 ## Limitazioni
 
 - I totali al 50, 85 e 95% usano un'approssimazione normale che presuppone elementi indipendenti.
+- I costi di più ruoli all'85% sommati non danno un totale all'85%: il costo totale è quello atteso.
 - Il costo riguarda il lavoro per ruolo; altri costi sono inclusi solo se li fornisci. Nessun costo individuale, in nessun caso.
 - La skill non salva le stime; registrale in una richiesta di modifica o nello strumento per i work item.

@@ -1,5 +1,5 @@
 ---
-summary: For agile teams and their project managers - prepares a retrospective with the facts of the period and the state of the previous actions, then records keep, change and try with owned, dated actions, never about people.
+summary: For agile teams and their project managers - prepares a retrospective with the facts and the state of past actions, then records keep, change and try, never about people.
 ---
 
 # retrospective
@@ -43,7 +43,8 @@ whether you are preparing or recording; the skill asks if it cannot tell.
 ## Inputs and outputs
 
 - Reads `PROJECT.md` (framework, sprint length, Definition of Workflow, naming, language, registers),
-  `TAILORING.md`, `TEAMS.md`, the previous retrospective and the sprint plan, and the project's tools through
+  `TAILORING.md`, `TEAMS.md`, the previous retrospective, the sprint plan and the latest
+  flow snapshot, and the project's tools through
   `TOOLS.md`.
 - Writes one retrospective in the folder of the project's Working documents section, named by
   `shared/scripts/doc_naming.py`, in the format of
