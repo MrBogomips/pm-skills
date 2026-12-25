@@ -332,6 +332,92 @@ class CriticalPath(unittest.TestCase):
         self.assertEqual((v.baseline_end, v.end, v.end_variance), (date(2026, 3, 24), date(2026, 3, 26), 2))
 
 
+class CriticalPathEdges(unittest.TestCase):
+    """Work done, work in progress and milestones around the status date and days off."""
+
+    def test_done_work_without_dates_ends_by_the_status_date(self):
+        s = schedule_of(["A-001 | Dig | 10 |  |  |  | 100", "A-002 | Pour | 3 | A-001 |  |  | 0",
+                         "A-003 | Wire | 4 | A-001 |  |  | 50"], status=date(2026, 3, 4))
+        self.assertEqual(s.timing("A-001").early_finish, date(2026, 3, 4))
+        self.assertEqual(s.timing("A-002").early_start, date(2026, 3, 5))
+        self.assertLessEqual(s.timing("A-003").early_start, date(2026, 3, 4))
+        self.assertEqual(s.timing("A-003").early_finish, date(2026, 3, 6))
+        self.assertEqual(s.assumed, ("A-001", "A-003"))
+
+    def test_started_work_is_not_held_by_a_start_to_start_successor(self):
+        s = schedule_of(["A-001 | Dig | 10 |  | 2026-03-02 |  | 50", "A-002 | Pour | 20 | A-001 SS+2 |  |  | 0"])
+        self.assertEqual(s.timing("A-001").total_float, 12)
+        self.assertEqual(s.paths, (("A-002",),))
+
+    def test_done_work_keeps_its_actual_dates(self):
+        s = schedule_of(["A-001 | Cutover | 2 |  | 2026-03-07 | 2026-03-08 | 100",
+                         "A-002 | Kick-off | 0 |  |  | 2026-02-20 | 100", "A-003 | Test | 2 | A-001 |  |  | 0"])
+        t = s.timing("A-001")
+        self.assertEqual((t.early_start, t.early_finish), (date(2026, 3, 7), date(2026, 3, 8)))
+        t = s.timing("A-002")
+        self.assertEqual((t.early_start, t.early_finish), (date(2026, 2, 20), date(2026, 2, 20)))
+        self.assertEqual(s.timing("A-003").early_start, date(2026, 3, 9))
+
+    def test_milestone_not_reached_by_the_status_date(self):
+        s = schedule_of(["A-001 | Gate | 0 |  |  | 2026-03-06 | 0"], status=date(2026, 3, 6))
+        self.assertEqual(s.timing("A-001").early_finish, date(2026, 3, 9))
+        self.assertEqual([t.id for t in s.missed], ["A-001"])
+        self.assertEqual(s.timing("A-001").total_float, -1)
+
+    def test_milestone_not_reached_costs_its_successors_no_day(self):
+        s = schedule_of(["A-001 | Build | 5 |  | 2026-03-02 | 2026-03-06 | 100", "A-002 | Gate | 0 | A-001 |  |  | 0",
+                         "A-003 | Test | 5 | A-002 |  |  | 0"], status=date(2026, 3, 6))
+        self.assertEqual((s.timing("A-002").early_start, s.timing("A-002").late_finish), (date(2026, 3, 9),) * 2)
+        self.assertEqual(s.timing("A-003").early_start, date(2026, 3, 9))
+        self.assertEqual(s.finish, date(2026, 3, 13))
+        self.assertEqual(s.paths, (("A-002", "A-003"),))
+
+    def test_status_before_the_start_does_not_move_the_first_milestone(self):
+        s = schedule_of(NETWORK, status=date(2026, 2, 27))
+        self.assertEqual(s.timing("A-002").early_start, MONDAY)
+        self.assertEqual(s.finish, date(2026, 3, 26))
+
+    def test_open_work_has_a_critical_path_when_done_work_ends_last(self):
+        s = schedule_of(["A-001 | Dig | 15 |  | 2026-03-02 | 2026-03-20 | 100", "A-002 | Pour | 5 |  |  |  | 0"])
+        self.assertEqual(s.timing("A-002").total_float, 0)
+        self.assertEqual(s.paths, (("A-002",),))
+
+    def test_milestone_constrained_to_a_day_off(self):
+        s = schedule_of(["A-001 | Build | 2 |  |  |  | 0", "A-002 | Go-live | 0 | A-001 | 2026-03-07 | 2026-03-07 | 0",
+                         "A-003 | Support | 5 | A-002 |  |  | 0"])
+        t = s.timing("A-002")
+        self.assertEqual((t.early_start, t.early_finish, t.late_finish, t.total_float), (date(2026, 3, 7),) * 3 + (0,))
+        self.assertEqual(s.missed, ())
+        self.assertEqual(s.timing("A-003").early_start, date(2026, 3, 9))
+        self.assertEqual(s.finish, date(2026, 3, 13))
+
+    def test_weekend_milestone_around_the_status_date(self):
+        def gate(dates: str, status: date) -> tuple:
+            s = schedule_of([f"A-001 | Go-live | 0 |  | {dates} | 0"], status=status)
+            t = s.timing("A-001")
+            return t.early_finish, t.total_float, [m.id for m in s.missed]
+        saturday, monday = date(2026, 3, 7), date(2026, 3, 9)
+        both, deadline = "2026-03-07 | 2026-03-07", " | 2026-03-07"
+        self.assertEqual(gate(both, date(2026, 3, 6)), (saturday, 0, []))
+        self.assertEqual(gate(both, date(2026, 3, 8)), (monday, -1, ["A-001"]))
+        self.assertEqual(gate(deadline, date(2026, 3, 6)), (saturday, 0, []))
+        self.assertEqual(gate(deadline, date(2026, 3, 8)), (monday, -1, ["A-001"]))
+
+    def test_report_escapes_a_pipe_in_a_name(self):
+        s = schedule_of([r"A-001 | Build a \| b | 2 |  |  |  | 0"])
+        self.assertIn(r"| Build a \| b |", cpm.report(s, cpm.WorkCalendar(MON_FRI, frozenset()), "x", None, None))
+
+    def test_start_variance_from_a_day_off(self):
+        baseline = ("\n## Baseline B-01 Plan\n\n- Approved: 2026-02-27\n- Approved by: sponsor\n\n"
+                    "| ID | Activity | Start | Finish |\n|---|---|---|---|\n"
+                    "| A-001 | Dig | 2026-02-28 | 2026-03-03 |\n")
+        register, errors = sr.parse(plan(["A-001 | Dig | 2 |  |  |  | 0"], baseline))
+        self.assertEqual(errors, [])
+        cal = cpm.WorkCalendar(MON_FRI, frozenset())
+        row = cpm.variance(cpm.cpm(register.activities, cal, MONDAY), register.baselines[0], cal).rows[0]
+        self.assertEqual((row.start_variance, row.finish_variance), (0, 0))
+
+
 class ScheduleCli(unittest.TestCase):
     def files(self, tmp: str) -> tuple[str, str]:
         path = Path(tmp) / "SCHEDULE.md"
@@ -466,6 +552,13 @@ class BudgetRegister(ErrorAssertions):
                          "run /pm-skills:budget-tracker to create it.")
         self.assertEqual(summary_of(br, "BUDGET.md", replaced(BUDGET, "| labor |", "| people |")),
                          "Budget register `BUDGET.md` has 1 validation error: run /pm-skills:budget-tracker to fix them.")
+
+    def test_order_of_the_changes_of_a_day_does_not_matter(self):
+        last = "| 2026-11-04 | B-001 | +8100.00 | CR-002 |"
+        text = replaced(BUDGET, last, "| 2026-11-04 | B-003 | -5000.00 | CR-002 |\n| 2026-11-04 | B-003 | +2000.00 | CR-002 |")
+        self.assertEqual(br.validate(text), [])
+        errors = br.validate(replaced(text, "+2000.00", "+1000.00"))
+        self.assertEqual(len([e for e in errors if "below zero (-400.00)" in e]), 1, errors)
 
 
 class EarnedValue(unittest.TestCase):

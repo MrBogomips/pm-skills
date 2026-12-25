@@ -5,6 +5,7 @@ other register in the Registers section of PROJECT.md.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -107,6 +108,14 @@ def matching(project_dir: Path, edited: Path) -> Optional[Declared]:
     """The declared register that the edited file is, if any."""
     target = edited.resolve()
     for register in declared(project_dir):
-        if register.path.resolve() == target:
+        if register.path.resolve() == target or _same_file(register.path, edited):
             return register
     return None
+
+
+def _same_file(a: Path, b: Path) -> bool:
+    """The same file under two names, as with another letter case on macOS."""
+    try:
+        return os.path.samefile(a, b)
+    except OSError:
+        return False

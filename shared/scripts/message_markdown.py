@@ -13,15 +13,19 @@ from dataclasses import dataclass
 from typing import List, Optional, Tuple, Union
 
 ALLOWED_SCHEMES = ("http", "https", "mailto")
+MAX_ITEM_DIGITS = 3
 
 SCHEME_RE = re.compile(r"^([A-Za-z][A-Za-z0-9+.\-]*):")
 HEADING_RE = re.compile(r"^(#{1,2}) +(\S.*)$")
 BULLET_RE = re.compile(r"^- +(\S.*)$")
-NUMBERED_RE = re.compile(r"^[0-9]+\. +(\S.*)$")
+NUMBERED_RE = re.compile(r"^([0-9]+)\. +(\S.*)$")
 SEPARATOR_RE = re.compile(r"^\|(\s*:?-+:?\s*\|)+\s*$")
-LINK_RE = re.compile(r"(?<!!)\[([^\[\]]+)\]\(((?:[^()\s]|\([^()\s]*\))*)\)")
-BOLD_RE = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*")
-ITALIC_RE = re.compile(r"\*(?=\S)([^*]+?)(?<=\S)\*")
+# A link text may hold one level of brackets, as in `[ACME-1 · [UI] Fix](url)`.
+LINK_RE = re.compile(r"(?<!!)\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(((?:[^()\s]|\([^()\s]*\))*)\)")
+# Emphasis takes a link whole or not at all: an asterisk never pairs with one inside a URL.
+_LINK = LINK_RE.pattern.replace("((?:", "(?:(?:")
+BOLD_RE = re.compile(r"\*\*(?=\S)((?:%s|(?!%s).)+?)(?<=\S)\*\*(?!\*(?!\*))" % (_LINK, _LINK))
+ITALIC_RE = re.compile(r"\*(?=\S)((?:%s|(?!%s)[^*])+?)(?<=\S)\*" % (_LINK, _LINK))
 INLINE_RE = re.compile("|".join("(?P<%s>%s)" % (n, r.pattern) for n, r in
                                 (("link", LINK_RE), ("bold", BOLD_RE), ("italic", ITALIC_RE))))
 # Inside a link text only emphasis is allowed, not another link.
@@ -63,6 +67,7 @@ class Paragraph:
 class ListBlock:
     ordered: bool
     items: Tuple[Spans, ...]
+    start: int = 1
 
 
 @dataclass(frozen=True)
@@ -140,7 +145,8 @@ def _is_table_start(lines: List[str], index: int) -> bool:
 
 
 def _list(lines: List[str], start: int) -> Tuple[ListBlock, int]:
-    ordered = NUMBERED_RE.match(lines[start]) is not None
+    first = NUMBERED_RE.match(lines[start])
+    ordered = first is not None
     pattern = NUMBERED_RE if ordered else BULLET_RE
     items = []
     index = start
@@ -148,15 +154,17 @@ def _list(lines: List[str], start: int) -> Tuple[ListBlock, int]:
         match = pattern.match(lines[index].rstrip())
         if match is None:
             break
-        items.append(inline(match.group(1), index + 1))
+        items.append(inline(match.group(match.lastindex), index + 1))
         index += 1
-    return ListBlock(ordered, tuple(items)), index
+    return ListBlock(ordered, tuple(items), int(first.group(1)) if first else 1), index
 
 
 def _starts_block(lines: List[str], index: int) -> bool:
+    """Whether the line ends the paragraph before it. A long number is not a list item: the line starts with a year."""
     line = lines[index].rstrip()
-    return bool(HEADING_RE.match(line) or BULLET_RE.match(line) or NUMBERED_RE.match(line)
-                or _is_table_start(lines, index))
+    numbered = NUMBERED_RE.match(line)
+    return bool(HEADING_RE.match(line) or BULLET_RE.match(line) or _is_table_start(lines, index)
+                or (numbered and len(numbered.group(1)) <= MAX_ITEM_DIGITS))
 
 
 def _paragraph(lines: List[str], start: int) -> Tuple[Paragraph, int]:

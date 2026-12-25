@@ -12,21 +12,44 @@ from typing import Callable, Optional
 
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 SEPARATOR_CELL_RE = re.compile(r"^:?-+:?$")
-EMAIL_RE = re.compile(r"\S+@\S+\.\S+")
+EMAIL_RE = re.compile(r"[^\s@]+@[^\s@]+\.[^\W\d_]{2,}")
+# A package at a version (react@18.2.0) and a git remote (git@host:path) are not addresses.
+NOT_EMAIL_RE = re.compile(r"@v?\d+(?:\.\d+)+(?:[-+][\w.-]+)?(?!\w|\.[A-Za-z])|\bgit@[\w.-]+:\S+")
 PHONE_RE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
-DATES_AND_RANGES_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{4}\s*[-–]\s*\d{4}\b")
-NOT_PHONE_RE = re.compile(r"`[^`]*`|\b\d+\.\d+\.\d+\b|\b[A-Z]+-\d{3,}\b")
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
+# What looks like a phone number and is not one. A replaced match leaves a mark that no phone number crosses.
+CODE_RE = re.compile(r"`([^`]*)`")
+CURRENCY = r"(?:\b(?:EUR|USD|GBP|CHF|JPY|CNY|INR|CAD|AUD|NZD|SEK|NOK|DKK|PLN|CZK|HUF|RON|BRL|MXN|ZAR|TRY)\b|[€$£])"
+THOUSANDS = r"\d{1,3}(?:[ .]\d{3})+"
+ROUND = r"(?:[1-9]\d?(?:[ .]\d{3})*[ .]000|[1-9]\d\d(?:[ .]000)+)"  # 1 250 000 or 250 000 000, not 800 123 000
+NO_COUNTRY = r"(?<![\d+.])(?<!\+\d )(?<!\+\d\d )(?<!\+\d\d\d )"  # not the rest of a number such as +44 20.7946.0958
+NO_PREFIX = NO_COUNTRY + r"(?<!\d )"  # nor, for groups separated by spaces, the rest of a longer run
+DOTTED_THOUSANDS = r"\d{1,3}(?:\.\d{3})+"
+DOTTED_PHONE = r"(?:0\d(?:\.?\d){7}|\d{3}\.\d{3}\.\d{3,4}(?![\d.]*\d))"
+DATE_IN_TEXT_RE = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}\b|(?<![\d+.-])(?:0?[1-9]|[12]\d|3[01])[-.](?:0?[1-9]|1[0-2])[-.](?:19|20)\d\d\b"
+    r"|\b(?:19|20)\d\d\s*[-–]\s*(?:19|20)\d\d\b")  # and ranges of years
+# `+` and nine digits or more, close together: a phone number however it is grouped, with short groups in parentheses.
+INTERNATIONAL_RE = re.compile(r"(?<!\w)\+(?=(?:[\s().-]{0,2}\d){9})(?:\d{1,3}\)\s?)?\d(?:[\s.-]{0,2}\d|\s?\(\d{1,4}\)\s?){6,}")
+NOT_PHONE_RE = re.compile("|".join((
+    r"\b[A-Z]+-\d{3,}\b",  # IDs
+    rf"{CURRENCY} ?{THOUSANDS}\b|{NO_PREFIX}{THOUSANDS} ?{CURRENCY}|{NO_COUNTRY}{DOTTED_THOUSANDS} ?{CURRENCY}|(?<!\w)\+{THOUSANDS} ?{CURRENCY}|{NO_PREFIX}{ROUND}\b(?![ .]\d)",  # amounts
+    rf"{NO_COUNTRY}(?!{DOTTED_PHONE})\d+(?:\.\d+){{2,}}\b",  # versions, outline numbers, IP addresses
+    r"\+\d+(?:\.\d+)+\b",  # signed amounts and version suffixes, too short for a phone number
+    rf"\b\d{{4,}}\s*[-–]\s*\d{{4,}} ?{CURRENCY}|\b\d{{4}}\s*[-–]\s*\d{{4}}\b",  # ranges of amounts and of years
+)))
+MARK = " ~ "
+FENCE_RE = re.compile(r"^\s*(`{3,}(?=[^`]*$)|~{3,})(.*)$")
+UNESCAPED_PIPE_RE = re.compile(r"(?<!\\)\|")
 ENTRY_RE = re.compile(r"^-\s+([A-Za-z][A-Za-z ]*?):\s*(.*)$")
 PATH_RE = re.compile(r"^`([^`]+)`")
 WHOLE_NUMBER_RE = re.compile(r"[0-9]{1,15}")
-
 
 
 def count_of(count: int, singular: str, plural: Optional[str] = None) -> str:
     """`count` followed by the noun in the right number: "1 validation error", "2 validation errors"."""
     noun = singular if count == 1 else (plural or f"{singular}s")
     return f"{count} {noun}"
+
 
 @dataclass(frozen=True)
 class Row:
@@ -42,9 +65,27 @@ class Entry:
 
 
 def cells(line: str) -> list[str]:
-    """The cells of a Markdown table row, stripped."""
-    parts = line.strip().split("|")
-    return [p.strip() for p in parts[1:-1]] if line.strip().endswith("|") else [p.strip() for p in parts[1:]]
+    """The cells of a Markdown table row, stripped; `\\|` is a pipe inside a cell."""
+    parts = UNESCAPED_PIPE_RE.split(line.strip())
+    inner = parts[1:-1] if not parts[-1] else parts[1:]
+    return [p.strip().replace("\\|", "|") for p in inner]
+
+
+class Fence:
+    """Follows the fenced code blocks of a text: a block closes on a line with only its own marker, at least as long."""
+
+    def __init__(self) -> None:
+        self.marker = ""
+
+    def feed(self, line: str) -> bool:
+        """Whether the line belongs to a fenced block, its two fences included."""
+        match = FENCE_RE.match(line)
+        if not self.marker:
+            self.marker = match.group(1) if match else ""
+            return match is not None
+        if match and match.group(1).startswith(self.marker) and not match.group(2).strip():
+            self.marker = ""
+        return True
 
 
 def is_separator(values: list[str], width: int) -> bool:
@@ -93,11 +134,22 @@ def backtick_path(value: str) -> Optional[str]:
     return match.group(1) if match else None
 
 
+def _has_phone(value: str) -> bool:
+    def code(match: "re.Match[str]") -> str:
+        """Code is not a phone number, unless it is written as one: digits and separators after `+`, `(` or `0`."""
+        text = match.group(1).strip()
+        phone = text[:1] in ("+", "(", "0") and not text.isdigit() and not set(text) - set("+() .-0123456789")
+        return f"{MARK}{text}{MARK}" if phone else MARK
+
+    text = DATE_IN_TEXT_RE.sub(MARK, CODE_RE.sub(code, value))
+    return bool(INTERNATIONAL_RE.search(text) or PHONE_RE.search(NOT_PHONE_RE.sub(MARK, text)))
+
+
 def check_contacts(line: int, column: str, value: str, errors: list[str], phone: bool = True) -> None:
     """Reject email addresses and phone numbers: contacts do not belong in project registers."""
-    if EMAIL_RE.search(value):
+    if EMAIL_RE.search(NOT_EMAIL_RE.sub(" ", value)):
         errors.append(f"line {line}: {column} contains an email address: contacts do not belong here")
-    elif phone and PHONE_RE.search(DATES_AND_RANGES_RE.sub(" ", NOT_PHONE_RE.sub(" ", value))):
+    elif phone and _has_phone(value):
         errors.append(f"line {line}: {column} contains a phone number: contacts do not belong here")
 
 

@@ -101,6 +101,7 @@ def _heading(line: str, number: int, errors: list[str]) -> Optional[Action]:
     if not match:
         errors.append(f"line {number}: an action heading is '## AC-NNN <title>' (at least three digits)")
         return None
+    md.check_contacts(number, "The heading", match.group(2), errors)
     return Action(match.group(1), match.group(2).strip(), number)
 
 

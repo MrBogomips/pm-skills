@@ -282,6 +282,7 @@ class _Scanner:
         if line == ACTIVITIES and not self._in_sections():
             self.in_activities = self.activities_seen = True
         elif match:
+            md.check_contacts(number, "The heading", match.group(2), self.errors)
             self.baselines.append(_BaselineDraft(match.group(1), match.group(2).strip(), number))
         else:
             self.errors.append(f"line {number}: unexpected section '{line}': the sections are '{ACTIVITIES}' "

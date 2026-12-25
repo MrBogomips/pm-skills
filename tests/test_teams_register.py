@@ -151,6 +151,16 @@ class Rejections(unittest.TestCase):
     def test_rejects_bad_last_reconciled(self):
         self.assertError(edited("Last reconciled: 2026-11-20", "Last reconciled: yesterday"), 3, "date")
 
+    def test_accepts_managed_github_login(self):
+        self.assertEqual(tr.validate(FIXTURE.replace("| bok |", "| bok_acme |")), [])
+
+    def test_rejects_sections_without_tables(self):
+        errors = tr.validate("# Team\n\n## Active team\n\n## History\n")
+        self.assertEqual(len([e for e in errors if "has no table" in e]), 2, errors)
+
+    def test_escaped_pipe_and_package_version(self):
+        self.assertEqual(tr.validate(FIXTURE.replace("| web, ux |", r"| web \| react@18.2.0, ux |")), [])
+
 
 GIT_FIXTURE = FIXTURE.replace(
     "| Slug | Name | Organization | GitHub | Jira | Roles | Areas |\n|---|---|---|---|---|---|---|",

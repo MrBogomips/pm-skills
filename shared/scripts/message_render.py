@@ -41,6 +41,18 @@ def _esc(text: str) -> str:
 
 def _inline_html(spans: Spans) -> str:
     out = []
+    for href, run in groupby(spans, key=lambda sp: sp.href):
+        parts = tuple(run)
+        if href is None or len(parts) == 1:
+            out.append(_spans_html(parts))
+        else:  # one link with emphasis on a part of its text
+            text = _spans_html(tuple(replace(sp, href=None) for sp in parts))
+            out.append('<a href="%s">%s</a>' % (_esc(href), text))
+    return "".join(out)
+
+
+def _spans_html(spans: Spans) -> str:
+    out = []
     for span in spans:
         piece = _esc(span.text)
         if span.href is not None:
@@ -71,7 +83,8 @@ def _block_html(block: Block) -> str:
     if isinstance(block, ListBlock):
         tag = "ol" if block.ordered else "ul"
         items = "".join('<li style="%s">%s</li>' % (FONT, _inline_html(i)) for i in block.items)
-        return '<%s style="%s">%s</%s>' % (tag, LIST_STYLE, items, tag)
+        start = ' start="%d"' % block.start if block.start != 1 else ""
+        return '<%s%s style="%s">%s</%s>' % (tag, start, LIST_STYLE, items, tag)
     return _table_html(block)
 
 
@@ -90,6 +103,19 @@ def _unbold(spans: Spans) -> Spans:
     return tuple(replace(sp, bold=False) for sp in spans)
 
 
+def _whole_links(spans: Spans) -> Spans:
+    """One span per link, so that its URL is written once; emphasis stays when it covers the whole link."""
+    out = []
+    for href, run in groupby(spans, key=lambda sp: sp.href):
+        parts = tuple(run)
+        if href is None:
+            out.extend(parts)
+        else:
+            out.append(replace(parts[0], text="".join(sp.text for sp in parts), bold=all(sp.bold for sp in parts),
+                               italic=all(sp.italic for sp in parts)))
+    return tuple(out)
+
+
 def _slack_span(span) -> str:
     piece = _slack_escape(span.text)
     if span.href is not None:
@@ -100,7 +126,7 @@ def _slack_span(span) -> str:
 def _inline_slack(spans: Spans) -> str:
     """Wrap each run of bold spans once in `*…*` and each run of italic spans inside it once in `_…_`."""
     out = []
-    for bold, bold_run in groupby(spans, key=lambda sp: sp.bold):
+    for bold, bold_run in groupby(_whole_links(spans), key=lambda sp: sp.bold):
         inner = []
         for italic, italic_run in groupby(bold_run, key=lambda sp: sp.italic):
             text = "".join(_slack_span(sp) for sp in italic_run)
@@ -112,7 +138,7 @@ def _inline_slack(spans: Spans) -> str:
 
 def _inline_plain(spans: Spans) -> str:
     out = []
-    for span in spans:
+    for span in _whole_links(spans):
         if span.href is not None and span.href != span.text:
             out.append("%s (%s)" % (span.text, span.href))
         elif span.href is not None:
@@ -150,7 +176,7 @@ def _text_block(block: Block, inline: Callable[[Spans], str], bullet: str, bold:
         return inline(block.spans)
     if isinstance(block, ListBlock):
         return "\n".join(("%d. %s" % (n, inline(i))) if block.ordered else "%s %s" % (bullet, inline(i))
-                         for n, i in enumerate(block.items, 1))
+                         for n, i in enumerate(block.items, block.start))
     return "\n".join(_table_lines(block, inline, bullet, (lambda h: inline(_unbold(h))) if bold else inline))
 
 

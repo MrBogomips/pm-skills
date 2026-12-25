@@ -92,6 +92,46 @@ class ParseTest(unittest.TestCase):
         self.assertIsInstance(blocks[2], mm.Paragraph)
 
 
+class RobustMarkup(unittest.TestCase):
+    """Text that looks like markup keeps its words, numbers and links in every rendering."""
+
+    def plain(self, text: str) -> str:
+        return mr.render_plain(mm.parse(text)).rstrip("\n")
+
+    def test_a_year_at_the_start_of_a_line_is_not_a_list(self):
+        self.assertEqual(self.plain("The go-live is on 5 December\n2026. Please confirm."),
+                         "The go-live is on 5 December 2026. Please confirm.")
+
+    def test_lists_keep_their_numbers(self):
+        self.assertEqual(self.plain("1. a\n\n2. b\n\n3. c"), "1. a\n\n2. b\n\n3. c")
+        self.assertEqual(self.plain("3. c\n4. d"), "3. c\n4. d")
+        self.assertEqual(self.plain("1. a\n   more\n2. b"), "1. a\n\nmore\n\n2. b")
+        self.assertEqual(self.plain("1. First\ngoes on\n2. Second\n3. Third"), "1. First\n\ngoes on\n\n2. Second\n3. Third")
+        self.assertEqual(self.plain("Do this:\n2. A\n3. B"), "Do this:\n\n2. A\n3. B")
+        self.assertIn('<ol start="3" ', mr.render_html(mm.parse("3. c\n4. d")))
+        self.assertNotIn("start=", mr.render_html(mm.parse("1. c")))
+
+    def test_bold_ending_with_italic(self):
+        self.assertEqual(self.plain("**Review *by Friday***"), "Review by Friday")
+        self.assertEqual(mm.parse("***x***")[0].spans, (mm.Span("x", bold=True, italic=True),))
+
+    def test_brackets_in_a_link_text(self):
+        span = mm.parse("[ACME-1 · [UI] Fix](https://example.com/1)")[0].spans
+        self.assertEqual(span, (mm.Span("ACME-1 · [UI] Fix", href="https://example.com/1"),))
+        self.assertEqual(self.plain("[a] [b](https://example.com)"), "[a] b (https://example.com)")
+
+    def test_an_asterisk_never_reaches_into_a_link(self):
+        for mark in ("*", "**"):
+            text = "2%s3 [x](https://e.com/a%sb)" % (mark, mark)
+            self.assertEqual(self.plain(text), "2%s3 x (https://e.com/a%sb)" % (mark, mark))
+
+    def test_a_link_with_emphasis_inside_is_one_link(self):
+        blocks = mm.parse("[**A** b](https://e.com)")
+        self.assertEqual(mr.render_plain(blocks), "A b (https://e.com)\n")
+        self.assertEqual(mr.render_slack(blocks), "<https://e.com|A b>\n")
+        self.assertIn('<a href="https://e.com"><b>A</b> b</a>', mr.render_html(blocks))
+
+
 SAMPLE = ("## Requests\n\n| Who | What | By | References |\n|---|---|---|---|\n"
           "| **Ada L.** | **Review the go-live runbook**; *done when the PR is approved* | **2026-11-30** | [PR 42 · Go-live runbook](https://example.com/acme/pull/42) |\n\n"
           "R&D says a < b.\n\n1. Dry run: **2026-12-09**\n")

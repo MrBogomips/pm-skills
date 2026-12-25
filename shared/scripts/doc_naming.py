@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import unicodedata
 from datetime import date
 from pathlib import Path
 from typing import Optional
@@ -55,8 +56,11 @@ def type_code(doc_type: str, overrides: dict[str, str]) -> str:
 def _slugify(slug: Optional[str]) -> str:
     if not slug:
         return ""
-    clean = re.sub(r"[^a-z0-9]+", "-", slug.lower()).strip("-")
-    return f"-{clean}" if clean else ""
+    plain = "".join(c for c in unicodedata.normalize("NFKD", slug.casefold()) if not unicodedata.combining(c))
+    clean = re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+    if not clean:
+        raise NamingError(f"the slug '{slug}' has no Latin letter or digit: give one that has")
+    return f"-{clean}"
 
 
 def _with_version(stem: str, version: Optional[str], on: bool) -> str:

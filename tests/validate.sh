@@ -26,27 +26,32 @@ ERRORS=0
 error() { echo "ERROR: $*"; ERRORS=$((ERRORS + 1)); }
 fatal() { echo "ERROR: $*"; exit 1; }
 
-# Prints a top-level scalar from a Markdown file's frontmatter; folded/literal blocks are joined.
+# Prints a top-level scalar from a Markdown file's frontmatter; the lines of a block or of a value that goes on over
+# several lines are joined.
 frontmatter_value() {
     local key="$1" file="$2"
     awk -v key="$key" -v q="'" '
         NR == 1 { if ($0 != "---") exit; next }
         /^---[ \t]*$/ { exit }
-        block && /^[ \t]/ { line = $0; sub(/^[ \t]+/, "", line); out = out (out == "" ? "" : " ") line; next }
-        block { exit }
+        on && /^[ \t]*$/ { next }
+        on && /^[ \t]/ { sub(/^[ \t]+/, ""); sub(/[ \t]+$/, ""); out = out (out == "" ? "" : " ") $0; next }
+        on { exit }
         index($0, key ":") == 1 {
-            v = substr($0, length(key) + 2); sub(/^[ \t]+/, "", v); sub(/[ \t]+$/, "", v)
-            if (v ~ /^[>|][-+]?$/) { block = 1; next }
-            gsub("^[\"" q "]|[\"" q "]$", "", v); print v; exit
+            on = 1
+            out = substr($0, length(key) + 2); sub(/^[ \t]+/, "", out); sub(/[ \t]+$/, "", out)
+            if (out ~ /^[>|][-+]?$/) { block = 1; out = "" }
         }
-        END { if (block) print out }
+        END { if (on) { if (!block) gsub("^[\"" q "]|[\"" q "]$", "", out); print out } }
     ' "$file"
 }
+
+frontmatter_closed() { awk 'NR > 1 && /^---[ \t]*$/ { found = 1; exit } END { exit !found }' "$1"; }
 
 # check_component <file> <rel> <expected-name> <label>: frontmatter name and description.
 check_component() {
     local file="$1" rel="$2" expected="$3" name description
     if [[ "$(head -1 "$file")" != "---" ]]; then error "$rel: no YAML frontmatter"; return; fi
+    if ! frontmatter_closed "$file"; then error "$rel: frontmatter not closed with ---"; return; fi
     name="$(frontmatter_value name "$file")"
     description="$(frontmatter_value description "$file")"
     if [[ -z "$name" ]]; then
@@ -88,12 +93,15 @@ check_plugin() {
 
 # Every skill ends with an "## Extension points" section: lines "- `<point>`: ..." from the fixed vocabulary, or "None.".
 check_extension_points() {
-    local file="$1" rel="$2" points point names
+    local file="$1" rel="$2" points point names line
     if ! grep -q '^## Extension points[[:space:]]*$' "$file"; then
         error "$rel: no '## Extension points' section"; return
     fi
     points="$(awk '/^## /{ on = ($0 ~ /^## Extension points[ \t]*$/); next } on' "$file")"
-    if printf '%s\n' "$points" | grep -q '^None\.'; then return; fi
+    if grep -q '^None\.' <<< "$points"; then
+        if grep -q '^- ' <<< "$points"; then error "$rel: Extension points says 'None.' and lists points"; fi
+        return
+    fi
     names="$(printf '%s\n' "$points" | sed -n 's/^- `\([^`]*\)`[[:space:]]*:.*/\1/p')"
     if [[ -z "$names" ]]; then
         error "$rel: Extension points lists no point as '- \`<point>\`: ...' and does not say 'None.'"; return
@@ -104,6 +112,9 @@ check_extension_points() {
             error "$rel: unknown extension point '$point' (format, scale, rules, steps, terms)"
         fi
     done <<< "$names"
+    while IFS= read -r line; do
+        if [[ -n "$line" ]]; then error "$rel: malformed extension point '$line' (- \`<point>\`: ...)"; fi
+    done <<< "$(printf '%s\n' "$points" | grep '^- ' | grep -v '^- `[^`]*`[[:space:]]*:' || true)"
 }
 
 check_skills() {
@@ -134,12 +145,17 @@ check_agents() {
 }
 
 check_hooks() {
-    local f="$ROOT/hooks/hooks.json"
+    local f="$ROOT/hooks/hooks.json" script
     [[ -f "$f" ]] || return 0
     if ! jq empty "$f" 2>/dev/null; then error "hooks/hooks.json: not valid JSON"; return; fi
+    if ! jq -e '.hooks | type == "object"' "$f" >/dev/null 2>&1; then error "hooks/hooks.json: no hooks object"; return; fi
     if jq -e '.hooks | has("UserPromptSubmit")' "$f" >/dev/null 2>&1; then
         error "hooks/hooks.json: no UserPromptSubmit hook, it would run on every prompt"
     fi
+    while IFS= read -r script; do
+        if [[ -n "$script" && ! -f "$ROOT/$script" ]]; then error "hooks/hooks.json: no such script $script"; fi
+    done <<< "$(jq -r '.. | objects | .command // empty | strings' "$f" \
+        | grep -oE 'CLAUDE_PLUGIN_ROOT\}?"?/[A-Za-z0-9_./-]+' | sed 's|^[^/]*/||' | grep -E '\.(py|sh)$' || true)"
 }
 
 # Each shared/glossary/<language>.md: tables headed "| English | <Language> | Note |", rows of three cells with the
@@ -179,7 +195,7 @@ check_keepers() {
         keeper="$(sed -n 's/^Kept by: `\([a-z0-9-]*\)`.*/\1/p' "$f" | head -1)"
         [[ -n "$keeper" ]] || continue
         if [[ ! -d "$ROOT/skills/$keeper" ]]; then error "$rel: keeper '$keeper' is not a skill of the plugin"; fi
-        script="$(grep -oE 'shared/scripts/[a-z_]+_register\.py' "$f" | head -1 | sed 's|.*/||')"
+        script="$(grep -oE 'shared/scripts/[a-z_]+_register\.py' "$f" | head -1 | sed 's|.*/||' || true)"
         if [[ -z "$script" || "$script" == "project_register.py" ]]; then continue; fi
         for s in "$ROOT"/skills/*/SKILL.md; do
             [[ -f "$s" ]] || continue
@@ -200,6 +216,7 @@ check_user_guide() {
         [[ -n "$f" ]] || continue
         rel="${f#"$ROOT"/}"
         if [[ "$(head -1 "$f")" != "---" ]]; then error "$rel: no frontmatter (title, area, type)"; continue; fi
+        if ! frontmatter_closed "$f"; then error "$rel: frontmatter not closed with ---"; continue; fi
         title="$(frontmatter_value title "$f")"; area="$(frontmatter_value area "$f")"; type="$(frontmatter_value type "$f")"
         area="${area%%#*}"; area="${area%"${area##*[! ]}"}"; type="${type%%#*}"; type="${type%"${type##*[! ]}"}"
         if [[ -z "$title" ]]; then error "$rel: frontmatter title missing"; fi
@@ -218,13 +235,17 @@ check_user_guide() {
 
 # Client names must never reach the public repository; the list itself lives outside it.
 check_forbidden_terms() {
-    local terms="${PM_SKILLS_FORBIDDEN_TERMS:-}" term hits
+    local terms="${PM_SKILLS_FORBIDDEN_TERMS:-}" term hits paths
     if [[ -z "$terms" ]]; then
         echo "WARN: PM_SKILLS_FORBIDDEN_TERMS is not set: forbidden-term check skipped"
         return 0
     fi
     [[ -f "$terms" ]] || fatal "PM_SKILLS_FORBIDDEN_TERMS: no such file $terms"
+    paths="$(cd "$ROOT" && find . \( -name .git -o -name .superpowers -o -name __pycache__ -o -path ./site/node_modules \
+        -o -path ./site/dist -o -path ./site/.astro \) -prune -o -print)"
     while IFS= read -r term || [[ -n "$term" ]]; do
+        # Surrounding spaces and the carriage return of a CRLF file are not part of a term.
+        term="${term#"${term%%[![:space:]]*}"}"; term="${term%"${term##*[![:space:]]}"}"
         if [[ -z "$term" || "$term" == \#* ]]; then continue; fi
         # site/node_modules, site/dist and site/.astro hold the documentation site's installed packages
         # and build output, not files of the repository.
@@ -233,6 +254,9 @@ check_forbidden_terms() {
         while IFS= read -r line; do
             if [[ -n "$line" ]]; then error "FORBIDDEN TERM '$term' in ${line#./}"; fi
         done <<< "$hits"
+        while IFS= read -r line; do
+            if [[ -n "$line" ]]; then error "FORBIDDEN TERM '$term' in the path ${line#./}"; fi
+        done <<< "$(printf '%s\n' "$paths" | grep -iF -- "$term" || true)"
     done < "$terms"
 }
 

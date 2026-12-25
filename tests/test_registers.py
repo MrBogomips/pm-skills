@@ -182,6 +182,12 @@ class TailoringRegister(ErrorAssertions):
         self.assertIn("risk-register", points)
         self.assertTrue(set(points["risk-register"]) <= set(tl.POINTS))
 
+    def test_fenced_template_is_rule_text(self):
+        template = "```markdown\n## Client actions\n### Next\n- item\n```\n"
+        self.assertEqual(tl.validate(replaced(TAILORING, "### format\n", "### format\n\n" + template)), [])
+        errors = tl.validate(TAILORING + "```\n## nothing\n")
+        self.assertTrue(any("code block is not closed" in e for e in errors), errors)
+
 
 class RiskRegister(ErrorAssertions):
     def test_fixture_is_valid(self):
@@ -718,6 +724,15 @@ class DocumentNaming(unittest.TestCase):
             (base / "status-report/2026-11-24-status-report-1.0.0.md").write_text("x")
             self.assertEqual(dn.next_name(project, base, "status-report", date(2026, 11, 24), version="1.0.0"),
                              "status-report/2026-11-24-status-report-1.0.0+1.md")
+
+    def test_slug_keeps_accented_letters_as_plain_ones(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for slug, name in (("Attività", "ACME-SAL-001-attivita.md"), ("Comité d'été", "ACME-SAL-001-comite-d-ete.md")):
+                self.assertEqual(dn.next_name(self.project(), Path(tmp), "status-report", date(2026, 11, 24), slug), name)
+
+    def test_slug_with_no_usable_letter_is_an_error(self):
+        with self.assertRaises(dn.NamingError):
+            dn.next_name(self.project(), Path("."), "status-report", date(2026, 11, 24), "Встреча")
 
     def test_unknown_type_code(self):
         with self.assertRaises(dn.NamingError):

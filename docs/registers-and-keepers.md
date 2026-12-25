@@ -101,6 +101,8 @@ Two hooks keep registers valid, quietly:
   or invalid;
 - when Claude edits a declared register, validation errors are reported back at once.
 
+They find the project from any of its folders, up to the root of its git repository, and in its git worktrees.
+
 Both stay silent in a project that declares no project register, except for a one-line reminder when a pre-1.0
 team register is still declared in the instruction file.
 

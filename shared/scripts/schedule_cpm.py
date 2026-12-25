@@ -121,6 +121,7 @@ class Schedule:
     paths: tuple[tuple[str, ...], ...]
     truncated: bool
     missed: tuple[Timing, ...]
+    assumed: tuple[str, ...] = ()  # done or in progress, with a missing date computed from the plan
 
     def timing(self, activity: str) -> Timing:
         return next(t for t in self.timings if t.id == activity)
@@ -154,6 +155,7 @@ class _Pass:
         self.order = topological(activities)
         self.successors = sr.successors(activities)
         self.p = cal.after(start)
+        self.status = status
         self.s = cal.before(status) + 1 if status else None
         self.es: dict[str, int] = {}
         self.ef: dict[str, int] = {}
@@ -195,13 +197,19 @@ class _Pass:
     def _done(self, a: sr.Activity) -> None:
         es = self.start_point(a, a.start) if a.start else None
         ef = (self.start_point(a, a.finish) if a.milestone else self.finish_point(a.finish)) if a.finish else None
-        if es is None and ef is None:
-            es = self._planned_start(a, False)
+        if ef is None:
+            first = 0 if a.milestone else 1  # the least working time between a start and its finish
+            planned = es if es is not None else self._planned_start(a, False)
+            ef = planned + a.duration if self.s is None else min(planned + a.duration, self.s)
+            es = min(planned, ef - first) if es is None else es
+            ef = max(ef, es + first)
         self.es[a.id] = es if es is not None else ef - a.duration
-        self.ef[a.id] = ef if ef is not None else es + a.duration
+        self.ef[a.id] = ef
 
     def _in_progress(self, a: sr.Activity) -> None:
         es = self.start_point(a, a.start) if a.start else self._planned_start(a, False)
+        if self.s is not None and not a.start:
+            es = min(es, self.s - 1)
         if self.s is not None:
             remaining = math.ceil(a.duration * (100 - a.progress) / 100)
             ef = max(es, self.s) + remaining
@@ -216,7 +224,8 @@ class _Pass:
         return self.finish_point(a.finish) if a.finish and a.progress < 100 else None
 
     def backward(self) -> None:
-        end = max(self.ef.values())
+        still_open = [self.ef[a.id] for a in self.order if a.progress < 100]
+        end = max(still_open or self.ef.values())
         for a in reversed(self.order):
             if a.progress == 100:
                 self.lf[a.id], self.tight[a.id] = self.ef[a.id], set()
@@ -237,6 +246,8 @@ class _Pass:
             for link in (l for l in succ.links if l.pred == a.id):
                 if succ.progress == 100 or (succ.progress > 0 and link.kind != "FF"):
                     continue
+                if link.kind == "SS" and a.progress > 0:  # it has started: its finish holds nothing back
+                    continue
                 ls_s = self.lf[s] - (self.ef[s] - self.es[s])
                 if link.kind == "SS":
                     bound = ls_s - link.lag + span
@@ -248,19 +259,47 @@ class _Pass:
         return bounds
 
     def start_date(self, a: sr.Activity, point: int) -> date:
-        return self.cal.day(max(point - 1, self.p)) if a.milestone else self.cal.day(point)
+        return self._milestone_date(a, point) if a.milestone else self.cal.day(point)
 
     def finish_date(self, a: sr.Activity, point: int) -> date:
-        return self.cal.day(max(point - 1, self.p)) if a.milestone else self.cal.day(point - 1)
+        return self._milestone_date(a, point) if a.milestone else self.cal.day(point - 1)
+
+    def _milestone_date(self, a: sr.Activity, point: int) -> date:
+        """The day that ends at the point, with two exceptions for a milestone not reached yet: one fixed on a day off
+        keeps its date, and one still open at the status date falls on the next working day, at its start."""
+        ahead = [d for d in (a.start, a.finish) if d and (self.status is None or d > self.status)]
+        if a.progress == 0 and a.start in ahead and point == self.start_point(a, a.start) \
+                and not self.cal.is_working(a.start):
+            return a.start
+        if self._open_at_status(a, point):
+            return min([self.cal.day(point)] + ahead)
+        return self.cal.day(max(point - 1, self.p))
+
+    def _open_at_status(self, a: sr.Activity, point: int) -> bool:
+        return a.milestone and a.progress == 0 and self.s is not None and point == self.s and self.s > self.p
+
+    def _overdue(self, a: sr.Activity, point: int) -> bool:
+        """A milestone still open at the status date, with its deadline on or before it."""
+        return self._open_at_status(a, point) and a.finish is not None and a.finish <= self.status
+
+    def missed(self, a: sr.Activity) -> bool:
+        deadline = self.deadline(a)
+        return deadline is not None and (self.ef[a.id] > deadline or self._overdue(a, self.ef[a.id]))
 
     def timing(self, a: sr.Activity) -> Timing:
         es, ef, lf = self.es[a.id], self.ef[a.id], self.lf[a.id]
         ls = lf - (ef - es)
         done = a.progress == 100
         total_float = None if done else lf - ef
-        return Timing(a.id, a.name, a.duration, a.progress, es, ef, ls, lf, self.start_date(a, es),
-                      self.finish_date(a, ef), None if a.progress > 0 else self.start_date(a, ls),
-                      None if done else self.finish_date(a, lf), total_float,
+        late_finish = None if done else self.finish_date(a, lf)
+        if self._overdue(a, ef):
+            total_float, late_finish = total_float - 1, a.finish  # its deadline has passed
+        start, finish = self.start_date(a, es), self.finish_date(a, ef)
+        if done:  # actual dates as given, days off included
+            start = a.start or (a.finish if a.milestone and a.finish else start)
+            finish = a.finish or (a.start if a.milestone and a.start else finish)
+        return Timing(a.id, a.name, a.duration, a.progress, es, ef, ls, lf, start, finish, None if a.progress > 0 else self.start_date(a, ls),
+                      late_finish, total_float,
                       total_float is not None and total_float <= 0, a.finish if self.deadline(a) is not None else None)
 
 
@@ -294,9 +333,16 @@ def cpm(activities: tuple[sr.Activity, ...], cal: WorkCalendar, start: date,
     paths, truncated = _paths(run.order, activities, timings, run.tight, run.successors)
     in_file_order = tuple(timings[a.id] for a in activities)
     finish = max(t.early_finish for t in in_file_order)
-    missed = tuple(t for t in in_file_order
-                   if t.deadline and not t.done and t.ef > run.finish_point(t.deadline))
-    return Schedule(start, status, finish, in_file_order, paths, truncated, missed)
+    missed = tuple(timings[a.id] for a in activities if run.missed(a))
+    assumed = tuple(a.id for a in activities if a.progress > 0 and not _dated(a))
+    return Schedule(start, status, finish, in_file_order, paths, truncated, missed, assumed)
+
+
+def _dated(a: sr.Activity) -> bool:
+    """Whether the dates the progress calls for are there: the start of work in progress, both dates of work done."""
+    if a.milestone:
+        return bool(a.start or a.finish)
+    return bool(a.start and (a.finish or a.progress < 100))
 
 
 @dataclass(frozen=True)
@@ -322,11 +368,18 @@ class Variance:
     end_variance: int
 
 
+def _start_variance(t: Timing, planned: date, cal: WorkCalendar) -> int:
+    """Between the first working days on or after the two dates: a start on a day off is work from the next one."""
+    if t.duration == 0:
+        return cal.between(planned, t.early_start)
+    return cal.after(t.early_start) - cal.after(planned)
+
+
 def variance(schedule: Schedule, baseline: sr.Baseline, cal: WorkCalendar) -> Variance:
     """Start and finish variance in working days against a baseline: positive when later."""
     planned = {r.id: r for r in baseline.rows}
     rows = tuple(VarianceRow(t.id, t.name, planned[t.id].start, t.early_start,
-                             cal.between(planned[t.id].start, t.early_start), planned[t.id].finish, t.early_finish,
+                             _start_variance(t, planned[t.id].start, cal), planned[t.id].finish, t.early_finish,
                              cal.between(planned[t.id].finish, t.early_finish))
                  for t in schedule.timings if t.id in planned)
     current = {t.id for t in schedule.timings}
@@ -355,10 +408,14 @@ def _signed(value: int) -> str:
     return f"+{value}" if value > 0 else str(value)
 
 
+def _cell(value: str) -> str:
+    return value.replace("|", "\\|")
+
+
 def _row(t: Timing) -> str:
     late = (t.late_start or "-", t.late_finish, _signed(t.total_float)) if not t.done else ("-", "-", "done")
     mark = " (critical)" if t.critical else ""
-    return (f"| {t.id} | {t.name} | {t.duration} | {t.progress}% | {t.early_start} | {t.early_finish} | "
+    return (f"| {t.id} | {_cell(t.name)} | {t.duration} | {t.progress}% | {t.early_start} | {t.early_finish} | "
             f"{late[0]} | {late[1]} | {late[2]}{mark} |")
 
 
@@ -383,6 +440,8 @@ def report(schedule: Schedule, cal: WorkCalendar, source: str, calendar_source: 
               "| ID | Activity | Duration | Progress | Early start | Early finish | Late start | Late finish | "
               "Total float |", "|---|---|---|---|---|---|---|---|---|"]
     lines += [_row(t) for t in timings]
+    if schedule.assumed:
+        lines.append(f"Dates assumed from the plan, for lack of actual ones: {', '.join(schedule.assumed)}")
     lines += ["", f"Project finish: {schedule.finish}"]
     lines += _missed(schedule)
     lines += _critical(schedule)
@@ -415,7 +474,7 @@ def _variance_lines(v: Variance) -> list[str]:
              "Variance in working days: positive when later than the baseline.",
              "| ID | Activity | Baseline start | Start | Start variance | Baseline finish | Finish | "
              "Finish variance |", "|---|---|---|---|---|---|---|---|"]
-    lines += [f"| {r.id} | {r.name} | {r.baseline_start} | {r.start} | {_signed(r.start_variance)} | "
+    lines += [f"| {r.id} | {_cell(r.name)} | {r.baseline_start} | {r.start} | {_signed(r.start_variance)} | "
               f"{r.baseline_finish} | {r.finish} | {_signed(r.finish_variance)} |" for r in v.rows]
     lines.append(f"Activities not in the baseline: {', '.join(v.added) or 'none'}")
     lines.append(f"Baseline activities no longer in the plan: {', '.join(v.removed) or 'none'}")

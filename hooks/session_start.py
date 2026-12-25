@@ -12,9 +12,11 @@ import _common  # noqa: E402
 
 def main() -> int:
     try:
+        import project_register
         import registers
 
         project = _common.project_dir(_common.read_payload())
+        project = project and (project_register.find_root(project) or project)
         line = registers.summary(project, date.today()) if project else None
         if line is None:
             return 0

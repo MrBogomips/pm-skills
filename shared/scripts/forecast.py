@@ -6,6 +6,7 @@ The snapshot format and the rules are in shared/registers/flow-snapshot.md. Pyth
 Usage:
     forecast.py when FILE --items N --started S[,S...] --finished S[,S...] [--type T] [--weeks-history 12]
                 [--runs 10000] [--seed S] [--today D] [--start D]
+                [--from D]  (the first day the snapshot covers, when it was collected over a window)
     forecast.py how-many FILE --until D --started ... --finished ... [same options]
 Exit 0 on success, 1 when the snapshot is invalid or has no throughput to sample, 2 on a usage or I/O error.
 """
@@ -40,10 +41,11 @@ class History:
 
 
 def history(items: Sequence[fd.Item], wf: fd.Workflow, today: date, weeks: int,
-            item_type: Optional[str]) -> History:
-    """Weekly throughput of the last whole weeks ending on today, never before the first transition recorded."""
+            item_type: Optional[str], covered_from: Optional[date] = None) -> History:
+    """Weekly throughput of the last whole weeks ending on today, never before the first day the snapshot covers: the
+    given one, else its first transition."""
     chosen = [i for i in items if item_type in (None, i.type)]
-    earliest = min((t.entered_at.date() for i in items for t in i.transitions), default=today)
+    earliest = covered_from or min((t.entered_at.date() for i in items for t in i.transitions), default=today)
     wanted = today - timedelta(days=weeks * fd.WEEK_DAYS - 1)
     found = fd.weeks_ending(today, max(wanted, earliest))
     return History(found, fd.throughput(chosen, wf, found), earliest > wanted)
@@ -67,8 +69,8 @@ def simulate_when(samples: Sequence[int], items: int, runs: int, rng: random.Ran
 
 def simulate_how_many(samples: Sequence[int], weeks: int, runs: int, rng: random.Random) -> tuple[int, ...]:
     """Items each run finishes in the given whole weeks."""
-    if not samples:
-        raise NoThroughput("no history weeks to sample")
+    if not any(samples):
+        raise NoThroughput("no item finished in the history weeks: nothing to sample")
     return tuple(sum(rng.choice(samples) for _ in range(weeks)) for _ in range(runs))
 
 
@@ -144,6 +146,7 @@ def _parser(command: str) -> argparse.ArgumentParser:
     parser.add_argument("--seed", type=md.whole_number)
     parser.add_argument("--today", type=date.fromisoformat)
     parser.add_argument("--start", type=date.fromisoformat)
+    parser.add_argument("--from", dest="covered_from", type=date.fromisoformat)
     return parser
 
 
@@ -159,15 +162,22 @@ def _go(command: str, args: argparse.Namespace) -> int:
     wf = fd.Workflow.parse(args.started, args.finished)
     items = fd.load(args.file)
     today, source = fd.snapshot_today(args.file, items, args.today)
-    h = history(items, wf, today, args.weeks_history, args.item_type)
+    types = sorted({i.type for i in items})
+    if args.item_type is not None and args.item_type not in types:
+        raise NoThroughput(f"no item of type '{args.item_type}' in the snapshot; its types are: {', '.join(types)}")
+    h = history(items, wf, today, args.weeks_history, args.item_type, args.covered_from)
     if not h.weeks:
         raise NoThroughput(f"the snapshot covers less than one whole week before {today}")
     start = args.start or today + timedelta(days=1)
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(1, SEED_RANGE)
     seed_line = f"seed {seed}" + ("" if args.seed is not None else " (chosen at random; pass --seed to repeat)")
     run = _when if command == "when" else _how_many
-    body = run(args, h, start, random.Random(seed), seed_line)
-    print("\n".join([f"Snapshot: {args.file}; today {today} ({source})",
+    unknown = fd.unknown_states(items, wf)
+    try:
+        body = run(args, h, start, random.Random(seed), seed_line)
+    except NoThroughput as exc:
+        raise NoThroughput(f"{exc}\n{unknown}" if unknown else str(exc)) from exc
+    print("\n".join([f"Snapshot: {args.file}; today {today} ({source})", *([unknown] if unknown else []),
                      *_history_lines(h, args.item_type, args.weeks_history), *body, ASSUMPTIONS]))
     return 0
 

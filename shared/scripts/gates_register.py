@@ -151,6 +151,7 @@ def _outcome(row: md.Row, errors: list[str]) -> Outcome:
         errors.append(f"line {n}: Conditions are required for '{c['Outcome']}': what must happen, by when")
     md.check_contacts(n, "Decided by", c["Decided by"], errors)
     md.check_contacts(n, "Conditions", c["Conditions"], errors, phone=False)
+    md.check_contacts(n, "Review", c["Review"], errors, phone=False)
     return Outcome(c["Gate"], when, c["Outcome"], c["Decided by"], c["Conditions"], c["Review"], n)
 
 

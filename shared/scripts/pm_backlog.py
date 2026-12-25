@@ -164,6 +164,7 @@ def build(project_file: Path, owners: tuple[str, ...], today: date, horizon: Opt
     root = _project_root(project_file)
     declared = project_register.declared_registers(root, project_file)
     wanted, notes, items = _Wanted(owners), [], []
+    _parsed(project_file, project_file.name, "Project register", project_register, notes)
     for name, _, module, collect in SOURCES:
         path = declared.get(name)
         if path is None:

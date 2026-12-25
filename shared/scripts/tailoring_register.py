@@ -52,18 +52,20 @@ def parse(text: str, points: Optional[dict[str, tuple[str, ...]]] = None) -> tup
     title_seen, skill, point = False, None, None
     skipping = False  # inside a section or point already reported as invalid
     headings: dict[tuple[str, Optional[str]], int] = {}
+    fence = md.Fence()
     for number, raw in enumerate(text.splitlines(), start=1):
         line = raw.strip()
+        in_rule = fence.feed(raw) and skill and point  # a fenced template is rule text, headings included
         if not line:
             continue
         if line == TITLE and not title_seen and skill is None and not skipping:
             title_seen = True
-        elif line.startswith("## "):
+        elif line.startswith("## ") and not in_rule:
             skill, point = _skill(line[3:].strip(), number, points, headings, errors), None
             skipping = skill is None
             if skill:
                 rules.setdefault(skill, {})
-        elif line.startswith("### "):
+        elif line.startswith("### ") and not in_rule:
             if skill is None and not skipping:
                 errors.append(f"line {number}: an extension point comes under a '## <skill>' section")
             point = _point(line[4:].strip(), skill, number, points, headings, errors) if skill else None
@@ -76,6 +78,8 @@ def parse(text: str, points: Optional[dict[str, tuple[str, ...]]] = None) -> tup
         elif not skipping:
             errors.append(f"line {number}: unexpected content: only the title, '## <skill>' sections and "
                           "'### <extension point>' headings with their rules are allowed")
+    if fence.marker:
+        errors.append(f"line {number}: a code block is not closed")
     if not title_seen:
         errors.append(f"line 1: missing title '{TITLE}'")
     for skill_name, by_point in rules.items():

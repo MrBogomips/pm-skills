@@ -33,24 +33,36 @@ write_skill() {
 
 # --- assertions -------------------------------------------------------------
 
-expect_pass() {
+# expect_pass and expect_fail run in the background, a few at a time; their results are printed at the end. A case
+# must not change its repository after them.
+MAX_JOBS=8
+CASES=0
+mkdir -p "$WORK/results"
+
+queue() {
+    CASES=$((CASES + 1))
+    "$@" > "$WORK/results/$(printf '%03d' "$CASES")" 2>&1 &
+    if [[ $((CASES % MAX_JOBS)) -eq 0 ]]; then wait; fi
+}
+
+expect_pass() { queue check_pass "$@"; }
+expect_fail() { queue check_fail "$@"; }
+
+check_pass() {
     local label="$1" dir="$2" out
     if out="$(bash "$VALIDATE" "$dir" 2>&1)"; then
         echo "PASS: $label"
     else
         echo "FAIL: $label (expected success)"; echo "$out" | sed 's/^/    /'
-        FAILURES=$((FAILURES + 1))
     fi
 }
 
-expect_fail() {
+check_fail() {
     local label="$1" dir="$2" pattern="$3" out
     if out="$(bash "$VALIDATE" "$dir" 2>&1)"; then
         echo "FAIL: $label (expected failure)"
-        FAILURES=$((FAILURES + 1))
-    elif ! printf '%s\n' "$out" | grep -qE "$pattern"; then
+    elif ! grep -qE "$pattern" <<< "$out"; then
         echo "FAIL: $label (no line matching /$pattern/)"; echo "$out" | sed 's/^/    /'
-        FAILURES=$((FAILURES + 1))
     else
         echo "PASS: $label"
     fi
@@ -106,6 +118,24 @@ expect_fail "extension point without a colon" "$d" "lists no point"
 d="$(new_repo nodesc)"; mkdir -p "$d/skills/alpha"
 printf -- '---\nname: alpha\n---\n' > "$d/skills/alpha/SKILL.md"; write_plugin "$d"
 expect_fail "missing description" "$d" "description missing"
+
+d="$(new_repo longplain)"; write_skill "$d" alpha alpha "$(printf 'Short start.\n  %s' "$(printf 'x%.0s' $(seq 1 400))")"; write_plugin "$d"
+expect_fail "long description on a continuation line" "$d" "description is 413 characters"
+
+d="$(new_repo longfolded)"; write_skill "$d" alpha alpha "$(printf '>\n  Short.\n\n  %s' "$(printf 'x%.0s' $(seq 1 400))")"; write_plugin "$d"
+expect_fail "long folded description after a blank line" "$d" "description is 407 characters"
+
+d="$(new_repo unclosed)"; write_skill "$d" alpha; write_plugin "$d"
+printf -- '---\nname: alpha\ndescription: Does a thing.\n\n## Extension points\n\nNone.\n' > "$d/skills/alpha/SKILL.md"
+expect_fail "frontmatter never closed" "$d" "skills/alpha/SKILL.md: frontmatter not closed"
+
+d="$(new_repo mixedpoints)"; write_skill "$d" alpha; write_plugin "$d"
+printf -- '---\nname: alpha\ndescription: Does a thing.\n---\n\n## Extension points\n\n- `terms`: x\n  and more.\n- rules: z\n' > "$d/skills/alpha/SKILL.md"
+expect_fail "malformed extension point next to a good one" "$d" "malformed extension point '- rules: z'"
+
+d="$(new_repo nonepoints)"; write_skill "$d" alpha; write_plugin "$d"
+printf -- '- `terms`: x\n' >> "$d/skills/alpha/SKILL.md"
+expect_fail "None. together with extension points" "$d" "says 'None.' and lists points"
 
 d="$(new_repo version)"; write_skill "$d" alpha; write_plugin "$d" test-skills v1
 expect_fail "non-semver plugin version" "$d" "is not semver"
@@ -167,6 +197,24 @@ d="$(new_repo hooksprompt)"; write_plugin "$d"; mkdir -p "$d/hooks"
 printf '{"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"true"}]}]}}\n' > "$d/hooks/hooks.json"
 expect_fail "UserPromptSubmit hook" "$d" "UserPromptSubmit"
 
+d="$(new_repo hooksempty)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hooks/hooks.json"
+expect_fail "empty hooks.json" "$d" "hooks/hooks.json: no hooks object"
+
+d="$(new_repo hooksscript)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hooks/here.py"
+printf '%s\n' '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"python3 \"${CLAUDE_PLUGIN_ROOT}\"/hooks/here.py"}]}]}}' > "$d/hooks/hooks.json"
+expect_pass "hook script that exists" "$d"
+d="$(new_repo hooksnoscript)"; write_plugin "$d"; mkdir -p "$d/hooks"
+cp "$WORK/hooksscript/hooks/hooks.json" "$d/hooks/hooks.json"
+expect_fail "hook script that does not exist" "$d" "hooks/hooks.json: no such script hooks/here.py"
+
+d="$(new_repo hooksfolder)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hooks/a.py"
+printf '%s\n' '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"cd \"${CLAUDE_PLUGIN_ROOT}/hooks\" && python3 a.py"}]}]}}' > "$d/hooks/hooks.json"
+expect_pass "hook command that names a folder of the plugin" "$d"
+
+d="$(new_repo hookspyz)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hooks/t.pyz"
+printf '%s\n' '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"python3 ${CLAUDE_PLUGIN_ROOT}/hooks/t.pyz"}]}]}}' > "$d/hooks/hooks.json"
+expect_pass "hook script with a longer extension" "$d"
+
 # --- glossaries -------------------------------------------------------------
 
 write_glossary() {
@@ -203,7 +251,7 @@ TERMS="$WORK/terms.txt"; printf 'globex\n' > "$TERMS"
 d="$(new_repo termshit)"; write_plugin "$d"; write_skill "$d" alpha
 printf 'Line one.\nWorks for Globex too.\n' > "$d/skills/alpha/notes.md"
 out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$d" 2>&1)" && rc=0 || rc=$?
-if [[ $rc -ne 0 ]] && printf '%s\n' "$out" | grep -qE 'FORBIDDEN TERM .*skills/alpha/notes.md:2'; then
+if [[ $rc -ne 0 ]] && grep -qE 'FORBIDDEN TERM .*skills/alpha/notes.md:2' <<< "$out"; then
     echo "PASS: forbidden term found"
 else
     echo "FAIL: forbidden term found (rc=$rc)"; echo "$out" | sed 's/^/    /'; FAILURES=$((FAILURES + 1))
@@ -213,9 +261,25 @@ d="$(new_repo termsclean)"; write_plugin "$d"; write_skill "$d" alpha
 out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$d" 2>&1)" && rc=0 || rc=$?
 if [[ $rc -eq 0 ]]; then echo "PASS: no forbidden term"; else echo "FAIL: no forbidden term"; echo "$out" | sed 's/^/    /'; FAILURES=$((FAILURES + 1)); fi
 
+d="$(new_repo termspath)"; write_plugin "$d"; write_skill "$d" alpha; printf 'Nothing here.\n' > "$d/skills/alpha/Globex-notes.md"
+out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$d" 2>&1)" && rc=0 || rc=$?
+if [[ $rc -ne 0 ]] && grep -qE 'FORBIDDEN TERM .*in the path skills/alpha/Globex-notes.md' <<< "$out"; then
+    echo "PASS: forbidden term in a file name"
+else
+    echo "FAIL: forbidden term in a file name (rc=$rc)"; echo "$out" | sed 's/^/    /'; FAILURES=$((FAILURES + 1))
+fi
+
+printf 'globex \r\n \r\n' > "$WORK/terms-crlf.txt"
+out="$(PM_SKILLS_FORBIDDEN_TERMS="$WORK/terms-crlf.txt" bash "$VALIDATE" "$WORK/termshit" 2>&1)" && rc=0 || rc=$?
+if [[ $rc -ne 0 ]] && grep -qE "FORBIDDEN TERM 'globex'" <<< "$out" && ! grep -q "TERM ''" <<< "$out"; then
+    echo "PASS: terms file with CRLF and trailing spaces"
+else
+    echo "FAIL: terms file with CRLF and trailing spaces (rc=$rc)"; echo "$out" | sed 's/^/    /'; FAILURES=$((FAILURES + 1))
+fi
+
 d="$(new_repo termsunset)"; write_plugin "$d"
 out="$(env -u PM_SKILLS_FORBIDDEN_TERMS bash "$VALIDATE" "$d" 2>&1)" && rc=0 || rc=$?
-if [[ $rc -eq 0 ]] && printf '%s\n' "$out" | grep -q '^WARN: PM_SKILLS_FORBIDDEN_TERMS'; then
+if [[ $rc -eq 0 ]] && grep -q '^WARN: PM_SKILLS_FORBIDDEN_TERMS' <<< "$out"; then
     echo "PASS: forbidden-term check skipped with a warning"
 else
     echo "FAIL: forbidden-term check skipped with a warning (rc=$rc)"; echo "$out" | sed 's/^/    /'; FAILURES=$((FAILURES + 1))
@@ -243,6 +307,10 @@ expect_fail "another skill runs a register's validator" "$d" "status-report/SKIL
 d="$(new_repo keepermissing)"; write_plugin "$d"; write_skill "$d" status-report; write_register "$d" risk-register
 expect_fail "keeper is not a skill" "$d" "keeper 'risk-register' is not a skill"
 
+d="$(new_repo keepernoscript)"; write_plugin "$d"; write_skill "$d" alpha; mkdir -p "$d/shared/registers"
+printf '# X\n\nKept by: `alpha`.\n' > "$d/shared/registers/x.md"
+expect_pass "register format that names no script" "$d"
+
 # --- user guide ---------------------------------------------------------------
 
 write_guide() {
@@ -266,6 +334,13 @@ expect_fail "user guide page with an unknown type" "$d" "type 'tutorial'"
 d="$(new_repo guidenofm)"; write_plugin "$d"; write_skill "$d" alpha; write_guide "$d"
 printf '# No frontmatter\n' > "$d/docs/other.md"
 expect_fail "user guide page without frontmatter" "$d" "docs/other.md: no frontmatter"
+
+wait
+cat "$WORK"/results/*
+if [[ "$(ls "$WORK/results" | wc -l)" -ne $CASES ]]; then echo "FAIL: a case left no result"; FAILURES=$((FAILURES + 1)); fi
+for result in "$WORK"/results/*; do
+    if ! grep -q '^PASS: ' "$result"; then FAILURES=$((FAILURES + 1)); fi
+done
 
 echo ""
 if [[ $FAILURES -gt 0 ]]; then

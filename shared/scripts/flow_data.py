@@ -66,16 +66,15 @@ class Item:
         return next((t.entered_at.date() for t in self.transitions if t.state in wf.started), None)
 
     def finished_on(self, wf: Workflow) -> Optional[date]:
-        """The day of the first finished state after the first start (or the first finish, if never started).
-        Reopening and finishing again does not move it."""
-        start = next((t.entered_at for t in self.transitions if t.state in wf.started), None)
-        return next((t.entered_at.date() for t in self.transitions
-                     if t.state in wf.finished and (start is None or t.entered_at >= start)), None)
+        """The day of the first finished state. Reopening and finishing again does not move it."""
+        return next((t.entered_at.date() for t in self.transitions if t.state in wf.finished), None)
 
     def cycle_time(self, wf: Workflow) -> Optional[int]:
-        """Calendar days from the first start to the first finish after it, both days counted."""
+        """Calendar days from the first start to the first finish, both days counted; None when the item finished
+        without being started before (the order of the rows decides within a day)."""
+        first = next((t.state for t in self.transitions if t.state in wf.started | wf.finished), None)
         start, finish = self.started_on(wf), self.finished_on(wf)
-        return (finish - start).days + 1 if start and finish else None
+        return (finish - start).days + 1 if start and finish and first in wf.started else None
 
     def state_on(self, day: date) -> Optional[str]:
         """The state at the end of the day."""
@@ -102,7 +101,8 @@ class Week:
 
 
 def _states(value: str) -> frozenset[str]:
-    return frozenset(s.strip() for s in value.split(",") if s.strip())
+    """Comma-separated states; a state with a comma in its name goes between double quotes, as in the snapshot."""
+    return frozenset(s.strip() for row in csv.reader([value], skipinitialspace=True) for s in row if s.strip())
 
 
 def parse_timestamp(value: str) -> Optional[datetime]:
@@ -201,6 +201,16 @@ def items(transitions: Iterable[Transition]) -> tuple[Item, ...]:
     for t in transitions:
         grouped.setdefault(t.item, []).append(t)
     return tuple(Item(key, ts[0].type, tuple(ts)) for key, ts in grouped.items())
+
+
+def unknown_states(items_: Iterable[Item], wf: Workflow) -> Optional[str]:
+    """A line naming the mapped states that no item ever entered, or None: a misspelled state counts nothing."""
+    seen = {t.state for i in items_ for t in i.transitions}
+    missing = sorted((wf.started | wf.finished) - seen)
+    if not missing:
+        return None
+    return (f"Not in the snapshot: {', '.join(missing)}. Check the spelling, letter case included; its states are: "
+            f"{', '.join(sorted(seen))}.")
 
 
 def percentile(values: Sequence[float], p: int) -> float:
