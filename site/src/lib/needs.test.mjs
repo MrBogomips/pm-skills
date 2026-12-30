@@ -80,8 +80,9 @@ test("every skill has, in both languages, a purpose and a need with its words", 
 test("the skills that only their command starts show it in every need", () => {
   const body = (name) => readFileSync(new URL(`../../../skills/${name}/SKILL.md`, import.meta.url), "utf8");
   for (const lang of ["en", "it"]) {
-    for (const { name, cases } of skillsIn(lang)) {
-      if (!/^disable-model-invocation: true$/m.test(body(name))) continue;
+    const alone = skillsIn(lang).filter(({ name }) => /^disable-model-invocation: true$/m.test(body(name)));
+    assert.equal(alone.length, 3, "the home says how many they are: needs.text in text.en.ts and text.it.ts");
+    for (const { name, cases } of alone) {
       for (const { title, command } of cases) assert.equal(command, `/pm-skills:${name}`, `${lang} ${name}: "${title}"`);
     }
   }

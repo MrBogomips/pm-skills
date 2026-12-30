@@ -1,6 +1,6 @@
 ---
 source: "README.md"
-sourceHash: "ffe8b544941f83b8"
+sourceHash: "c74a16e280a84810"
 title: "Tutte le skill, per dominio"
 description: "Le skill di pm-skills coprono registri, piani, report, riunioni, metriche e previsioni; per ciascuna sono indicati il dominio di prestazione e la funzione."
 ---
@@ -43,7 +43,7 @@ description: "Le skill di pm-skills coprono registri, piani, report, riunioni, m
 | [`pm-tailoring`](/pm-skills/skills/pm-tailoring/) | Tutti | Adatta il plugin al progetto con la modifica più leggera che funzioni. Invocabile solo dall'utente. |
 | [`pm-coach`](/pm-skills/skills/pm-coach/) | Tutti | Offre consigli ragionati basati sui registri. Invocabile solo dall'utente. |
 
-Ogni registro ha un solo custode: le altre skill gli passano in handoff le proprie modifiche, così il registro viene scritto in un unico punto. Un'eccezione: la skill che crea un registro aggiunge a `PROJECT.md` la riga che lo dichiara. La [guida per l'utente](https://github.com/MrBogomips/pm-skills/blob/main/docs/index.md) illustra i principi, i registri, le cartelle di progetto e le pratiche.
+Ogni registro ha un solo custode: le altre skill gli passano in handoff le proprie modifiche, così il registro viene scritto in un unico punto. Le eccezioni sono due: la skill che crea un registro aggiunge a `PROJECT.md` la riga che lo dichiara, e `project-setup` toglie una riga dal registro del team quando migra un progetto dalla versione 0.x. La [guida per l'utente](https://github.com/MrBogomips/pm-skills/blob/main/docs/index.md) illustra i principi, i registri, le cartelle di progetto e le pratiche.
 
 I domini della tabella corrispondono ai domini di prestazione della PMBOK Guide, ottava edizione. Le skill Agile seguono la Scrum Guide 2020 e la Kanban Guide; altre sono in programma (vedi [`DESIGN.md`](https://github.com/MrBogomips/pm-skills/blob/main/DESIGN.md)).
 

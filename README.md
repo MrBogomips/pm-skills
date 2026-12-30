@@ -57,7 +57,8 @@ evaluations of people.
 | [`pm-coach`](skills/pm-coach/README.md) | All | Reasoned advice grounded in your registers. User-invocable only. |
 
 Every register has one keeper skill: the others hand their changes off to it, so each register is written in one
-place. One exception: the skill that creates a register adds the line that declares it to `PROJECT.md`. The [user
+place. Two exceptions: the skill that creates a register adds the line that declares it to `PROJECT.md`, and
+`project-setup` removes one line from the team register when it migrates a project from 0.x. The [user
 guide](docs/index.md) explains the principles, the registers, the project folders and the practices.
 
 Domains are the performance domains of the PMBOK Guide, Eighth Edition. Agile skills follow the Scrum Guide 2020

@@ -1,6 +1,6 @@
 ---
 source: "skills/sprint-planning/README.md"
-sourceHash: "49e022024a2273d0"
+sourceHash: "7c489a7ac534acb1"
 title: "Guida alla skill sprint-planning"
 description: "Pianifica lo Sprint con Sprint Goal legato al Product Goal e work item verificati su capacità calcolata, throughput recente e stato di preparazione."
 ---
@@ -9,7 +9,7 @@ Il piano comprende lo Sprint Goal, i work item selezionati per raggiungerlo, la 
 
 ## Perché
 
-Chi pianifica uno Sprint a intuito finisce per sovraccaricare il team proprio quando c'è una festività e a metà percorso scopre che un work item su due non era mai stato pronto. Questa skill calcola i giorni disponibili a partire dalle allocazioni e dal calendario di progetto, riproporziona la previsione sugli Sprint recenti, collega gli obiettivi candidati al Product Goal e segnala ciò che non rientra nella capacità prima che il team si impegni. Scrive lo Sprint nello strumento per le issue solo dopo che hai confermato un elenco dettagliato.
+Chi pianifica uno Sprint a intuito finisce per sovraccaricare il team proprio quando c'è una festività e a metà percorso scopre che un work item su due non era mai stato pronto. Questa skill calcola i giorni disponibili a partire dalle allocazioni e dal calendario di progetto, ricava la previsione dagli Sprint recenti, collega gli obiettivi candidati al Product Goal e segnala ciò che non rientra nella capacità prima che il team si impegni. Scrive lo Sprint nello strumento per le issue solo dopo che hai confermato un elenco dettagliato.
 
 ## Casi d'uso
 

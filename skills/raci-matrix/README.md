@@ -47,7 +47,7 @@ Ask in your own words ("RACI", "responsibility matrix", "who is accountable for"
   `shared/scripts/raci_register.py`; the plugin's hooks validate it after every edit Claude makes.
 - At set-up, adds the `- RACI matrix:` line to `PROJECT.md`.
 - Takes changes handed off by other skills (for example from `/pm-skills:wbs-builder`), checks them against its own
-  rules, and reports the row IDs it assigned.
+  rules, and reports the IDs it assigned.
 
 ## Requirements
 

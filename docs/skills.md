@@ -99,7 +99,8 @@ See [Meetings](meetings.md), [Actions and the PM backlog](actions-and-backlog.md
 
 ## Agents
 
-Agents do read-only work in a context of their own, for the skills that use them.
+Agents do read-only work in a context of their own. The skills start the first three; `register-reviewer` you ask for
+yourself.
 
 | Agent | What it does |
 |---|---|

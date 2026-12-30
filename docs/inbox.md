@@ -59,5 +59,6 @@ main route, and the table names the others. When unsure, the skill asks.
 ## Example
 
 Cy-t drops `2026-11-24-steering-notes.txt` and `acme-change-form.pdf` into `inbox/`. The triage table proposes
-`meeting-minutes` for the notes and `change-request` for the form. You confirm both; the files move to their
-destinations, and each skill takes over, showing its own proposals before it writes anything.
+`meeting-minutes` for the notes and `change-request` for the form. You confirm both, and the files move to
+their destinations. Then you agree to each handoff in turn, and each skill shows its own proposals before it writes
+anything.

@@ -12,7 +12,7 @@ throughput or velocity from the issues tool, readiness from the Definition of Do
 
 A sprint planned on gut feeling overcommits in the sprint with a holiday in it, and discovers in the middle that half
 the items were never ready. This skill computes the available days from allocations and the project calendar,
-scales the forecast from recent sprints, ties candidate goals to the Product Goal, and flags what does not fit before
+forecasts from recent sprints, ties candidate goals to the Product Goal, and flags what does not fit before
 the team commits. It writes the sprint into the issues tool only on your confirmation of an itemized list.
 
 ## Use cases

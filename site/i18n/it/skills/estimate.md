@@ -1,6 +1,6 @@
 ---
 source: "skills/estimate/README.md"
-sourceHash: "9d260b0abe40f09c"
+sourceHash: "fc50b5acedce318e"
 title: "Guida alla skill estimate"
 description: "Stime di effort e costo a tre punti (PERT) e per analogia, con ogni numero calcolato da uno script e i costi ricavati dalle tariffe per ruolo in BUDGET.md."
 ---
@@ -45,7 +45,7 @@ Chiedi con parole tue ("quanto effort richiede", "quanto costa") oppure esegui `
 
 - Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), la sezione `estimate` di `TAILORING.md`, il registro del budget (tariffe per ruolo), il registro del team (ruoli) e gli strumenti per le issue e per i costi elencati in `TOOLS.md`.
 - Non scrive nulla nel progetto. Gli input provvisori per lo script restano nello spazio temporaneo della sessione.
-- Avvia `pm-critical-reviewer` su una stima destinata al cliente o a una richiesta di modifica. Per un preventivo al cliente o a uno steering committee la revisione usa un modello più potente: la skill lo dice prima, e puoi rifiutare.
+- Avvia `pm-critical-reviewer` su una stima destinata al cliente, a una richiesta di modifica o a un contratto a prezzo fisso, oppure oltre una soglia fissata in `TAILORING.md`. Per un preventivo al cliente o a uno steering committee la revisione usa un modello più potente: la skill lo dice prima, e puoi rifiutare.
 - Scrive le stime solo in uno strumento per le issue dichiarato con Mode `write`, dopo che hai confermato l'elenco dettagliato. Per una richiesta di modifica suggerisce `/pm-skills:change-request` e le passa le cifre.
 
 ## Requisiti

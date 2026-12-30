@@ -53,8 +53,9 @@ Ask in your own words ("how much effort is this", "how much will it cost") or ru
 - Reads `PROJECT.md` (declared in `AGENTS.md` or `CLAUDE.md`), the `estimate` section of `TAILORING.md`, the
   budget register (rates per role), the team register (roles), and the issues and costs tools listed in `TOOLS.md`.
 - Writes nothing in the project. Temporary inputs for the script stay in the session's scratch space.
-- Dispatches `pm-critical-reviewer` on an estimate for the client or for a change request. For a quote to the client or
-  a steering committee the review uses a stronger model: the skill says so beforehand, and you can decline.
+- Dispatches `pm-critical-reviewer` on an estimate for the client, for a change request or for a fixed-price contract,
+  or above a threshold set in `TAILORING.md`. For a quote to the client or a steering committee the review uses a
+  stronger model: the skill says so beforehand, and you can decline.
 - Writes estimates to the issues tool only through a tool declared with Mode `write`, after you confirm the itemized
   list. For a change request it suggests `/pm-skills:change-request` and gives it the figures.
 
