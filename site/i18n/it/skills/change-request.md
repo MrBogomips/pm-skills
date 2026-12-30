@@ -1,6 +1,6 @@
 ---
 source: "skills/change-request/README.md"
-sourceHash: "7d4f7677ef7fdda3"
+sourceHash: "94186e2d0cbe2fc5"
 title: "Guida alla skill change-request"
 description: "Gestisce CHANGES.md, registro delle modifiche: documenta impatto su ambito, cronoprogramma, costi e rischi, revisione critica e chi decide e quando."
 ---
@@ -9,7 +9,7 @@ Gestisce `CHANGES.md`, il registro delle modifiche del progetto. Apre una richie
 
 ## Perché
 
-Una modifica concordata in corridoio finisce per ripresentarsi più avanti come una scadenza mancata o una fattura imprevista. Questa skill fa seguire a ogni modifica lo stesso percorso: cosa si chiede e perché, le conseguenze su ambito, cronoprogramma, costi e rischi con i fatti alla base di ciascun impatto, una revisione critica dell'analisi, la decisione degli approvatori previsti dal progetto e un collegamento al registro delle decisioni. Non inventa mai un approvatore, una stima o una tariffa, e il validatore mantiene intatta la cronologia.
+Una modifica concordata in corridoio finisce per ripresentarsi più avanti come una scadenza mancata o una fattura imprevista. Questa skill fa seguire a ogni modifica lo stesso percorso: cosa si chiede e perché, le conseguenze su ambito, cronoprogramma, costi e rischi con i fatti alla base di ciascun impatto, una revisione critica dell'analisi, la decisione degli approvatori previsti dal progetto e un collegamento al registro delle decisioni. Non inventa mai un approvatore, una stima o una tariffa e non riscrive mai una richiesta su cui è già stata presa una decisione; il validatore controlla il formato del registro.
 
 ## Casi d'uso
 

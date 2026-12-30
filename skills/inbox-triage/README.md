@@ -25,7 +25,8 @@ email asking for dark mode, a signed contract, a screenshot and a recording.
 **Action:** Ask to "triage the inbox".
 
 **Result:** A table with the route of each file (`meeting-minutes`, `change-request`, file only, leave, needs an
-external transcription tool); after you confirm, the files are moved and the first hand-off starts.
+external transcription tool); after you confirm, the files are moved; then each file is handed
+off to its skill, one at a time, when you agree to that one.
 
 ### Inbox with no declared folder
 

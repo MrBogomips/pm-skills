@@ -33,7 +33,7 @@ and the two previous actions with their state, or "to confirm with the team" whe
 **Action:** Ask "record the retrospective".
 
 **Result:** Keep, change and try rephrased as practices, actions with a slug and a date, names and quotes removed;
-with an issues tool in Mode `write`, an offer to create the actions as work items, on your confirmation.
+if you ask, and with an issues tool in Mode `write`, the actions created as work items, on your confirmation.
 
 ## Usage
 
@@ -60,5 +60,6 @@ your notes and says which sources it could not read.
 ## Limitations
 
 - Works for Scrum and Kanban teams alike; without sprints the period runs from the previous retrospective.
-- Flow facts are counts from the tools; cycle time and throughput analysis belong to `flow-metrics`.
+- Flow facts are counts from the tools and, when the project has a Definition of Workflow, the figures a script computes
+  from the latest flow snapshot; without a snapshot the skill suggests `flow-metrics`.
 - Never records who said what, and drops or rephrases any point about a person.

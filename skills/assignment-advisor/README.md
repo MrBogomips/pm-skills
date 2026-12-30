@@ -22,8 +22,8 @@ already approved and the current assignee, and tells you where its data was miss
 
 **Action:** Ask "who should review acme/web#42?".
 
-**Result:** Up to three candidates with their areas, recent reviews in `acme/web` and open load; the author and
-existing approvers are left out, with a line saying so.
+**Result:** Up to three candidates with their areas, recent activity in `acme/web`, reviews in all repositories and
+open load; the author and existing approvers are left out, with a line saying so.
 
 ### Assign a task
 

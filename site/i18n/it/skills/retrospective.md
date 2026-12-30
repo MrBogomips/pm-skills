@@ -1,6 +1,6 @@
 ---
 source: "skills/retrospective/README.md"
-sourceHash: "3ff870d3fefd4d75"
+sourceHash: "202b65ca1c1df96a"
 title: "Guida alla skill retrospective"
 description: "Prepara retrospettive con fatti del periodo e stato delle azioni precedenti; annota azioni con owner e scadenza e cosa mantenere, cambiare e provare."
 ---
@@ -27,7 +27,7 @@ Le retrospettive falliscono in due modi: le stesse lamentele ritornano perché n
 
 **Azione:** Chiedi "registra la retrospettiva".
 
-**Risultato:** Punti da mantenere, modificare e provare riformulati come pratiche, azioni con uno slug e una data, nomi e citazioni rimossi. Con uno strumento per le issue in Mode `write`, la skill propone di creare le azioni come work item e procede solo dopo la tua conferma.
+**Risultato:** Punti da mantenere, modificare e provare riformulati come pratiche, azioni con uno slug e una data, nomi e citazioni rimossi; se lo chiedi, e con uno strumento per le issue in Mode `write`, le azioni create come work item, dopo la tua conferma.
 
 ## Utilizzo
 
@@ -46,5 +46,5 @@ Serve un registro di progetto (`/pm-skills:project-setup`). Per i fatti occorre 
 ## Limitazioni
 
 - Funziona sia per i team Scrum sia per quelli Kanban; in assenza di Sprint il periodo parte dalla retrospettiva precedente.
-- I fatti sul flusso sono conteggi estratti dagli strumenti; l'analisi di cycle time e throughput spetta a `flow-metrics`.
+- I fatti sul flusso sono conteggi estratti dagli strumenti e, quando il progetto ha una Definition of Workflow, le cifre che uno script calcola dall'ultimo snapshot di flusso; senza snapshot la skill suggerisce `flow-metrics`.
 - Non registra mai chi ha detto cosa ed elimina o riformula qualsiasi osservazione riferita a una persona.

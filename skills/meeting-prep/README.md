@@ -59,6 +59,6 @@ the report. The open actions need the action log (`/pm-skills:action-log`).
 ## Limitations
 
 - Writes no register; it hands off.
-- Does not send the brief or the pre-reads: use `/pm-skills:publish-deliverable`. The brief holds your position, so
-  it is internal.
+- Does not send the pre-reads: use `/pm-skills:publish-deliverable`. The brief holds your position, so it is internal
+  and is not distributed.
 - Holds roles and levels of stakeholders, never contacts.

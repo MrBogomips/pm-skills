@@ -1,6 +1,6 @@
 ---
 source: "skills/project-setup/README.md"
-sourceHash: "07798279f9ba66d5"
+sourceHash: "8374c2bfbd0e6f49"
 title: "Guida alla skill project-setup"
 description: "Imposta e rivede la configurazione del progetto per pm-skills (PROJECT.md e TOOLS.md), una sezione alla volta, e migra i progetti dalle versioni precedenti."
 ---
@@ -44,8 +44,8 @@ Quando conoscono l'approccio di delivery del progetto, la cadenza di reporting, 
 ## Input e output
 
 - Legge `AGENTS.md` o `CLAUDE.md`, il README, i remote git, gli strumenti raggiungibili dalla sessione e i registri esistenti.
-- Scrive `PROJECT.md`, `TOOLS.md`, la riga `- Project register:` nel file di istruzioni e, se lo chiedi, una Definition of Done o una Definition of Workflow. I formati sono descritti in [`shared/registers/project.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/project.md) e [`shared/registers/tools.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/tools.md).
-- Riceve in handoff le modifiche provenienti da altre skill (ad esempio dai verbali di riunione), le verifica rispetto alle proprie regole e restituisce gli ID assegnati.
+- Scrive `PROJECT.md`, `TOOLS.md`, la riga `- Project register:` nel file di istruzioni, la sezione Working documents di quel file quando manca e, se lo chiedi, una Definition of Done o una Definition of Workflow. Quando migra un progetto dalla versione 0.x, rimuove anche la riga `Sources:` dal registro del team. I formati sono descritti in [`shared/registers/project.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/project.md) e [`shared/registers/tools.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/tools.md).
+- Una modifica a questi file proposta da un'altra skill ti viene mostrata con il comando `/pm-skills:project-setup` pronto da incollare: lo esegui tu, e questa skill verifica la modifica, la mostra e riporta le righe che ha scritto.
 
 ## Requisiti
 

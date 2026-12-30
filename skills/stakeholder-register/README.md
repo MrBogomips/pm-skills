@@ -29,7 +29,7 @@ an approach, an owner and a review date.
 
 ### Review the register before a release
 
-**Context:** The session starts with "2 past review" for the stakeholder register.
+**Context:** The session starts with "2 past their review date" for the stakeholder register.
 
 **Action:** Ask "review the stakeholders".
 
@@ -59,7 +59,8 @@ Without a register the skill starts by setting one up and warns that the file ma
 - Writes `STAKEHOLDERS.md` in the format of
   [`shared/registers/stakeholders.md`](../../shared/registers/stakeholders.md), and once, with your consent, the
   `Stakeholder register` line in `PROJECT.md`.
-- Takes changes handed off by other skills (for example from meeting minutes), checks them against its own rules, and reports the IDs it assigned.
+- Takes changes handed off by other skills (for example from `/pm-skills:project-charter`), checks them against its
+  own rules, and reports the IDs it assigned.
 
 ## Requirements
 

@@ -1,6 +1,6 @@
 ---
 source: "skills/capacity-register/README.md"
-sourceHash: "6ec96afe15a14fb3"
+sourceHash: "42e42e1c5a705621"
 title: "Guida alla skill capacity-register"
 description: "Gestisce CAPACITY.md, il calendario di progetto, l'allocazione e le assenze di ciascun membro, senza registrarne il motivo."
 ---
@@ -46,7 +46,7 @@ Formula la richiesta con parole tue ("aggiungi una festività", "quanti giorni h
 - Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `capacity-register` di `TAILORING.md`, il registro del team e lo strumento di calendario indicato in `TOOLS.md`.
 - Scrive `CAPACITY.md` nel formato definito in [`shared/registers/capacity.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/capacity.md) e, una sola volta e con il tuo consenso, la riga `Capacity register` in `PROJECT.md`.
 - Non scrive mai nello strumento di calendario.
-- Riceve in handoff le modifiche da altre skill (per esempio dai verbali di riunione), le verifica rispetto alle proprie regole e comunica gli ID assegnati.
+- Riceve in handoff le modifiche da altre skill (per esempio da `/pm-skills:sprint-planning`), le verifica rispetto alle proprie regole e comunica le righe che ha scritto.
 
 ## Requisiti
 

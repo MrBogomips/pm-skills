@@ -19,7 +19,7 @@ Le decisioni si perdono tra riunioni e thread, e mesi dopo nessuno ricorda perch
 
 **Azione:** Chiedi "registra la decisione sul message broker dal verbale di oggi".
 
-**Risultato:** Una nuova voce con il primo ID disponibile, il contesto, le opzioni, la decisione e la fonte, mostrata prima di scriverla; se sostituisce una decisione precedente, la skill collega entrambe le voci nella stessa operazione.
+**Risultato:** Una nuova voce con l'ID successivo, il contesto, le opzioni, la decisione e la fonte, mostrata prima di scriverla; se sostituisce una decisione precedente, la skill collega entrambe le voci nella stessa operazione.
 
 ### Scoprire il perché
 

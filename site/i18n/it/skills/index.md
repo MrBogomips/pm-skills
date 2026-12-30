@@ -1,6 +1,6 @@
 ---
 source: "README.md"
-sourceHash: "f7cce7a4c1fa40a3"
+sourceHash: "ffe8b544941f83b8"
 title: "Tutte le skill, per dominio"
 description: "Le skill di pm-skills coprono registri, piani, report, riunioni, metriche e previsioni; per ciascuna sono indicati il dominio di prestazione e la funzione."
 ---
@@ -33,7 +33,7 @@ description: "Le skill di pm-skills coprono registri, piani, report, riunioni, m
 | [`estimate`](/pm-skills/skills/estimate/) | Finanza, Cronoprogramma | Elabora stime a tre punti e per analogia di effort e costi usando le tariffe per ruolo in `BUDGET.md`. |
 | [`schedule-check`](/pm-skills/skills/schedule-check/) | Cronoprogramma | Analizza cammino critico, margine e slittamento rispetto alla baseline; tiene aggiornati `SCHEDULE.md` e le relative baseline. |
 | [`budget-tracker`](/pm-skills/skills/budget-tracker/) | Finanza | Tiene aggiornato `BUDGET.md`: earned value, riserve separate e previsioni a finire. |
-| [`project-charter`](/pm-skills/skills/project-charter/) | Governance, Ambito | Genera il project charter dai registri e lo sottopone a revisione critica; inizializza i registri dei rischi, degli stakeholder e dei gate. |
+| [`project-charter`](/pm-skills/skills/project-charter/) | Governance, Ambito | Genera il project charter dai registri e lo sottopone a revisione critica; propone i primi rischi, stakeholder e gate ai rispettivi registri. |
 | [`wbs-builder`](/pm-skills/skills/wbs-builder/) | Ambito | Costruisce la WBS e il relativo dizionario, verificati rispetto alla regola del 100%; su richiesta produce i work package come work item. |
 | [`raci-matrix`](/pm-skills/skills/raci-matrix/) | Risorse | Tiene aggiornato `RACI.md`: responsabilità per ruolo, con esattamente un responsabile per deliverable. |
 | [`communication-plan`](/pm-skills/skills/communication-plan/) | Stakeholder | Definisce chi riceve cosa, quando e attraverso quale canale a partire dal registro degli stakeholder e dalla matrice RACI. |
@@ -43,6 +43,15 @@ description: "Le skill di pm-skills coprono registri, piani, report, riunioni, m
 | [`pm-tailoring`](/pm-skills/skills/pm-tailoring/) | Tutti | Adatta il plugin al progetto con la modifica più leggera che funzioni. Invocabile solo dall'utente. |
 | [`pm-coach`](/pm-skills/skills/pm-coach/) | Tutti | Offre consigli ragionati basati sui registri. Invocabile solo dall'utente. |
 
-Ogni registro ha un solo custode: le altre skill gli passano in handoff le proprie modifiche, così il registro viene scritto in un unico punto. La [guida per l'utente](https://github.com/MrBogomips/pm-skills/blob/main/docs/index.md) illustra i principi, i registri, le cartelle di progetto e le pratiche.
+Ogni registro ha un solo custode: le altre skill gli passano in handoff le proprie modifiche, così il registro viene scritto in un unico punto. Un'eccezione: la skill che crea un registro aggiunge a `PROJECT.md` la riga che lo dichiara. La [guida per l'utente](https://github.com/MrBogomips/pm-skills/blob/main/docs/index.md) illustra i principi, i registri, le cartelle di progetto e le pratiche.
 
-I domini della tabella corrispondono ai domini di prestazione della PMBOK Guide, ottava edizione. Le skill Agile seguono la Scrum Guide 2020 e la Kanban Guide; altre sono in programma (vedi `DESIGN.md`).
+I domini della tabella corrispondono ai domini di prestazione della PMBOK Guide, ottava edizione. Le skill Agile seguono la Scrum Guide 2020 e la Kanban Guide; altre sono in programma (vedi [`DESIGN.md`](https://github.com/MrBogomips/pm-skills/blob/main/DESIGN.md)).
+
+## Agenti
+
+Un agente è un assistente separato che lavora in un contesto proprio e riferisce il risultato. Gli agenti del plugin non modificano mai nulla. I primi tre li avviano le skill; l'ultimo lo chiedi tu.
+
+- `project-activity-scout`: raccoglie l'attività recente dagli strumenti del progetto, per persona o per progetto, in sola lettura.
+- `pm-critical-reviewer`: mette in discussione risposte ai rischi, analisi d'impatto delle modifiche, stime, project charter, valutazioni dei gate e deliverable prima che escano, in sola lettura.
+- `flow-data-scout`: raccoglie dallo strumento per le issue lo storico dei passaggi di stato dei work item in uno snapshot di flusso, senza assegnatari, in sola lettura.
+- `register-reviewer`: verifica la coerenza tra i registri dichiarati e, con i fatti raccolti da un altro agente, il loro allineamento con lo stato reale del progetto, in sola lettura.

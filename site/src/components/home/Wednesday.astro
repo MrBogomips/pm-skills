@@ -53,6 +53,6 @@ const says = fillIn(t.says[verdictOf(items)], { n: items, date: inWords(lang, da
         );
       })}
     </div>
-    <p class="part__more"><a href={skillPage(lang, "delivery-forecast")}>{t.more}<Fragment set:html={ARROW} /></a></p>
+    <p class="part__more"><a href={skillPage(lang, "delivery-forecast")}>{t.more} <code translate="no">delivery-forecast</code><Fragment set:html={ARROW} /></a></p>
   </div>
 </section>

@@ -15,13 +15,13 @@ Una WBS disegnata una sola volta su una lavagna lascia fuori parti di ambito pro
 
 ### Scomporre l'ambito in fase di pianificazione
 
-**Contesto:** Il project charter di Acme Portal è stato emesso; lo strumento di issue tracking dichiarato in `TOOLS.md` contiene cinque epic.
+**Contesto:** Il project charter di Acme Portal è stato emesso; lo strumento per le issue dichiarato in `TOOLS.md` contiene cinque epic.
 
 **Azione:** Chiedi "costruisci la WBS".
 
 **Risultato:** Una struttura gerarchica con ID in notazione puntata che mantiene le epic come livello, un dizionario per ogni work package, le esclusioni del project charter nella sezione Fuori ambito e i punti in cui non è stato possibile verificare la regola del 100%.
 
-### Creare i work package nel tracker
+### Creare i work package nello strumento per le issue
 
 **Contesto:** La WBS è approvata e Jira è dichiarato con Mode `write`.
 
@@ -35,9 +35,9 @@ Chiedilo a parole tue ("WBS", "struttura di scomposizione del lavoro", "scomponi
 
 ## Input e output
 
-- Legge `PROJECT.md`, `TAILORING.md`, `RACI.md`, `CHANGES.md`, il project charter, la roadmap, il piano di rilascio, le versioni precedenti della WBS e lo strumento di issue tracking tramite `TOOLS.md`.
+- Legge `PROJECT.md`, `TAILORING.md`, `RACI.md`, `CHANGES.md`, il project charter, la roadmap, il piano di rilascio, le versioni precedenti della WBS e lo strumento per le issue tramite `TOOLS.md`.
 - Scrive una WBS nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/wbs.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/wbs.md).
-- Su richiesta, crea i work item tramite uno strumento di issue tracking dichiarato con Mode `write`, dopo che hai confermato l'elenco.
+- Su richiesta, crea i work item tramite uno strumento per le issue dichiarato con Mode `write`, dopo che hai confermato l'elenco.
 
 ## Requisiti
 

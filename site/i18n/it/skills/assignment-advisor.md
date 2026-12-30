@@ -1,6 +1,6 @@
 ---
 source: "skills/assignment-advisor/README.md"
-sourceHash: "645e4ab79ebdb17f"
+sourceHash: "617acf67a42b9ad9"
 title: "Guida alla skill assignment-advisor"
 description: "Suggerisce a chi affidare un'attività o la revisione di pull request o documenti, motivando in base al registro del team; assegna solo dopo conferma."
 ---
@@ -19,7 +19,7 @@ La scelta di un revisore o di un assegnatario ricade spesso sulla prima persona 
 
 **Azione:** Chiedi "chi revisiona acme/web#42?".
 
-**Risultato:** Fino a tre candidati con le rispettive aree, le revisioni recenti in `acme/web` e il carico di lavoro aperto; l'autore e chi ha già approvato sono esclusi, con una nota che lo indica.
+**Risultato:** Fino a tre candidati con le rispettive aree, l'attività recente in `acme/web`, le revisioni in tutti i repository e il carico di lavoro aperto; l'autore e chi ha già approvato sono esclusi, con una nota che lo indica.
 
 ### Assegnare un'attività
 
@@ -27,7 +27,7 @@ La scelta di un revisore o di un assegnatario ricade spesso sulla prima persona 
 
 **Azione:** Chiedi "a chi assegno ACME-123?", poi "assegnala ad Ada".
 
-**Risultato:** Un elenco ordinato di candidati; dopo la scelta, la skill mostra l'assegnazione e la esegue tramite l'issue tracker se in `TOOLS.md` è dichiarato come `write`, altrimenti indica i passaggi per farlo manualmente.
+**Risultato:** Un elenco ordinato di candidati; dopo la scelta, la skill mostra l'assegnazione e la esegue tramite lo strumento per le issue se in `TOOLS.md` è dichiarato come `write`, altrimenti indica i passaggi per farlo manualmente.
 
 ## Utilizzo
 

@@ -1,6 +1,6 @@
 ---
 source: "README.md"
-sourceHash: "39b3972a920f0a00"
+sourceHash: "4e196d074887cf5e"
 title: "Installazione e primi passi"
 description: "Installa pm-skills dal marketplace mrbogomips, configura i registri di un progetto e inizia a usare le skill con parole tue."
 ---
@@ -12,7 +12,7 @@ description: "Installa pm-skills dal marketplace mrbogomips, configura i registr
 /plugin install pm-skills@mrbogomips
 ```
 
-Le skill sono disponibili solo tramite il plugin, non in versione standalone: al suo interno condividono i formati dei registri, i validatori e gli script, e ne avviano gli agenti.
+Le skill sono disponibili solo tramite il plugin, non in versione standalone: al suo interno condividono i formati dei registri, i validatori e gli script, e ne avviano gli agenti, assistenti separati che si limitano a leggere e a riferire.
 
 ## Avvio rapido
 
@@ -22,19 +22,21 @@ Le skill sono disponibili solo tramite il plugin, non in versione standalone: al
 
 ### Aggiornamento dalla versione 0.x
 
-La versione 1.0 dichiara i registri in `PROJECT.md` anziché in `AGENTS.md`, sposta la riga `Sources:` del registro del team in `TOOLS.md` e rinomina l'agente `team-activity-scout` in `project-activity-scout`. Alla prima sessione l'hook mostra un promemoria. Esegui `/pm-skills:project-setup` e il comando proporrà la migrazione in un unico passaggio.
+La versione 1.0 dichiara i registri in `PROJECT.md` anziché in `AGENTS.md` (il file di istruzioni del progetto), sposta la riga `Sources:` del registro del team in `TOOLS.md` e rinomina l'agente `team-activity-scout` in `project-activity-scout`. Finché non esegui la migrazione, una riga all'inizio di ogni sessione te lo ricorda: esegui `/pm-skills:project-setup` e il comando proporrà la migrazione in un unico passaggio.
 
 ## Hook
+
+Un hook è un comando che Claude Code esegue da solo in un momento preciso. Il plugin ne ha due:
 
 - **SessionStart**: aggiunge al contesto della sessione una riga che riepiloga i registri dichiarati dal progetto, oppure un promemoria se un registro manca o non è valido.
 - **PostToolUse** (Write, Edit): quando Claude modifica un registro dichiarato, restituisce gli eventuali errori di validazione.
 
-Entrambi restano silenziosi nei progetti che non dichiarano un registro di progetto. Non si possono disattivare singolarmente: per fermarli, disabilita il plugin.
+Entrambi restano silenziosi nei progetti che non dichiarano un registro di progetto, con un'eccezione: un progetto che dichiara ancora il registro del team come prima della versione 1.0 riceve un promemoria all'inizio di ogni sessione, finché non esegue la migrazione. Non si possono disattivare singolarmente: per fermarli, disabilita il plugin.
 
 ## Requisiti
 
 - Python 3, su macOS o Linux, per i validatori, gli script e gli hook; git per il progetto.
-- Per i fatti provenienti dagli strumenti, servono quelli dichiarati in `TOOLS.md`, ad esempio la CLI `gh` autenticata per GitHub e un server MCP Atlassian per Jira. Senza la CLI di un servizio di hosting del codice, i commit vengono letti dai cloni locali. Le skill indicano nell'output quali fonti non sono riuscite a leggere.
+- Per i fatti provenienti dagli strumenti, servono quelli dichiarati in `TOOLS.md`, ad esempio la CLI `gh` autenticata per GitHub e un server MCP Atlassian per Jira (un server MCP collega Claude Code a uno strumento esterno). Senza la CLI di un servizio di hosting del codice, i commit vengono letti dai cloni locali. Le skill indicano nell'output quali fonti non sono riuscite a leggere.
 
 ## Limitazioni
 

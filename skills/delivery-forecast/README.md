@@ -33,8 +33,8 @@ commitment, and the assumptions with the number of weeks of history used.
 
 **Action:** Ask "how many items can we close by 15 January?".
 
-**Result:** At least N items in 85% of runs, M in 50%, with the holidays in the window from the capacity register and
-a suggestion to turn it into a release plan.
+**Result:** At least N items in 85% of runs, M in 50%, the holidays in the window listed among the assumptions (the
+computation does not subtract them), and a suggestion to turn it into a release plan.
 
 ## Usage
 

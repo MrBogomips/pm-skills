@@ -26,6 +26,8 @@ export interface HomeText {
     leave: string;
     waits: string;
     absent: string;
+    /** Where the four entries come from, and what a yes to one leads to. */
+    how: string;
     /** What follows, for what still waits for a yes. */
     wait: string;
     done: Record<Said, string>;
@@ -42,6 +44,7 @@ export interface HomeText {
     questions: readonly { id: string; ask: string; answer: string; from: string }[];
     nothing: string;
     replaced: string;
+    /** Followed by the name of the skill. */
     more: string;
   };
   readonly wednesday: {
@@ -56,6 +59,7 @@ export interface HomeText {
     /** With {n} items left, {date} to promise. */
     says: Record<"holds" | "bet" | "lost", string>;
     fits: string;
+    /** Followed by the name of the skill. */
     more: string;
   };
   readonly thursday: {
@@ -73,6 +77,7 @@ export interface HomeText {
     goLive: string;
     ifYes: string;
     missing: string;
+    /** Followed by the name of the skill. */
     more: string;
   };
   readonly friday: {
@@ -80,16 +85,23 @@ export interface HomeText {
     text: string;
     report: string;
     project: string;
-    draft: string;
-    parts: Record<"outcomes" | "risks" | "decisions" | "sources", string>;
+    extract: string;
+    parts: Record<"outcomes" | "scope" | "risks" | "decisions" | "sources", string>;
     outcomes: Record<"read" | "unread", string>;
     sources: Record<"read" | "unread", string>;
     risk: Record<"known" | "fresh", string>;
+    /** The request in the report, by the committee's answer. */
+    scope: Record<Answer, string>;
     decision: string;
     /** Once the request is approved. */
     approved: string;
-    missing: Record<"risk" | "decision" | "action" | "change", string>;
+    /** How the two decisions on the go-live are tied: {id} is the other one. */
+    replaces: string;
+    replacedBy: string;
+    missing: Record<"request" | "risk" | "decision" | "action" | "change", string>;
     todo: string;
+    /** Followed by the name of the skill that makes the list. */
+    listed: string;
     inDays: string;
     undated: string;
     gate: string;
@@ -98,6 +110,7 @@ export interface HomeText {
     states: Record<"read" | "unread", string>;
     says: Record<"read" | "unread", string>;
     publish: string;
+    /** Followed by the name of the skill. */
     more: string;
   };
   /** {n} is the number of skills. */
@@ -105,6 +118,7 @@ export interface HomeText {
   readonly rules: { title: string; text: string; facts: readonly Fact[] };
   readonly start: {
     title: string;
+    /** {setup} is the skill that sets up a project. */
     steps: readonly { name: string; says: string }[];
     words: string;
     guide: string;

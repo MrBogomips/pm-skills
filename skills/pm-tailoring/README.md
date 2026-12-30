@@ -30,7 +30,7 @@ validated.
 
 **Context:** The team calls the status report a "highlight report".
 
-**Action:** Say "call the status report a highlight report".
+**Action:** Run `/pm-skills:pm-tailoring` and say "call the status report a highlight report".
 
 **Result:** A `terms` rule under `status-report`; the skill also points out that the document code can be set in the
 Conventions of `PROJECT.md` through `/pm-skills:project-setup`.
@@ -39,7 +39,7 @@ Conventions of `PROJECT.md` through `/pm-skills:project-setup`.
 
 **Context:** Deliverables must go out in the organization's Word template and no renderer is declared.
 
-**Action:** Say "we need status reports in our Word template".
+**Action:** Run `/pm-skills:pm-tailoring` and say "we need status reports in our Word template".
 
 **Result:** The reuse ladder first (an available skill, a CLI such as a converter, a script); only if none fits, a
 brief for a project skill that follows the integration contract, recorded in `TOOLS.md` as a `publish` tool.
@@ -53,10 +53,10 @@ Run `/pm-skills:pm-tailoring` and describe the need. The skill is invoked only o
 - Reads `PROJECT.md` (declared in `AGENTS.md` or `CLAUDE.md`), `TAILORING.md`, `TOOLS.md`, the Working documents
   section, and the extension points each skill declares.
 - Writes rules to `TAILORING.md` in the format of
-  [`shared/registers/tailoring.md`](../../shared/registers/tailoring.md), tool rows handed to `/pm-skills:project-setup` (which keeps `TOOLS.md`), project formats as
-  templates in the project, and project skills under `.claude/skills/` following
-  [`shared/integration-contract.md`](../../shared/integration-contract.md), each after you agree.
-- Takes changes handed off by other skills (for example from meeting minutes), checks them against its own rules, and reports the IDs it assigned.
+  [`shared/registers/tailoring.md`](../../shared/registers/tailoring.md), tool rows for `TOOLS.md` shown with the
+  command `/pm-skills:project-setup`, which you run, project formats as templates in the project, and project skills
+  under `.claude/skills/` following [`shared/integration-contract.md`](../../shared/integration-contract.md), each
+  after you agree.
 
 ## Requirements
 

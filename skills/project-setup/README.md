@@ -51,10 +51,13 @@ User-invocable only: run `/pm-skills:project-setup`. Stop after any section and 
 ## Inputs and outputs
 
 - Reads `AGENTS.md` or `CLAUDE.md`, the README, git remotes, the tools the session can reach and existing registers.
-- Writes `PROJECT.md`, `TOOLS.md`, the `- Project register:` line in the instruction file and, if you ask, a
-  Definition of Done or of Workflow; formats in [`shared/registers/project.md`](../../shared/registers/project.md)
-  and [`shared/registers/tools.md`](../../shared/registers/tools.md).
-- Takes changes handed off by other skills (for example from meeting minutes), checks them against its own rules, and reports the IDs it assigned.
+- Writes `PROJECT.md`, `TOOLS.md`, the `- Project register:` line in the instruction file, its Working documents
+  section when it has none and, if you ask, a Definition of Done or of Workflow. When it migrates a project from 0.x,
+  it also removes the `Sources:` line from the team register. Formats in
+  [`shared/registers/project.md`](../../shared/registers/project.md) and
+  [`shared/registers/tools.md`](../../shared/registers/tools.md).
+- A change that another skill proposes for these files is shown with the command `/pm-skills:project-setup` ready to
+  paste: you run it, and this skill checks the change, shows it and reports the rows or lines it wrote.
 
 ## Requirements
 

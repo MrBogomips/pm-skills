@@ -1,6 +1,6 @@
 ---
 source: "skills/delivery-forecast/README.md"
-sourceHash: "7634c846b0b92e22"
+sourceHash: "5b115a2820bf0eab"
 title: "Guida alla skill delivery-forecast"
 description: "Prevede quando il team completerà un certo numero di work item, o quanti ne chiuderà entro una data, con una simulazione Monte Carlo del throughput settimanale."
 ---
@@ -19,7 +19,7 @@ Una data secca ricavata da una stima nasconde il margine di incertezza e il team
 
 **Azione:** Chiedi "quando sarà pronta l'epic del checkout?".
 
-**Risultato:** Il conteggio dei 24 work item rilevati dallo strumento di issue tracking, le date al 50%, all'85% e al 95%, la soglia dell'85% consigliata per prendere un impegno e le ipotesi con il numero di settimane di storico usate.
+**Risultato:** Il conteggio dei 24 work item rilevati dallo strumento per le issue, le date al 50%, all'85% e al 95%, la soglia dell'85% consigliata per prendere un impegno e le ipotesi con il numero di settimane di storico usate.
 
 ### Quanti work item entro una data
 
@@ -27,7 +27,7 @@ Una data secca ricavata da una stima nasconde il margine di incertezza e il team
 
 **Azione:** Chiedi "quanti work item riusciamo a chiudere entro il 15 gennaio?".
 
-**Risultato:** Almeno N work item nell'85% delle simulazioni e M nel 50%, tenendo conto delle festività del periodo riportate nel registro della capacità, con il suggerimento di trasformare il risultato in un piano di rilascio.
+**Risultato:** Almeno N work item nell'85% delle simulazioni e M nel 50%, le festività del periodo elencate tra le ipotesi (il calcolo non le sottrae) e il suggerimento di trasformare il risultato in un piano di rilascio.
 
 ## Utilizzo
 
@@ -35,7 +35,7 @@ Chiedi con parole tue ("quando sarà pronto", "previsione", "quanti work item en
 
 ## Input e output
 
-- Legge `PROJECT.md` (Definition of Workflow, lingua, registri), `TAILORING.md`, `CAPACITY.md`, il file della Definition of Workflow e lo strumento di issue tracking tramite `TOOLS.md`, usando l'agente `flow-data-scout` per lo storico.
+- Legge `PROJECT.md` (Definition of Workflow, lingua, registri), `TAILORING.md`, `CAPACITY.md`, il file della Definition of Workflow e lo strumento per le issue tramite `TOOLS.md`, usando l'agente `flow-data-scout` per lo storico.
 - Scrive uno snapshot, dopo conferma, nella cartella dei dati di flusso indicata nella sezione Working documents del progetto (di default `flow/`), nel formato di [`shared/registers/flow-snapshot.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/flow-snapshot.md).
 - Risponde nella conversazione; non genera documenti e non modifica nulla negli strumenti.
 

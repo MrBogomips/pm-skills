@@ -1,6 +1,6 @@
 ---
 source: "skills/budget-tracker/README.md"
-sourceHash: "211f26984dffe5f0"
+sourceHash: "372482eba23ee92c"
 title: "Guida alla skill budget-tracker"
 description: "Gestisce BUDGET.md (voci di budget, riserve, tariffe per ruolo e modifiche approvate) e monitora la spesa con l'earned value e la previsione a finire."
 ---
@@ -35,7 +35,7 @@ Tenere la spesa in un foglio di calcolo che nessuno riconcilia porta a sorprese 
 
 **Azione:** Chiedi "registra CR-004 nel budget".
 
-**Risultato:** Una riga in Modifiche approvate per la voce lavoro, con l'importo con segno e CR-004, verificata rispetto al registro delle modifiche e scritta dopo la tua conferma; l'importo originale della voce resta invariato.
+**Risultato:** Una riga nella sezione `Approved changes` per la voce lavoro, con l'importo con segno e CR-004, verificata rispetto al registro delle modifiche e scritta dopo la tua conferma; l'importo originale della voce resta invariato.
 
 ## Utilizzo
 
@@ -46,7 +46,7 @@ Chiedi con parole tue ("earned value", "quanto abbiamo speso", "previsione a fin
 - Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), la sezione `budget-tracker` di `TAILORING.md`, il registro del team (ruoli), il registro delle modifiche, il cronoprogramma e gli strumenti per costi, issue e cronoprogramma elencati in `TOOLS.md`.
 - Scrive `BUDGET.md` nel formato di [`shared/registers/budget.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/budget.md) e, una sola volta e con il tuo consenso, la riga `Budget register` in `PROJECT.md`.
 - Non scrive mai nello strumento dei costi.
-- Riceve in handoff le modifiche da altre skill (ad esempio dai verbali di riunione), le verifica rispetto alle proprie regole e restituisce gli ID assegnati.
+- Riceve in handoff le modifiche da altre skill (ad esempio da `/pm-skills:estimate`), le verifica rispetto alle proprie regole e restituisce gli ID delle voci che ha assegnato.
 
 ## Requisiti
 

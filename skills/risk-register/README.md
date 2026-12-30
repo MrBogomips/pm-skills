@@ -55,7 +55,7 @@ Ask in your own words ("add a risk: the payment provider may slip", "review the 
 
 - Reads `PROJECT.md` (declared in `AGENTS.md` or `CLAUDE.md`), the `risk-register` section of `TAILORING.md`, the
   decision log and the team register, and the project's tools by capability (issues, incidents, code, CI,
-  releases) as listed in `TOOLS.md`.
+  releases) as listed in `TOOLS.md`; with a lot to read, it dispatches the `project-activity-scout` agent.
 - Writes `RISKS.md` in the format of [`shared/registers/risks.md`](../../shared/registers/risks.md), and once, with
   your consent, the `Risk register` line in `PROJECT.md`.
 - Sends an escalation message only through a messaging tool declared with Mode `write`, after you agree.
@@ -69,6 +69,6 @@ what you tell it and says which sources it could not read.
 ## Limitations
 
 - Scores are Probability × Impact on a single scale; other scoring models are not supported.
-- What counts as high, and where high risks go, comes from the project's tailoring or the default (60% of the
-  highest score).
+- What counts as high comes from the project's tailoring or the default (60% of the highest score: 15 on a 1-5
+  scale). Where high risks go comes from the tailoring; without a rule, the skill asks.
 - No personal data and no judgment of people: a risk about people is stated as a delivery fact.

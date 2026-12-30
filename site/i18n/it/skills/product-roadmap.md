@@ -5,7 +5,7 @@ title: "Guida alla skill product-roadmap"
 description: "Redige e aggiorna la roadmap di prodotto (Product Goal, temi, orizzonti temporali) collegata a epic e rilasci, distinguendo gli impegni dalle intenzioni."
 ---
 
-Scrive e tiene aggiornata la roadmap di prodotto come documento Markdown: il Product Goal, i temi che lo sostengono e gli orizzonti temporali in cui sono previsti (ora, prossimamente, più avanti, oppure date specifiche). Ogni elemento è collegato a una epic nello strumento di gestione delle issue o a un rilascio ed è contrassegnato come impegno o intenzione in base alla fonte.
+Scrive e tiene aggiornata la roadmap di prodotto come documento Markdown: il Product Goal, i temi che lo sostengono e gli orizzonti temporali in cui sono previsti (ora, prossimamente, più avanti, oppure date specifiche). Ogni elemento è collegato a una epic nello strumento per le issue o a un rilascio ed è contrassegnato come impegno o intenzione in base alla fonte.
 
 ## Perché
 
@@ -15,7 +15,7 @@ Le roadmap perdono credibilità quando le intenzioni vengono lette come promesse
 
 ### Redigere la prima roadmap
 
-**Contesto:** Un nuovo prodotto ha epic nello strumento di gestione delle issue e un primo rilascio pianificato.
+**Contesto:** Un nuovo prodotto ha epic nello strumento per le issue e un primo rilascio pianificato.
 
 **Azione:** Chiedi "redigi la roadmap di prodotto".
 

@@ -1,6 +1,6 @@
 ---
 source: "skills/risk-register/README.md"
-sourceHash: "2ee346161785f5da"
+sourceHash: "0f013ca529cfbbfc"
 title: "Guida alla skill risk-register"
 description: "Gestisce RISKS.md, il registro di minacce e opportunità con valutazione, risposta, owner e data di revisione, e lo riesamina alla luce dei fatti del progetto."
 ---
@@ -23,7 +23,7 @@ Un elenco di rischi scritto al kick-off e mai più riaperto non protegge nessuno
 
 ### Revisionare i rischi arrivati a scadenza
 
-**Contesto:** La sessione si apre con "1 oltre la data di revisione".
+**Contesto:** La sessione si apre con "1 past their review date" (1 oltre la data di revisione).
 
 **Azione:** Chiedi "revisiona i rischi".
 
@@ -43,7 +43,7 @@ Formula la richiesta con parole tue ("aggiungi un rischio: il fornitore dei paga
 
 ## Input e output
 
-- Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `risk-register` di `TAILORING.md`, il registro delle decisioni e il registro del team, oltre agli strumenti di progetto elencati per funzionalità in `TOOLS.md` (ticket, incidenti, codice, CI, rilasci).
+- Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `risk-register` di `TAILORING.md`, il registro delle decisioni e il registro del team, oltre agli strumenti di progetto elencati per funzionalità in `TOOLS.md` (ticket, incidenti, codice, CI, rilasci); quando c'è molto da leggere, avvia l'agente `project-activity-scout`.
 - Scrive `RISKS.md` nel formato definito in [`shared/registers/risks.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/risks.md) e, una sola volta e con il tuo consenso, la riga `Risk register` in `PROJECT.md`.
 - Invia un messaggio di escalation solo tramite uno strumento di messaggistica dichiarato con Mode `write` e solo dopo una tua conferma.
 - Riceve le modifiche in handoff da altre skill (per esempio dai verbali di riunione), le verifica in base alle proprie regole e restituisce gli ID assegnati.
@@ -55,5 +55,5 @@ Serve un registro di progetto (`/pm-skills:project-setup`). Il registro degli st
 ## Limitazioni
 
 - I punteggi si calcolano come probabilità × impatto su un'unica scala; altri modelli di calcolo non sono previsti.
-- Quali rischi sono considerati alti e qual è la loro destinazione dipendono dal tailoring del progetto o dall'impostazione predefinita (60% del punteggio massimo).
+- Quali rischi sono considerati alti dipende dal tailoring del progetto o dall'impostazione predefinita (60% del punteggio massimo: 15 su una scala da 1 a 5). La destinazione dei rischi alti dipende dal tailoring; se manca una regola, la skill te la chiede.
 - Nel registro non entrano dati personali né giudizi sulle persone: un rischio legato alle persone viene formulato come un fatto che riguarda la consegna.

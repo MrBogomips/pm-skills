@@ -1,6 +1,6 @@
 ---
 source: "skills/inbox-triage/README.md"
-sourceHash: "74d47c5c44377669"
+sourceHash: "097271c0464c290d"
 title: "Guida alla skill inbox-triage"
 description: "Smista i file che arrivano nella cartella inbox del progetto, identifica cos'è ciascuno e indica quale skill deve occuparsene."
 ---
@@ -19,7 +19,7 @@ Il materiale arriva più velocemente di quanto un project manager riesca a smist
 
 **Azione:** Chiedi "smista l'inbox".
 
-**Risultato:** La skill mostra una tabella con l'instradamento di ciascun file (`meeting-minutes`, `change-request`, solo archiviazione, lascia nell'inbox, richiede uno strumento di trascrizione esterno); dopo la conferma, sposta i file e avvia il primo handoff.
+**Risultato:** La skill mostra una tabella con l'instradamento di ciascun file (`meeting-minutes`, `change-request`, solo archiviazione, lascia nell'inbox, richiede uno strumento di trascrizione esterno); dopo la conferma, sposta i file; poi esegue l'handoff di ogni file alla sua skill, uno alla volta, quando acconsenti per quel file.
 
 ### Inbox senza cartella dichiarata
 

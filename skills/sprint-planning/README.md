@@ -13,7 +13,7 @@ throughput or velocity from the issues tool, readiness from the Definition of Do
 A sprint planned on gut feeling overcommits in the sprint with a holiday in it, and discovers in the middle that half
 the items were never ready. This skill computes the available days from allocations and the project calendar,
 scales the forecast from recent sprints, ties candidate goals to the Product Goal, and flags what does not fit before
-the team commits. It writes the sprint into the issues tool only on your confirmation, item by item.
+the team commits. It writes the sprint into the issues tool only on your confirmation of an itemized list.
 
 ## Use cases
 
@@ -69,8 +69,9 @@ A capacity register (`/pm-skills:capacity-register`) for capacity; without it th
 
 ## Limitations
 
-- The forecast is a simple average of recent sprints scaled by availability, computed by a script; probabilistic forecasts belong to
-  `delivery-forecast`.
+- The forecast is a simple average of recent sprints, computed by a script. It is scaled by availability only when the
+  capacity register covers all of those sprints; otherwise it stays a simple average, and the skill says so.
+  Probabilistic forecasts belong to `delivery-forecast`.
 - Readiness is judged on what the issues tool shows against the Definition of Done; a missing DoD file narrows the
   check.
 - Never changes the backlog, its order or its estimates.

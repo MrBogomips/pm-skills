@@ -5,11 +5,11 @@ title: "Guida alla skill sprint-review"
 description: "Redige la Sprint Review, indicando cosa è stato consegnato rispetto allo Sprint Goal e alla Definition of Done, cosa non è stato consegnato e perché."
 ---
 
-Il documento riporta lo Sprint Goal precisando se è stato raggiunto, gli elementi consegnati con le prove del rispetto della Definition of Done, quelli non consegnati e il relativo motivo; raccoglie inoltre il feedback degli stakeholder e le proposte di adattamento del Product Backlog. I fatti provengono dallo strumento di gestione dei ticket e dall'agente `project-activity-scout`, mentre il feedback arriva dagli appunti o dallo strumento per le riunioni.
+Il documento riporta lo Sprint Goal precisando se è stato raggiunto, gli elementi consegnati con le prove del rispetto della Definition of Done, quelli non consegnati e il relativo motivo; raccoglie inoltre il feedback degli stakeholder e le proposte di adattamento del Product Backlog. I fatti provengono dallo strumento per le issue e dall'agente `project-activity-scout`, mentre il feedback arriva dagli appunti o dallo strumento per le riunioni.
 
 ## Perché
 
-Una Sprint Review che elenca ogni ticket chiuso nasconde quelli completati nel tracker ma non rilasciabili, e il feedback raccolto durante la riunione va perso prima della pianificazione successiva. Questa skill considera consegnato un elemento solo se ci sono prove del rispetto della Definition of Done e riporta sulla base dei fatti perché il resto non è stato consegnato. Registra il feedback per ruolo, lo trasforma in proposte di adattamento del Product Backlog e instrada i nuovi rischi e le nuove decisioni verso i rispettivi registri.
+Una Sprint Review che elenca ogni ticket chiuso nasconde quelli completati nello strumento per le issue ma non rilasciabili, e il feedback raccolto durante la riunione va perso prima della pianificazione successiva. Questa skill considera consegnato un elemento solo se ci sono prove del rispetto della Definition of Done e riporta sulla base dei fatti perché il resto non è stato consegnato. Registra il feedback per ruolo, lo trasforma in proposte di adattamento del Product Backlog e instrada i nuovi rischi e le nuove decisioni verso i rispettivi registri.
 
 ## Casi d'uso
 
@@ -37,7 +37,7 @@ Chiedi con parole tue ("Sprint Review", "cosa ha consegnato lo Sprint") oppure e
 
 - Legge `PROJECT.md` (framework, Definition of Done, tipo di contratto, convenzioni di denominazione, lingua, registri), `TAILORING.md`, `RISKS.md`, `DECISIONS.md`, `STAKEHOLDERS.md`, il piano dello Sprint, gli appunti o lo strumento per le riunioni e gli strumenti del progetto tramite `TOOLS.md`.
 - Scrive una Sprint Review nella cartella della sezione Working documents del progetto, assegnandole il nome con `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/sprint-review.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/sprint-review.md).
-- Su richiesta, crea gli elementi del Product Backlog accettati tramite uno strumento di gestione dei ticket dichiarato con Mode `write`, solo dopo la conferma dell'elenco dettagliato.
+- Su richiesta, crea gli elementi del Product Backlog accettati tramite uno strumento per le issue dichiarato con Mode `write`, solo dopo la conferma dell'elenco dettagliato.
 
 ## Requisiti
 
@@ -45,6 +45,6 @@ Un registro di progetto (`/pm-skills:project-setup`) e un registro degli strumen
 
 ## Limitazioni
 
-- Valuta il completamento in base a ciò che mostrano gli strumenti; se manca un file con la Definition of Done, si limita allo stato nel tracker.
+- Valuta il completamento in base a ciò che mostrano gli strumenti; se manca un file con la Definition of Done, si limita allo stato nello strumento per le issue.
 - Non registra mai direttamente rischi o decisioni: passa le proposte a `/pm-skills:risk-register` e `/pm-skills:decision-log`.
 - Non invia mai la Sprint Review: per farlo usa `/pm-skills:publish-deliverable`.

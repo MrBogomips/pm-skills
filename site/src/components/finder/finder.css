@@ -30,7 +30,7 @@ html:not(.js) .finder .js-only { display: none; }
 .need .need__title { margin: 0; color: var(--ink); font: 500 var(--fs-h3)/1.25 var(--font-display); letter-spacing: -.01em; }
 .need p:not(.need__title) { margin: .25rem 0 0; color: var(--ink-2); font-size: var(--fs-small); }
 .need__skill a { display: inline-block; margin-right: .75rem; color: var(--ink); font-size: var(--fs-body); }
-.need__skill b { font-weight: 600; }
+.need__skill a code { font-weight: 600; }
 .need__skill span[data-does] { display: block; margin-top: .15rem; }
 .need code { font-size: .92em; overflow-wrap: anywhere; }
 @media (min-width: 56rem) { .home .need { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); } .home .need__skill { margin: 0; } }

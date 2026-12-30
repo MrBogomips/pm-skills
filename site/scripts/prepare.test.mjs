@@ -97,13 +97,14 @@ test("checkCatalog names skills missing on either side", () => {
   assert.throws(() => checkCatalog(["a", "c"], ["a", "b"]), /README\.md lists c.*skills\/b is missing/);
 });
 
-test("skillsIndexPage keeps the components section with links to the skill pages", () => {
+test("skillsIndexPage keeps the components and the agents, with links to the skill pages", () => {
   const readme = "# p\n\n## Included components\n\n| Skill | Domain |\n|---|---|\n| [`estimate`](skills/estimate/README.md) | Finance |\n\nSee the [guide](docs/index.md).\n\n## Agents\n\n- a\n";
   const page = skillsIndexPage(readme, undefined);
   assert.match(page, /\[`estimate`\]\(\/pm-skills\/skills\/estimate\/\)/);
   assert.match(page, /blob\/main\/docs\/index\.md/);
-  assert.doesNotMatch(page, /## Agents/);
+  assert.match(page, /## Agents\n\n- a\n/);
   assert.throws(() => skillsIndexPage("# p\n", undefined), /Included components/);
+  assert.throws(() => skillsIndexPage("# p\n\n## Included components\n\nx\n", undefined), /Agents/);
 });
 
 test("rewriteLinks escapes a stray tag outside code and keeps it inside code", () => {
