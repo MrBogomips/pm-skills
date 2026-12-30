@@ -29,10 +29,29 @@ const TITLE_SUFFIX = " · pm-skills";
 export const TITLE_LENGTH = Object.freeze({ min: 30, max: 60 });
 export const DESCRIPTION_LENGTH = Object.freeze({ min: 70, max: 160 });
 
-/** Titles of the translated pages, chosen here rather than by the translator. */
+/** Titles of the translated pages that are not of a skill, chosen here rather than by the translator. */
+const PAGE_TITLES = Object.freeze({
+  it: {
+    start: "Installazione e primi passi",
+    "skills/index": "Tutte le skill, per dominio",
+    "guide/overview": "pm-skills in breve",
+    "guide/registers": "Registri e custodi",
+    "guide/relations": "Registri e skill, chi lavora con chi",
+    "guide/principles": "I principi del plugin",
+    "guide/folders": "Le cartelle del progetto",
+    "guide/a-week": "Una settimana con Acme Portal",
+    "guide/running-project": "Progetto già in corso",
+    "guide/meetings": "Le riunioni, dalla scheda al verbale",
+    "guide/inbox": "L'inbox e lo smistamento",
+    "guide/actions": "Azioni e backlog del PM",
+  },
+});
 export const TITLES = Object.freeze({
-  it: (id) =>
-    id === "start" ? "Installazione e primi passi" : id === "skills/index" ? "Tutte le skill, per dominio" : `Guida alla skill ${id.replace(/^skills\//, "")}`,
+  it: (id) => {
+    const title = PAGE_TITLES.it[id] ?? (id.startsWith("skills/") ? `Guida alla skill ${id.replace(/^skills\//, "")}` : undefined);
+    if (!title) throw new Error(`${id}: no Italian title in scripts/i18n.mjs`);
+    return title;
+  },
 });
 
 /** The hash of the English text a translation is made from: the page's description and body. */
@@ -98,6 +117,9 @@ export function renderTranslation({ source, sourceHash, title, description, body
   return `---\n${lines.join("\n")}\n---\n\n${body.trim()}\n`;
 }
 
+/** The components a page shows, in their order. */
+const markers = (body) => (body.match(/<!-- site: [^\n]*?-->/g) ?? []).join("\n");
+
 /**
  * Where a page's translation stands: `fresh` (its hash matches the English text), `stale` (it was made
  * from another version), `missing`, or `invalid` (malformed, of another source, or with metadata the
@@ -115,7 +137,11 @@ export function translationState(page, text, where) {
     return { state: "invalid", problem: `${where}: source ${translation.fields.source}, but the page comes from ${page.source}` };
   }
   if (!translation.body) return { state: "invalid", problem: `${where}: empty body` };
-  return { state: translation.fields.sourceHash === hashOf(page) ? "fresh" : "stale", translation };
+  const fresh = translation.fields.sourceHash === hashOf(page);
+  if (fresh && markers(translation.body) !== markers(page.body)) {
+    return { state: "invalid", problem: `${where}: its "<!-- site: ... -->" lines are not those of ${page.source}` };
+  }
+  return { state: fresh ? "fresh" : "stale", translation };
 }
 
 /** Links to the site's pages, outside code fences and code spans, sent to the same page in `lang`. */

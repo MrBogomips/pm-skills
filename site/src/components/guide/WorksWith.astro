@@ -1,0 +1,44 @@
+---
+// What a skill or an agent reads, writes and works with, in both directions. On every skill page and in the view of the relations.
+import { pageLanguage, pickLabels } from "@mrbogomips/components";
+import { agents, anchorOf, base, pageOf, proposersTo, startersOf, suggestersOf, tools, type Lang } from "./relations";
+import "./guide.css";
+
+interface Props {
+  name: string;
+}
+
+const LABELS = {
+  en: { keeps: "Keeps", reads: "Reads", proposes: "Proposes entries to", receives: "Receives entries from", suggests: "Suggests", suggested: "Suggested by", starts: "Starts", started: "Started by", facts: "Uses facts from", writes: "Writes" },
+  it: { keeps: "Tiene", reads: "Legge", proposes: "Propone voci a", receives: "Riceve voci da", suggests: "Suggerisce", suggested: "È suggerita da", starts: "Avvia", started: "È avviato da", facts: "Usa i fatti raccolti da", writes: "Scrive" },
+};
+
+const { name } = Astro.props;
+const lang = pageLanguage(Astro.locals, Astro.currentLocale) as Lang;
+const t = pickLabels(LABELS, lang, "works-with");
+const tool = tools[name];
+if (!tool) throw new Error(`WorksWith: ${name} is not in relations.json`);
+const registers = (list: string[]) => list.map((file) => [file, `${base(lang)}guide/relations/#${anchorOf(file)}`] as const);
+const pages = (list: string[]) => list.map((other) => [other, pageOf(lang, other)] as const);
+const rows = [
+  { label: t.keeps, links: registers(tool.creates) },
+  { label: t.reads, links: registers(tool.reads), note: tool.readsNote?.[lang] },
+  { label: t.proposes, links: pages(tool.proposesTo) },
+  { label: t.receives, links: pages(proposersTo(name)) },
+  { label: t.suggests, links: pages(tool.suggests) },
+  { label: t.suggested, links: pages(suggestersOf(name)) },
+  { label: t.starts, links: pages(tool.starts) },
+  { label: t.started, links: pages(startersOf(name)) },
+  { label: t.facts, links: pages(tool.agent ? tool.worksWith.filter((other) => agents.includes(other)) : []) },
+  { label: t.writes, links: [], note: tool.writes?.[lang] },
+].filter(({ links, note }) => links.length || note);
+---
+
+<dl class="works">
+  {rows.map(({ label, links, note }) => (
+    <div>
+      <dt>{label}</dt>
+      <dd>{links.map(([text, href]) => <a href={href}><code translate="no">{text}</code></a>)}{note && <span>{note}</span>}</dd>
+    </div>
+  ))}
+</dl>

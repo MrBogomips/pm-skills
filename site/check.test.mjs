@@ -26,7 +26,7 @@ test("siteLinks finds links to the site's pages, not GitHub URLs that contain th
 });
 
 test("generated pages are English only", () => {
-  for (const id of ["404", "start", "skills/index", "skills/estimate"]) assert.ok(isEnglishOnly(id), id);
+  for (const id of ["404", "start", "skills/index", "skills/estimate", "guide/registers"]) assert.ok(isEnglishOnly(id), id);
   for (const id of ["index", "agents/flow-data-scout"]) assert.ok(!isEnglishOnly(id), id);
 });
 

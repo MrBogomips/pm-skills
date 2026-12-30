@@ -1,0 +1,5 @@
+{
+  "product": ["../skills/*/SKILL.md", "../agents/*.md"],
+  "relations": "src/data/relations.json",
+  "otherProducts": [{ "name": "Monday.com" }]
+}

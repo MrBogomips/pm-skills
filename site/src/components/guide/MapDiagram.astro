@@ -1,0 +1,53 @@
+---
+// Drawn, because the layout carries meaning: what happens on the left, the registers in the middle, what comes out on the right.
+import DiagramFrame from "@mrbogomips/components/DiagramFrame.astro";
+import DiagramBox from "@mrbogomips/components/DiagramBox.astro";
+import DiagramArrow from "@mrbogomips/components/DiagramArrow.astro";
+import { pageLanguage, pickLabels } from "@mrbogomips/components";
+import { groups, registers, RULES, type Lang } from "./relations";
+
+const LABELS = {
+  en: {
+    title: "From everyday work to the reports",
+    description:
+      "On the left, what happens: meetings, incoming material, the start of the project, the scope of the work. The skills draw proposals from it. In the middle, the registers, written only by their keepers after you confirm: decisions and actions, risks and changes, schedule and cost, people; below them, the three registers with the project's rules, read by the skills that need them. On the right, what the registers feed: status report, meeting brief, PM backlog, forecasts and plans, gate review.",
+    happens: "WHAT HAPPENS", kept: "REGISTERS, ONE PER KIND", out: "WHAT COMES OUT",
+    meetings: "Meetings", incoming: "Incoming material", start: "Start of the project", scope: "Scope of the work",
+    report: "Status report", brief: "Meeting brief", backlog: "PM backlog", plans: "Forecasts and plans", gate: "Gate review",
+    proposals: "proposals,", confirmed: "you confirm", reading: "read", rules: "Project rules, read by the skills",
+  },
+  it: {
+    title: "Dal lavoro di ogni giorno ai report",
+    description:
+      "A sinistra ciò che accade: riunioni, materiale in arrivo, avvio del progetto, ambito del lavoro. Le skill ne ricavano proposte. Al centro i registri, scritti solo dalle skill custodi dopo la tua conferma: decisioni e azioni, rischi e modifiche, tempi e costi, persone; sotto, i tre registri con le regole del progetto, letti dalle skill a cui servono. A destra ciò che i registri alimentano: report di avanzamento, scheda della riunione, backlog del PM, previsioni e piani, revisione di fase.",
+    happens: "CIÒ CHE ACCADE", kept: "REGISTRI, UNO PER TIPO", out: "CIÒ CHE NE ESCE",
+    meetings: "Riunioni", incoming: "Materiale in arrivo", start: "Avvio del progetto", scope: "Ambito del lavoro",
+    report: "Report di avanzamento", brief: "Scheda della riunione", backlog: "Backlog del PM", plans: "Previsioni e piani", gate: "Revisione di fase",
+    proposals: "proposte,", confirmed: "poi conferma", reading: "lettura", rules: "Regole del progetto, lette dalle skill",
+  },
+};
+
+const lang = pageLanguage(Astro.locals, Astro.currentLocale) as Lang;
+const t = pickLabels(LABELS, lang, "map");
+const sources = [[t.meetings, "meeting-minutes"], [t.incoming, "inbox-triage"], [t.start, "project-charter"], [t.scope, "wbs-builder"]] as const;
+const results = [[t.report, "status-report"], [t.brief, "meeting-prep"], [t.backlog, "action-log"], [t.plans, "release-plan"], [t.gate, "phase-gate-review"]] as const;
+const filesOf = (group: string) =>
+  Object.keys(registers).filter((file) => registers[file]!.group === group).map((file) => file.replace(/\.md$/, "")).join(" · ");
+---
+
+<DiagramFrame title={t.title} description={t.description} width={800} height={430} number={1} lang={Astro.currentLocale}>
+  <text class="mb-dg-tag" x="85" y="22" text-anchor="middle">{t.happens}</text>
+  <text class="mb-dg-tag" x="400" y="22" text-anchor="middle">{t.kept}</text>
+  <text class="mb-dg-tag" x="713" y="22" text-anchor="middle">{t.out}</text>
+  <rect class="mb-dg-group" x="262" y="36" width="276" height="300" />
+  {sources.map(([title, skill], i) => <DiagramBox x={4} y={52 + i * 72} w={162} h={52} title={title} detail={skill} />)}
+  {Object.keys(groups).filter((key) => key !== RULES).map((key, i) => <DiagramBox x={276} y={52 + i * 70} w={248} h={56} title={groups[key]![lang]} detail={filesOf(key)} />)}
+  {results.map(([title, skill], i) => <DiagramBox x={626} y={44 + i * 58} w={170} h={50} title={title} detail={skill} ink={2} />)}
+  <DiagramArrow points={[[172, 186], [262, 186]]} hot />
+  <text class="mb-dg-tag" x="214" y="160" text-anchor="middle">{t.proposals}</text>
+  <text class="mb-dg-tag" x="214" y="175" text-anchor="middle">{t.confirmed}</text>
+  <DiagramArrow points={[[538, 186], [620, 186]]} />
+  <text class="mb-dg-tag" x="579" y="175" text-anchor="middle">{t.reading}</text>
+  <DiagramBox x={200} y={366} w={400} h={56} title={t.rules} detail={filesOf(RULES)} ink={3} />
+  <DiagramArrow points={[[400, 366], [400, 338]]} dashed />
+</DiagramFrame>

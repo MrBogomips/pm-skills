@@ -3,6 +3,8 @@ title: "L'agente flow-data-scout"
 description: "Raccoglie i passaggi di stato dei work item in un CSV per metriche di flusso, previsioni di consegna e piani di rilascio."
 ---
 
+import WorksWith from "../../../../components/guide/WorksWith.astro";
+
 L’agente `flow-data-scout` raccoglie lo storico dei work item di un progetto: quando ciascuno è entrato in ogni stato.
 
 ## Che cosa fa
@@ -22,6 +24,12 @@ Lo richiamano tre skill; non lo chiedi direttamente.
 ## Che cosa riceve e restituisce
 
 Riceve il percorso di `PROJECT.md`, il periodo (180 giorni per impostazione predefinita), la board o il progetto da leggere e i tipi di work item da includere. Restituisce lo snapshot CSV, il periodo e l’ambito coperti, le lacune nello storico e l’esito della verifica di ogni fonte. La skill che lo ha chiamato convalida e salva lo snapshot.
+
+## Lavora con
+
+<WorksWith name="flow-data-scout" />
+
+Il quadro completo è in [Chi lavora con chi](/pm-skills/it/guide/relations/#flow-data-scout).
 
 ## Limiti e modello
 

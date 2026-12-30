@@ -1,0 +1,57 @@
+---
+// Drawn, because the layout carries meaning: the course of a meeting along the top, the four ways of a change request side by side.
+import DiagramFrame from "@mrbogomips/components/DiagramFrame.astro";
+import DiagramBox from "@mrbogomips/components/DiagramBox.astro";
+import DiagramArrow from "@mrbogomips/components/DiagramArrow.astro";
+import { pageLanguage, pickLabels } from "@mrbogomips/components";
+
+const LABELS = {
+  en: {
+    title: "The course of a meeting",
+    description:
+      "meeting-prep prepares the brief, then the meeting is held. meeting-minutes writes the draft of the minutes and proposes decisions, risks and actions to the keepers, which return the IDs; the minutes are issued, and publish-deliverable distributes them without the internal notes. For each change request raised you choose one of four options: record it as proposed, assess it now, record it and reject it at once, or do not record it and leave it only in the internal notes.",
+    brief: "Brief", meeting: "Meeting", held: "you hold it", draft: "Draft of the minutes", proposals: "proposals", keepers: "Keepers", oneByOne: "one at a time",
+    ids: "IDs of the entries", issued: "Minutes issued", out: "Distribution", request: "change request", which: "Which option?", choose: "you choose",
+    record: "Record it", recordNote: "proposed, to be assessed", assess: "Assess it now", assessNote: "the impacts, now",
+    reject: "Record and reject", rejectNote: "by whoever may do so", leave: "Do not record it", leaveNote: "internal notes only",
+  },
+  it: {
+    title: "Il giro di una riunione",
+    description:
+      "meeting-prep prepara la scheda, poi si tiene la riunione. meeting-minutes scrive la bozza del verbale e propone decisioni, rischi e azioni alle skill custodi, che restituiscono gli ID; il verbale viene emesso e publish-deliverable lo distribuisce senza le note interne. Per ogni richiesta di modifica emersa scegli una di quattro strade: registrarla come proposta, valutarla subito, registrarla e respingerla subito, oppure non registrarla e lasciarla solo nelle note interne.",
+    brief: "Scheda", meeting: "Riunione", held: "la tieni tu", draft: "Bozza del verbale", proposals: "proposte", keepers: "Skill custodi", oneByOne: "una alla volta",
+    ids: "ID delle voci", issued: "Verbale emesso", out: "Distribuzione", request: "richiesta di modifica", which: "Quale strada?", choose: "la scegli tu",
+    record: "Registrarla", recordNote: "proposta, da valutare", assess: "Valutarla subito", assessNote: "gli impatti, ora",
+    reject: "Registrare e respingere", rejectNote: "da chi ne ha l’autorità", leave: "Non registrarla", leaveNote: "solo nelle note interne",
+  },
+};
+
+const t = pickLabels(LABELS, pageLanguage(Astro.locals, Astro.currentLocale), "meeting");
+const ways = [[t.record, t.recordNote], [t.assess, t.assessNote], [t.reject, t.rejectNote], [t.leave, t.leaveNote]] as const;
+---
+
+<DiagramFrame title={t.title} description={t.description} width={800} height={400} number={1} lang={Astro.currentLocale}>
+  <DiagramBox x={4} y={20} w={150} h={54} title={t.brief} detail="meeting-prep" />
+  <DiagramArrow points={[[154, 47], [190, 47]]} />
+  <DiagramBox x={190} y={20} w={130} h={54} title={t.meeting} detail={t.held} ink={3} />
+  <DiagramArrow points={[[320, 47], [356, 47]]} />
+  <DiagramBox x={356} y={20} w={190} h={54} title={t.draft} detail="meeting-minutes" main />
+  <DiagramArrow points={[[546, 47], [626, 47]]} hot />
+  <text class="mb-dg-tag" x="584" y="36" text-anchor="middle">{t.proposals}</text>
+  <DiagramBox x={626} y={20} w={170} h={54} title={t.keepers} detail={t.oneByOne} ink={2} />
+  <DiagramArrow points={[[711, 74], [711, 128]]} />
+  <text class="mb-dg-tag" x="703" y="106" text-anchor="end">{t.ids}</text>
+  <DiagramBox x={626} y={128} w={170} h={54} title={t.issued} detail="issued" />
+  <DiagramArrow points={[[711, 182], [711, 232]]} />
+  <DiagramBox x={626} y={232} w={170} h={54} title={t.out} detail="publish-deliverable" />
+  <DiagramArrow points={[[451, 74], [451, 128]]} />
+  <text class="mb-dg-tag" x="443" y="106" text-anchor="end">{t.request}</text>
+  <DiagramBox x={346} y={128} w={210} h={54} title={t.which} detail={t.choose} ink={3} />
+  <path class="mb-dg-line" d="M451 182 V262 M74 262 H590" />
+  {ways.map(([title, detail], i) => (
+    <>
+      <DiagramArrow points={[[74 + i * 172, 262], [74 + i * 172, 312]]} />
+      <DiagramBox x={4 + i * 172} y={312} w={164} h={56} title={title} detail={detail} ink={i === 3 ? 3 : undefined} />
+    </>
+  ))}
+</DiagramFrame>

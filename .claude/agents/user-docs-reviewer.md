@@ -27,10 +27,11 @@ From the caller: the base branch (default `main`) or the list of changed files. 
 ## What to check
 
 - **Coverage**: every skill, agent, register and document type the change adds is in the guide where a user would look
-  for it; every one it removes or renames is gone from it. `docs/skills.md` lists every skill.
+  for it; every one it removes or renames is gone from it. The components table of `README.md` lists every
+  skill, and `site/src/data/relations.json` says what each skill and agent reads, writes and works with.
 - **Truth**: what a page says a skill does, reads, writes or asks matches its `SKILL.md`; register names, keepers and
   file names match `shared/registers/` and `shared/handoff.md`; folder patterns match what the skills do.
-- **Frontmatter**: `title`, `area` (`plugin` or a performance domain) and `type` (`concept` for why and how it
+- **Frontmatter**: `title`, `description`, `area` (`plugin` or a performance domain) and `type` (`concept` for why and how it
   works, `operational` for how to do a job) fit the page's content, not only the validator's vocabulary.
 - **Audience**: pages speak to the people who use the plugin; nothing about this repository's harness, tests or
   release process, no client names (examples use the invented Acme project).
@@ -45,7 +46,7 @@ From the caller: the base branch (default `main`) or the list of changed files. 
 
 | # | Severity | Page | Finding | Change that caused it |
 |---|---|---|---|---|
-| 1 | high | docs/skills.md | `inbox-triage` is missing | skills/inbox-triage/ added |
+| 1 | high | docs/inbox.md | `inbox-triage` is missing | skills/inbox-triage/ added |
 ```
 
 Severity: **high** when the guide states something false or omits a component the change added; **medium** when a

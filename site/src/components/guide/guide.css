@@ -1,0 +1,23 @@
+.works { margin: 1rem 0 2rem; }
+.works > div { display: grid; grid-template-columns: 11rem 1fr; gap: .25rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--sl-color-hairline-light, currentColor); margin: 0 !important; }
+.works dt { font-weight: 600; margin: 0; }
+.works dd { margin: 0 !important; display: flex; flex-wrap: wrap; gap: .35rem .9rem; padding: 0; }
+.works dd > * { margin: 0 !important; }
+
+.rel nav > div { margin: 0 0 1rem !important; display: grid; grid-template-columns: 11rem 1fr; }
+.rel nav .rel__list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 !important; }
+.rel nav p { margin: 0 !important; font-weight: 600; }
+.rel nav a { margin: 0 !important; padding: .2rem .7rem; border: 1px solid currentColor; border-radius: 99px; text-decoration: none; font-size: .9rem; }
+.rel nav .rel__names a { border: 0; padding: .1rem 0; margin-inline-end: .6rem !important; text-decoration: underline; }
+.rel nav a[aria-current="true"] { background: var(--sl-color-text); color: var(--sl-color-bg); }
+.rel nav a[aria-current="true"] code { background: none; color: inherit; }
+/* One item at a time: the one in the address, or the risk register. The search leads to the heading inside a section. */
+.rel:has(section:target, section :target) section:not(:target, :has(:target)), .rel:not(:has(section:target, section :target)) section:not(#risks) { display: none; }
+.rel section { border-top: 4px solid currentColor; padding-top: 1rem; margin-top: 1.5rem !important; scroll-margin-top: 8rem; }
+.rel section:focus { outline: none; }
+.rel section h2 { margin-top: 0 !important; padding-top: 0 !important; border: 0 !important; font-size: 1.5rem; }
+
+@media (max-width: 40rem) {
+  .works > div, .rel nav > div { grid-template-columns: 1fr; }
+  .rel nav > div { gap: .4rem; }
+}

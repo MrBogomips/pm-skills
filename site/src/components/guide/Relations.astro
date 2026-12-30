@@ -1,0 +1,75 @@
+---
+// The view of the relations: one register, skill or agent at a time, each with its address (#risks, #status-report).
+// The choice is CSS (:target), so it works without scripts and from the keyboard.
+import { pageLanguage, pickLabels } from "@mrbogomips/components";
+import { agents, anchorOf, groups, pageOf, proposersTo, readersOf, registers, RULES, skills, tools, type Lang } from "./relations";
+import WorksWith from "./WorksWith.astro";
+import "./guide.css";
+
+const LABELS = {
+  en: {
+    choose: "Registers, skills and agents", skills: "Skills", agents: "Agents", keeper: "Written only by", from: "Receives entries from", readers: "Read by",
+    project: "every skill", tools: "the skills that use a tool of the project", tailoring: "the skills that can be adapted to the project",
+    openSkill: "Open the skill’s page", openAgent: "Open the agent’s page",
+  },
+  it: {
+    choose: "Registri, skill e agenti", skills: "Skill", agents: "Agenti", keeper: "Lo scrive solo", from: "Riceve voci da", readers: "Lo leggono",
+    project: "tutte le skill", tools: "le skill che usano uno strumento del progetto", tailoring: "le skill che si possono adattare al progetto",
+    openSkill: "Apri la pagina della skill", openAgent: "Apri la pagina dell’agente",
+  },
+};
+
+const lang = pageLanguage(Astro.locals, Astro.currentLocale) as Lang;
+const t = pickLabels(LABELS, lang, "relations");
+const all = Object.entries(registers);
+const readBy: Record<string, string> = { "PROJECT.md": t.project, "TOOLS.md": t.tools, "TAILORING.md": t.tailoring };
+// project-setup keeps two registers, and what is proposed to it is always a tool.
+const from = (file: string, keeper: string) => (file === "PROJECT.md" ? [] : proposersTo(keeper));
+---
+
+<div class="rel" data-rel>
+  <nav aria-label={t.choose}>
+    {Object.entries(groups).map(([key, group]) => (
+      <div><p>{group[lang]}</p><div class="rel__list">{all.filter(([, r]) => r.group === key).map(([file, r]) => <a href={`#${anchorOf(file)}`}>{r[lang]}</a>)}</div></div>
+    ))}
+    {[[t.skills, skills], [t.agents, agents]].map(([label, names]) => (
+      <div class="rel__names"><p>{label}</p><div class="rel__list">{(names as string[]).map((name) => <a href={`#${name}`}><code translate="no">{name}</code></a>)}</div></div>
+    ))}
+  </nav>
+  <div>
+    {all.map(([file, r]) => (
+      <section id={anchorOf(file)} tabindex="-1">
+        <h2 id={`${anchorOf(file)}-name`}>{r[lang]} <code translate="no">{file}</code></h2>
+        <dl class="works">
+          <div><dt>{t.keeper}</dt><dd><a href={pageOf(lang, r.keeper)}><code translate="no">{r.keeper}</code></a></dd></div>
+          {from(file, r.keeper).length > 0 && <div><dt>{t.from}</dt><dd>{from(file, r.keeper).map((name) => <a href={`#${name}`}><code translate="no">{name}</code></a>)}</dd></div>}
+          <div><dt>{t.readers}</dt><dd>{r.group === RULES ? readBy[file] : readersOf(file).map((name) => <a href={`#${name}`}><code translate="no">{name}</code></a>)}</dd></div>
+        </dl>
+      </section>
+    ))}
+    {[...skills, ...agents].map((name) => (
+      <section id={name} tabindex="-1">
+        <h2 id={`${name}-name`}><code translate="no">{name}</code></h2>
+        <WorksWith name={name} />
+        <p><a href={pageOf(lang, name)}>{tools[name]!.agent ? t.openAgent : t.openSkill}</a></p>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  // Marks the current item in the list, and moves the focus to what was opened.
+  const root = document.querySelector<HTMLElement>("[data-rel]")!;
+  const mark = (move: boolean) => {
+    // From the address, not :target, which is not set yet when a page opens on an anchor.
+    const opened = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest<HTMLElement>("[data-rel] section");
+    const current = opened ?? root.querySelector<HTMLElement>("section#risks")!;
+    root.querySelectorAll("nav a").forEach((link) => {
+      if (link.getAttribute("href") === `#${current.id}`) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+    if (move) current.focus({ preventScroll: true });
+  };
+  mark(false);
+  addEventListener("hashchange", () => mark(true));
+</script>

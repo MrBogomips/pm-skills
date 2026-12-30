@@ -34,6 +34,11 @@ test("a translation made from the current English text is fresh", () => {
   assert.equal(s.translation.fields.title, "Guida alla skill risk-register");
 });
 
+test("every translated page has a title, and a page without one is named", () => {
+  assert.equal(TITLES.it("guide/overview"), "pm-skills in breve");
+  assert.throws(() => TITLES.it("guide/none"), /guide\/none: no Italian title/);
+});
+
 test("a translation made from another version of the README is stale", () => {
   const changed = skillContent("risk-register", README.replace("Because.", "Because it matters."));
   assert.notEqual(hashOf(changed), hashOf(page));
@@ -96,4 +101,11 @@ test("fitDescription normalizes a description without cutting it", () => {
 test("orphansOf names translation files no page comes from any more", () => {
   const list = (root) => [`${root}/skills/risk-register.md`, `${root}/skills/old-name.md`, `${root}/start.md`];
   assert.deepEqual(orphansOf([page, { id: "start" }], list), ["i18n/it/skills/old-name.md"]);
+});
+
+test("a translation that lost a component line is invalid", () => {
+  const shown = { ...page, body: `${page.body}\n\n<!-- site: Map -->` };
+  const text = (body) => renderTranslation({ ...parseTranslation(translation(), "x").fields, sourceHash: hashOf(shown), body });
+  assert.equal(translationState(shown, text("Testo.\n\n<!-- site: Map -->"), "x").state, "fresh");
+  assert.match(translationState(shown, text("Testo."), "x").problem, /lines are not those of/);
 });

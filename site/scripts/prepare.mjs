@@ -8,6 +8,8 @@
 //   skill, then README.md's components table, the paragraphs that follow it and the agents;
 // - src/content/docs/start.md, the install and quick start page, from the sections of README.md that
 //   say how to install and use the plugin;
+// - src/content/docs/guide/<name>.md, the user guide, one page per file of docs/. A line
+//   `<!-- site: Name -->` there becomes the component src/components/guide/Name.astro;
 // - src/generated/skills.json, the plugin's version and, for the finder, the needs each skill answers.
 // In every page, in both languages, the first citation of a skill or an agent in a section links its page.
 // Each page also gets its translation, from site/i18n/<lang>/ (scripts/i18n.mjs), while the translation
@@ -34,6 +36,9 @@ export const REPO_URL = "https://github.com/MrBogomips/pm-skills";
 const MAX_DESCRIPTION = 160;
 const MIN_DESCRIPTION = 70;
 
+/** Sections of README.md that a page of the guide links to, and where the site shows them. */
+const README_PAGES = Object.freeze({ "#installation": "start/", "#included-components": "skills/" });
+
 /** README.md sections, in this order, that make the install and quick start page. */
 export const START_SECTIONS = Object.freeze(["Installation", "Quick start", "Hooks", "Requirements", "Limitations"]);
 export const START_FRONT = Object.freeze({
@@ -50,9 +55,9 @@ export function splitFrontMatter(markdown, where = "front matter") {
   const text = markdown.replace(/\r\n/g, "\n");
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) return { fields: {}, body: text };
+  const lines = m[1].split("\n");
   const fields = Object.fromEntries(
-    m[1]
-      .split("\n")
+    lines
       .map((l) => /^([A-Za-z][\w-]*):\s*(.*)$/.exec(l))
       .filter(Boolean)
       .map(([, k, v]) => {
@@ -61,6 +66,8 @@ export function splitFrontMatter(markdown, where = "front matter") {
         return [k, value];
       }),
   );
+  const continued = lines.find((l) => /^\s+\S/.test(l));
+  if (continued) throw new Error(`${where}: "${continued.trim()}": write each value on one line`);
   return { fields, body: text.slice(m[0].length) };
 }
 
@@ -90,7 +97,7 @@ export function describe(summary, where) {
 
 /**
  * Rewrites the relative links of a Markdown text written at `fromDir` (repository-relative): a link
- * to a skill's README goes to its site page, any other file to the repository on GitHub. Absolute
+ * to a skill's README or to a page of the guide goes to its site page, any other file to the repository on GitHub. Absolute
  * links, anchors and the text of code fences and code spans are left alone. A `<` outside code is
  * escaped: the READMEs hold no HTML, and a stray tag (GitHub drops it) would break the page.
  */
@@ -102,11 +109,14 @@ export function rewriteLinks(markdown, fromDir) {
     if (resolved.startsWith("..")) throw new Error(`${fromDir || "."}: link ${target} leaves the repository`);
     const skill = /^skills\/([a-z0-9-]+)\/README\.md$/.exec(resolved);
     if (skill) return `${BASE}skills/${skill[1]}/${anchor}`;
+    const guide = /^docs\/([a-z0-9-]+)\.md$/.exec(resolved);
+    if (guide) return `${BASE}guide/${guide[1]}/${anchor}`;
+    if (resolved === "README.md" && README_PAGES[anchor]) return `${BASE}${README_PAGES[anchor]}`;
     const kind = path.endsWith("/") ? "tree" : "blob";
     const clean = resolved === "." ? "" : resolved.replace(/\/$/, "");
     return `${REPO_URL}/${kind}/main/${clean}${path.endsWith("/") && clean ? "/" : ""}${anchor}`;
   };
-  const outside = (text) => text.replace(/\]\(([^)\s]+)\)/g, (_, t) => `](${rewrite(t)})`).replace(/</g, "&lt;");
+  const outside = (text) => text.replace(/\]\(([^)\s]+)\)/g, (_, t) => `](${rewrite(t)})`).replace(/<(?!!-- site: \w+ -->)/g, "&lt;");
   return fencedRuns(markdown)
     .map((run) => (run.code ? run.text : mapOutsideCodeSpans(run.text, outside)))
     .join("\n");
@@ -174,6 +184,10 @@ export function sections(markdown, where = "README.md") {
   return new Map([...out].map(([k, v]) => [k, v.join("\n").trim()]));
 }
 
+/** What opens the install page: where a reader who is not starting from zero goes. */
+const START_OPENING =
+  "Is the project already under way, or are you taking it over? After installing, follow [A project already under way](docs/running-project.md). If you do not know the plugin yet, read [pm-skills in brief](docs/overview.md) first.";
+
 /** The content of the install and quick start page, from README.md. */
 export function startContent(readme) {
   const found = sections(splitFrontMatter(readme).body);
@@ -181,7 +195,7 @@ export function startContent(readme) {
     if (!found.has(name)) throw new Error(`README.md: no '## ${name}' section`);
     return `## ${name}\n\n${found.get(name)}`;
   });
-  return { id: "start", source: "README.md", ...START_FRONT, body: rewriteLinks(parts.join("\n\n"), "") };
+  return { id: "start", source: "README.md", ...START_FRONT, body: rewriteLinks([START_OPENING, ...parts].join("\n\n"), "") };
 }
 
 /** The install and quick start page, from README.md. */
@@ -206,6 +220,15 @@ export function skillsIndexContent(readme) {
 /** The list of skills: README.md's components and agents sections, their links pointing to the skill pages. */
 export function skillsIndexPage(readme, lastUpdated) {
   return renderPage(skillsIndexContent(readme), lastUpdated);
+}
+
+/** The content of a page of the user guide, from docs/<name>.md: its title and description are in the front matter. */
+export function guideContent(name, text) {
+  const source = `docs/${name}.md`;
+  const { fields, body } = bodyOf(text, source);
+  const { title, description } = fields;
+  if (!title || !description) throw new Error(`${source}: no ${title ? "description" : "title"} in the front matter`);
+  return { id: `guide/${name}`, source, title, description, body: rewriteLinks(body, "docs") };
 }
 
 /**
@@ -242,31 +265,80 @@ export function generatedPages(dir = repo) {
   const components = parseComponents(readme);
   const directories = readdirSync(join(dir, "skills")).filter((d) => existsSync(join(dir, "skills", d, "README.md")));
   checkCatalog(components.map((c) => c.name), directories);
+  const folder = readdirSync(join(dir, "docs"), { withFileTypes: true }).find((e) => e.isDirectory());
+  if (folder) throw new Error(`docs/${folder.name}: the guide's pages go directly in docs/`);
+  const guides = readdirSync(join(dir, "docs")).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, "")).sort();
   return [
     ...components.map(({ name }) => skillContent(name, readFileSync(join(dir, "skills", name, "README.md"), "utf8"))),
     skillsIndexContent(readme),
     startContent(readme),
+    ...guides.map((name) => guideContent(name, readFileSync(join(dir, "docs", `${name}.md`), "utf8"))),
   ];
 }
 
 const INDEX = "skills/index";
 
-/** Where a generated page is written: `skills/<name>.md`, `skills/index.mdx`, `start.md`, under `it/` for Italian. */
-const pagePath = (lang, id) => join(site, "src/content/docs", lang === "en" ? "" : lang, `${id}.${id === INDEX ? "mdx" : "md"}`);
+/** The heading of a skill page before which "Works with" goes, and its words, in each language. */
+const WORKS_WITH = Object.freeze({
+  en: { before: "## Requirements", heading: "## Works with", more: "The whole picture is in [Who works with whom]" },
+  it: { before: "## Requisiti", heading: "## Lavora con", more: "Il quadro completo è in [Chi lavora con chi]" },
+});
 
-/** The list of skills with the finder above it. MDX reads a brace outside code as an expression: it is escaped. */
-export function withFinder(markdown, lang) {
-  const end = markdown.indexOf("\n---\n", 4) + 5;
-  const braces = (text) => text.replace(/[{}]/g, (brace) => (brace === "{" ? "&#123;" : "&#125;"));
-  const body = fencedRuns(markdown.slice(end)).map((run) => (run.code ? run.text : mapOutsideCodeSpans(run.text, braces))).join("\n");
-  const up = "../".repeat(lang === "en" ? 3 : 4);
-  return `${markdown.slice(0, end)}\nimport Finder from "${up}components/finder/Finder.astro";\n\n<Finder lang="${lang}" />\n${body}`;
+/** A skill's page with what it reads, writes and works with, from src/data/relations.json, before its requirements. */
+export function withRelations(markdown, name, lang) {
+  const { before, heading, more } = WORKS_WITH[lang];
+  const lines = markdown.split("\n");
+  const fenced = fencedLines(lines);
+  const at = lines.findIndex((line, i) => !fenced[i] && line === before);
+  if (at < 0) throw new Error(`${lang}/skills/${name}: no '${before}' heading to put '${heading}' before`);
+  const block = [heading, "", `<!-- site: WorksWith ${name} -->`, "", `${more}(${BASE}${lang === "en" ? "" : `${lang}/`}guide/relations/#${name}).`, ""];
+  return [...lines.slice(0, at), ...block, ...lines.slice(at)].join("\n");
 }
 
+const COMPONENT = /^[ \t]*<!-- site: (\w+)(?: ([a-z0-9-]+))? -->[ \t]*$/gm;
+const braces = (text) => text.replace(/[{}]/g, (brace) => (brace === "{" ? "&#123;" : "&#125;"));
+
+/**
+ * A page as MDX, when it shows components: each `<!-- site: Name -->` line becomes the component Name of
+ * src/components/guide/, with the word after it as its `name`. MDX reads a brace outside code as an expression: it is
+ * escaped. A page with no such line comes back as it is.
+ */
+export function withComponents(markdown, up) {
+  const end = markdown.indexOf("\n---\n", 4) + 5;
+  const used = new Set();
+  const body = fencedRuns(markdown.slice(end))
+    .map((run) => {
+      if (run.code) return run.text;
+      return mapOutsideCodeSpans(run.text, braces).replace(COMPONENT, (_, component, name) => {
+        used.add(component);
+        return name ? `<${component} name="${name}" />` : `<${component} />`;
+      });
+    })
+    .join("\n");
+  const lost = fencedRuns(body).filter((run) => !run.code).map((run) => /<!-- site:[^\n]*/.exec(run.text)?.[0]).find(Boolean);
+  if (lost) throw new Error(`component line not understood: ${lost}`);
+  if (!used.size) return { mdx: false, text: markdown };
+  const imports = [...used].map((component) => `import ${component} from "${up}components/guide/${component}.astro";`);
+  return { mdx: true, text: `${markdown.slice(0, end)}\n${imports.join("\n")}\n\n${body.trimStart()}` };
+}
+
+/** The list of skills with the finder above it. */
+export function withFinder(markdown, lang) {
+  const end = markdown.indexOf("\n---\n", 4) + 5;
+  const body = fencedRuns(markdown.slice(end)).map((run) => (run.code ? run.text : mapOutsideCodeSpans(run.text, braces))).join("\n");
+  return `${markdown.slice(0, end)}\nimport Finder from "${upFrom(lang)}components/finder/Finder.astro";\n\n<Finder lang="${lang}" />\n${body}`;
+}
+
+/** From the folder of a page one level down (`skills/`, `guide/`) to src/. */
+const upFrom = (lang) => "../".repeat(lang === "en" ? 3 : 4);
+
+/** Writes a generated page: `skills/<name>`, `guide/<name>`, `start`, under `it/` for Italian; MDX when it holds components. */
 function writePage(lang, id, markdown) {
-  const path = pagePath(lang, id);
+  const skill = /^skills\/(?!index$)(.+)$/.exec(id)?.[1];
+  const { mdx, text } = id === INDEX ? { mdx: true, text: withFinder(markdown, lang) } : withComponents(skill ? withRelations(markdown, skill, lang) : markdown, upFrom(lang));
+  const path = join(site, "src/content/docs", lang === "en" ? "" : lang, `${id}.${mdx ? "mdx" : "md"}`);
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, id === INDEX ? withFinder(markdown, lang) : markdown);
+  writeFileSync(path, text);
 }
 
 function main() {
@@ -275,10 +347,10 @@ function main() {
   const docs = join(site, "src/content/docs");
   for (const lang of ["en", ...LANGS]) {
     const root = lang === "en" ? docs : join(docs, lang);
-    rmSync(join(root, "skills"), { recursive: true, force: true });
+    for (const folder of ["skills", "guide"]) rmSync(join(root, folder), { recursive: true, force: true });
     rmSync(join(root, "start.md"), { force: true });
   }
-  const agents = readdirSync(join(docs, "agents")).map((file) => file.replace(/\.md$/, ""));
+  const agents = readdirSync(join(docs, "agents")).map((file) => file.replace(/\.mdx?$/, ""));
   const paths = pathsOf(components.map(({ name }) => name), agents);
   // Linked as the pages are written: a translation is compared with the README's own text, and the links are no part of it.
   const linked = (page, text) => ({ ...text, body: linkNames(text.body, paths, page.id.replace(/^skills\//, "")) });

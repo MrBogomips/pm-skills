@@ -23,3 +23,7 @@ jobs:
 
       - name: Script and hook tests
         run: python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Site pages from the repository's files
+        working-directory: site
+        run: node scripts/prepare.mjs && node check.mjs

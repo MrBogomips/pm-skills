@@ -42,7 +42,7 @@ shared/handoff.md                   the keeper of each register and how other sk
 shared/integration-contract.md      what a project skill must respect to work with the plugin
 shared/scripts/                     Python stdlib scripts shared by skills and hooks
 tests/                              validate.sh, selftest.sh, Python unit tests, fixtures/, scenarios/
-docs/                               the user guide: principles, patterns and practices of the plugin
+docs/                               the user guide, which the site publishes: principles, patterns and practices
 .claude/agents/, .claude/skills/    the repository harness: not part of the plugin (below)
 ```
 
@@ -62,20 +62,26 @@ Two kinds of skills and agents live in this repository, and they never mix:
 
 ## User guide
 
-`docs/` holds the user guide: the principles, patterns and practices of the plugin, for the people who use it. Each
-page starts with a frontmatter that `tests/validate.sh` checks:
+`docs/` holds the user guide: the principles, patterns and practices of the plugin, for the people who use it. It is the
+only English source of the guide: the site publishes each page as `guide/<file name>/`, with the Italian translation in
+`site/i18n/it/guide/` (see `site/README.md`). Each page starts with a frontmatter that `tests/validate.sh` checks:
 
 ```yaml
 ---
 title: Registers and their keepers
+description: Which registers pm-skills keeps and which skill writes each one.   # 70-160 characters, no ": "
 area: plugin            # plugin, or a performance domain: governance, scope, schedule, finance, stakeholders, resources, risk
 type: concept           # concept (why and how it works) or operational (how to do a job)
 ---
 ```
 
-`docs/skills.md` lists every skill of the plugin; the validator checks that none is missing. Every pull request that
-adds or changes a skill, agent, hook, register or document format updates the guide in the same pull request, and
-has it reviewed by the `user-docs-reviewer` agent before the pull request is opened.
+The components table of `README.md` lists every skill, and the validator checks that none is missing.
+`site/src/data/relations.json` says what every skill and agent reads, writes and works with; the site builds "Works with"
+and the view of the relations from it, and `tests/test_relations.py` fails when the plugin and the file differ.
+
+Every pull request that adds or changes a skill, agent, hook, register or document format updates the guide, its
+translation and the relations in the same pull request, and has the guide reviewed by the `user-docs-reviewer` agent
+before the pull request is opened.
 
 ## Writing rules
 
