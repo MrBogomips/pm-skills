@@ -1,66 +1,63 @@
 ---
-title: Principles
+title: The principles of the plugin
+description: The rules every skill of pm-skills follows. You decide, nothing is written without your confirmation, sources are stated, people are not judged.
 area: plugin
 type: concept
 ---
 
-# Principles
+# The principles of the plugin
 
-The plugin follows a few rules in every skill. They tell you what to expect and what it will refuse to do, even if
+The plugin follows a few rules, the same in every skill. They tell you what to expect and what it will not do, even if
 you ask.
 
 ## You decide, the plugin proposes
 
-A skill drafts, analyses and suggests. It does not take decisions that are yours: who approves a change request,
-who owns an action, whether a risk is high enough to act on. When a fact is missing, it asks instead of guessing.
+A skill prepares, analyses and suggests. It does not take the decisions that are yours: who approves a change request,
+who owns an action, whether a risk is high enough to act on. When a fact is missing, it asks.
 
-## Show before writing
+## Show first, then write
 
-Every write in your project is shown first and made only after you agree. A bulk operation is confirmed on the
-itemized list. The same holds for the changes a skill proposes to another skill's register: you see them first
-(see [Registers and their keepers](registers-and-keepers.md)).
+Every change to the project's files is shown to you and made only after you confirm. An operation on several entries is
+confirmed on the itemized list. The same holds for what a skill proposes to another skill's register: see
+[Registers and their keepers](registers.md).
 
-## Writes to other systems go through declared tools only
+## It writes to external systems only if you declared it
 
-A skill writes to an external system (a comment, an assignment, a status change, a published file, a sent message)
-only through a tool the project declared in `TOOLS.md` with `Mode: write`, and only after you confirm that write.
-A tool declared `read` is never written to. Skills that only collect facts never write.
+A comment, an assignment, a change of status, a message: a skill makes them only through a tool declared in `TOOLS.md`
+with `Mode: write`, and only after you confirm that write. A tool declared `read` is only read.
 
-## It says what it read, inferred and could not reach
+## It says what it read and what it did not
 
-Every output separates what was read from a source, what was inferred and what was unavailable. A skill never
-fills a gap with a guess: it names the source it could not read, for example an issue tracker it has no access to.
+Every result separates what comes from a source, what was inferred and what was not available. A gap is not filled with a
+guess: the skill names the source it could not read.
 
-## People: delivery facts only
+## About people, only the facts of the work
 
-Project files live in a repository that others read. They never hold sensitive personal data (health, the reason
-for an absence, contacts beyond work accounts, individual cost) or evaluations of people (judgments, appraisals,
-personal notes). They may hold what the project needs: availability by period with no reason given, and delivery
-performance as measurable facts. A skill that suggests who should take or review work does it to assign, never to
-appraise, and gives its reasons.
+The project's files live in a repository that others read. They hold no sensitive personal data, such as health, the
+reason for an absence, private contacts or what a person costs, and no judgments. They may hold what the project needs:
+availability by period, with no reason, and measurable results. When a skill suggests who should take a piece of work, it
+does so to assign it, and explains why.
 
-## Capabilities, not tools
+## Scripts do the calculations
 
-Skills do not depend on a particular system. A skill asks for a capability (such as `issues`, `code` or `publish`)
-and uses whichever tool of the project offers it. Which systems you use, how they are reached and whether skills
-may write to them is declared once, in `TOOLS.md`, which `project-setup` keeps. Without it, a skill tells you which
-sources it could not read.
+Cost indices and the forecast at completion, critical path, three-point estimates, delivery forecasts, flow metrics and
+date calculations come from tested scripts that ship with the plugin. The figures they start from come from the
+registers, from your tools or from you.
 
-## Numbers come from scripts
+## It works with the tools you have
 
-Earned value, critical path, three-point estimates, forecasts, flow metrics and date arithmetic are computed by
-tested scripts that ship with the plugin, not by the model's own arithmetic. When a skill shows a figure, a script
-produced it.
+A skill does not depend on a product. It asks for a capability, such as `issues` or `code`, and uses the project's tool
+that offers it. Which tools there are, how to reach them and whether they can be written to is said once, in `TOOLS.md`,
+kept by `project-setup`.
 
-## Language and the Italian glossary
+## It speaks your language
 
-You can write to the skills in any language: they answer in yours, and write documents in the project's
-`Deliverable language` when `PROJECT.md` sets one. In Italian, skills use the terms of a shared glossary, the
-same word every time, and keep in English the words Italian teams keep. A project's own vocabulary, recorded in its
-tailoring register, comes first: a team that calls its status report "SAL" keeps that word.
+Write in the language you prefer: the skill answers in the same one. Documents come out in the language `PROJECT.md` gives
+as `Deliverable language`, when it gives one. If your project has words of its own, such as "highlight report" for the
+status report, you record them with `/pm-skills:pm-tailoring` for the skills that
+have to use them, and they stay.
 
-## Adapting the plugin
+## It adapts, but does not loosen the rules
 
-You can adapt a skill to the way your project works with `/pm-skills:pm-tailoring`, which chooses the lightest
-change that does the job. It will not write a rule that loosens any principle above: it can add a sponsor's
-approval, but it cannot remove the confirmation of a write.
+With `/pm-skills:pm-tailoring` you adapt a skill to the way you work, with the lightest change that is enough. You can add
+the sponsor's approval; you cannot remove the confirmation before a write.

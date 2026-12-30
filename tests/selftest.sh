@@ -316,14 +316,15 @@ expect_pass "register format that names no script" "$d"
 write_guide() {
     local dir="$1" area="${2:-plugin}" type="${3:-concept}"
     mkdir -p "$dir/docs"
-    printf -- '---\ntitle: Skills\narea: %s\ntype: %s\n---\n\n- `alpha`\n' "$area" "$type" > "$dir/docs/skills.md"
+    printf -- '---\ntitle: Overview\ndescription: What it does\narea: %s\ntype: %s\n---\n' "$area" "$type" > "$dir/docs/overview.md"
+    printf '# Plugin\n\n- `alpha`\n' > "$dir/README.md"
 }
 
 d="$(new_repo guideok)"; write_plugin "$d"; write_skill "$d" alpha; write_guide "$d"
-expect_pass "user guide lists every skill" "$d"
+expect_pass "user guide with every skill in the README" "$d"
 
 d="$(new_repo guidemissing)"; write_plugin "$d"; write_skill "$d" alpha; write_skill "$d" beta; write_guide "$d"
-expect_fail "skill missing from the user guide" "$d" "skill 'beta' is not listed"
+expect_fail "skill missing from the README" "$d" "skill 'beta' is not listed"
 
 d="$(new_repo guidearea)"; write_plugin "$d"; write_skill "$d" alpha; write_guide "$d" marketing
 expect_fail "user guide page with an unknown area" "$d" "area 'marketing'"
@@ -334,6 +335,10 @@ expect_fail "user guide page with an unknown type" "$d" "type 'tutorial'"
 d="$(new_repo guidenofm)"; write_plugin "$d"; write_skill "$d" alpha; write_guide "$d"
 printf '# No frontmatter\n' > "$d/docs/other.md"
 expect_fail "user guide page without frontmatter" "$d" "docs/other.md: no frontmatter"
+
+d="$(new_repo guidenodesc)"; write_plugin "$d"; write_skill "$d" alpha; write_guide "$d"
+printf -- '---\ntitle: Other\narea: plugin\ntype: concept\n---\n' > "$d/docs/other.md"
+expect_fail "user guide page without description" "$d" "docs/other.md: frontmatter description missing"
 
 wait
 cat "$WORK"/results/*

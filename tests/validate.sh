@@ -3,7 +3,7 @@
 # does not: a skill directory without a SKILL.md, skill or agent names that differ from their
 # directory or file, a `skills` field that would stop Claude Code from loading every skill, a
 # stray marketplace.json, an invalid hooks.json or a UserPromptSubmit hook, a skill that runs the validator of a
-# register it does not keep, a user guide page without its frontmatter or a skill missing from docs/skills.md, a
+# register it does not keep, a user guide page without its frontmatter or a skill missing from README.md, a
 # skill without its README.md or its
 # Extension points section, a description over the design limit, a malformed glossary or a skill that does not
 # point to it, and (when PM_SKILLS_FORBIDDEN_TERMS names a local file of terms) client names in the public
@@ -207,29 +207,30 @@ check_keepers() {
     done
 }
 
-# The user guide in docs/: every page has a frontmatter with title, area and type, and docs/skills.md names every
-# skill of the plugin. Skipped when the repository has no docs/ folder.
+# The user guide in docs/: every page has a frontmatter with title, description, area and type, and README.md, which
+# gives the site its list of skills, names every skill of the plugin. Skipped when the repository has no docs/ folder.
 check_user_guide() {
-    local f rel title area type d name
+    local f rel title description area type d name
     [[ -d "$ROOT/docs" ]] || return 0
     while IFS= read -r f; do
         [[ -n "$f" ]] || continue
         rel="${f#"$ROOT"/}"
-        if [[ "$(head -1 "$f")" != "---" ]]; then error "$rel: no frontmatter (title, area, type)"; continue; fi
+        if [[ "$(head -1 "$f")" != "---" ]]; then error "$rel: no frontmatter (title, description, area, type)"; continue; fi
         if ! frontmatter_closed "$f"; then error "$rel: frontmatter not closed with ---"; continue; fi
-        title="$(frontmatter_value title "$f")"; area="$(frontmatter_value area "$f")"; type="$(frontmatter_value type "$f")"
+        title="$(frontmatter_value title "$f")"; description="$(frontmatter_value description "$f")"; area="$(frontmatter_value area "$f")"; type="$(frontmatter_value type "$f")"
         area="${area%%#*}"; area="${area%"${area##*[! ]}"}"; type="${type%%#*}"; type="${type%"${type##*[! ]}"}"
         if [[ -z "$title" ]]; then error "$rel: frontmatter title missing"; fi
+        if [[ -z "$description" ]]; then error "$rel: frontmatter description missing"; fi
         if ! [[ "$area" =~ $GUIDE_AREA_RE ]]; then
             error "$rel: area '$area' must be plugin, governance, scope, schedule, finance, stakeholders, resources or risk"
         fi
         if ! [[ "$type" =~ ^(concept|operational)$ ]]; then error "$rel: type '$type' must be concept or operational"; fi
     done <<< "$(find "$ROOT/docs" -name '*.md' -type f | sort)"
-    if [[ ! -f "$ROOT/docs/skills.md" ]]; then error "MISSING docs/skills.md: the user guide lists every skill"; return; fi
+    if [[ ! -f "$ROOT/README.md" ]]; then error "MISSING README.md: it lists every skill"; return; fi
     for d in "$ROOT"/skills/*/; do
         [[ -d "$d" ]] || continue
         name="$(basename "$d")"
-        if ! grep -qF "\`$name\`" "$ROOT/docs/skills.md"; then error "docs/skills.md: skill '$name' is not listed"; fi
+        if ! grep -qF "\`$name\`" "$ROOT/README.md"; then error "README.md: skill '$name' is not listed"; fi
     done
 }
 

@@ -1,7 +1,7 @@
 // The pm-skills site on the MrBogomips site harness. The URL, base path, languages, colour, repository
 // and edit links come from the site's entry ("pm-skills") in the governed-site registry of
-// @mrbogomips/seo; the site adds its title, navigation and sidebar. The skill pages and the start page are written
-// by scripts/prepare.mjs from the repository's READMEs, and the sidebar groups the skills by the
+// @mrbogomips/seo; the site adds its title, navigation and sidebar. The skill pages, the start page and the guide are
+// written by scripts/prepare.mjs from the repository's READMEs and docs/, and the sidebar groups the skills by the
 // domains of README.md's components table, so a new skill shows up without touching the site.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -19,6 +19,9 @@ const skillGroups = groupByDomain(parseComponents(readme)).map((g) => ({
   items: g.skills.map((name) => ({ label: name, slug: `skills/${name}` })),
 }));
 
+/** Sidebar items of the user guide: page, English label, Italian label. */
+const guide = (pages) => pages.map(([id, label, it]) => ({ label, translations: { it }, slug: `guide/${id}` }));
+
 export default defineSiteConfig("pm-skills", {
   zoomImages: true,
   valueProposition: {
@@ -32,8 +35,29 @@ export default defineSiteConfig("pm-skills", {
   starlight: {
     title: "pm-skills",
     sidebar: [
-      { label: "Overview", translations: { it: "Panoramica" }, slug: "" },
+      { label: "pm-skills in brief", translations: { it: "pm-skills in breve" }, slug: "guide/overview" },
       { label: "Install and get started", translations: { it: "Installazione e primi passi" }, slug: "start" },
+      {
+        label: "How it works",
+        translations: { it: "Come funziona" },
+        items: guide([
+          ["registers", "Registers and keepers", "Registri e custodi"],
+          ["relations", "Who works with whom", "Chi lavora con chi"],
+          ["principles", "Principles", "Principi"],
+          ["folders", "Project folders", "Le cartelle del progetto"],
+        ]),
+      },
+      {
+        label: "Day by day",
+        translations: { it: "Nel lavoro di ogni giorno" },
+        items: guide([
+          ["a-week", "A week with Acme Portal", "Una settimana con Acme Portal"],
+          ["running-project", "A project already under way", "Progetto già in corso"],
+          ["meetings", "Meetings", "Le riunioni"],
+          ["inbox", "The inbox", "L’inbox"],
+          ["actions", "Actions and the PM backlog", "Azioni e backlog del PM"],
+        ]),
+      },
       {
         label: "Skills by domain",
         translations: { it: "Skill per dominio" },

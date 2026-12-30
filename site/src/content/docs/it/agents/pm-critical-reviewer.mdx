@@ -3,6 +3,8 @@ title: "L'agente pm-critical-reviewer"
 description: "Esamina piani, stime e deliverable alla luce dei fatti disponibili e restituisce i rilievi in ordine di gravità."
 ---
 
+import WorksWith from "../../../../components/guide/WorksWith.astro";
+
 L’agente `pm-critical-reviewer` mette in discussione una bozza prima che esca: un piano, una stima, una risposta a un rischio, un’analisi d’impatto o un deliverable.
 
 ## Che cosa fa
@@ -25,6 +27,12 @@ Lo richiamano sei skill.
 ## Che cosa riceve e restituisce
 
 Riceve la bozza, il suo scopo e i suoi destinatari, i percorsi dei registri che la riguardano e i fatti già raccolti dagli strumenti. Restituisce i rilievi in ordine di gravità, distinguendo ciò che non dovrebbe uscire così com’è da ciò che un lettore potrebbe contestare e da ciò che è secondario. Ogni rilievo cita un passaggio della bozza o un fatto ed è accompagnato da una domanda o da una correzione concreta. L’agente segnala anche quali parti reggono alla revisione e quali fatti gli sono mancati.
+
+## Lavora con
+
+<WorksWith name="pm-critical-reviewer" />
+
+Il quadro completo è in [Chi lavora con chi](/pm-skills/it/guide/relations/#pm-critical-reviewer).
 
 ## Limiti e modello
 

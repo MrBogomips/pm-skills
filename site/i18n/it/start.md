@@ -1,11 +1,15 @@
 ---
 source: "README.md"
-sourceHash: "4e196d074887cf5e"
+sourceHash: "a277896234607b95"
 title: "Installazione e primi passi"
 description: "Installa pm-skills dal marketplace mrbogomips, configura i registri di un progetto e inizia a usare le skill con parole tue."
 ---
 
+Il progetto è già in corso, o ci stai subentrando? Dopo l'installazione segui [Progetto già in corso](/pm-skills/guide/running-project/). Se non conosci ancora il plugin, leggi prima [pm-skills in breve](/pm-skills/guide/overview/).
+
 ## Installazione
+
+Ti serve Claude Code. Avvialo nella cartella del progetto e scrivi questi due comandi, uno alla volta, dove di solito scrivi le tue richieste:
 
 ```text
 /plugin marketplace add MrBogomips/claude-plugins

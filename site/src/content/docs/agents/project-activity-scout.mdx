@@ -3,6 +3,8 @@ title: "The project-activity-scout agent"
 description: "Summarizes recent activity from the project's tools by team member or for the project as a whole."
 ---
 
+import WorksWith from "../../../components/guide/WorksWith.astro";
+
 The `project-activity-scout` agent gathers what happened recently in the project's tools.
 
 ## What it does
@@ -29,6 +31,12 @@ It receives the path of `PROJECT.md`, the kind of report, the period (42 days by
 - per project, issues, code, releases, incidents and main-branch CI, when the corresponding sources are available.
 
 Both say which sources the agent could read.
+
+## Works with
+
+<WorksWith name="project-activity-scout" />
+
+The whole picture is in [Who works with whom](/pm-skills/guide/relations/#project-activity-scout).
 
 ## Limits and model
 

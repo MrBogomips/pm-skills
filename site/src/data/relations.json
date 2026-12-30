@@ -1,0 +1,437 @@
+{
+  "groups": {
+    "rules": {"en": "Project rules", "it": "Regole del progetto"},
+    "decisions": {"en": "Decisions and actions", "it": "Decisioni e azioni"},
+    "risks": {"en": "Risks and changes", "it": "Rischi e modifiche"},
+    "schedule": {"en": "Schedule and cost", "it": "Tempi e costi"},
+    "people": {"en": "People", "it": "Persone"}
+  },
+  "registers": {
+    "PROJECT.md": {"en": "Project register", "it": "Registro di progetto", "keeper": "project-setup", "group": "rules"},
+    "TOOLS.md": {"en": "Tools register", "it": "Registro degli strumenti", "keeper": "project-setup", "group": "rules"},
+    "TAILORING.md": {"en": "Tailoring register", "it": "Registro di tailoring", "keeper": "pm-tailoring", "group": "rules"},
+    "DECISIONS.md": {"en": "Decision log", "it": "Registro delle decisioni", "keeper": "decision-log", "group": "decisions"},
+    "ACTIONS.md": {"en": "Action log", "it": "Registro delle azioni", "keeper": "action-log", "group": "decisions"},
+    "RISKS.md": {"en": "Risk register", "it": "Registro dei rischi", "keeper": "risk-register", "group": "risks"},
+    "CHANGES.md": {"en": "Change log", "it": "Registro delle modifiche", "keeper": "change-request", "group": "risks"},
+    "SCHEDULE.md": {"en": "Schedule register", "it": "Cronoprogramma", "keeper": "schedule-check", "group": "schedule"},
+    "BUDGET.md": {"en": "Budget register", "it": "Registro del budget", "keeper": "budget-tracker", "group": "schedule"},
+    "GATES.md": {"en": "Gate register", "it": "Registro dei gate", "keeper": "phase-gate-review", "group": "schedule"},
+    "TEAMS.md": {"en": "Team register", "it": "Registro del team", "keeper": "team-register", "group": "people"},
+    "CAPACITY.md": {"en": "Capacity register", "it": "Registro della capacità", "keeper": "capacity-register", "group": "people"},
+    "STAKEHOLDERS.md": {"en": "Stakeholder register", "it": "Registro degli stakeholder", "keeper": "stakeholder-register", "group": "people"},
+    "RACI.md": {"en": "RACI matrix", "it": "Matrice RACI", "keeper": "raci-matrix", "group": "people"}
+  },
+  "tools": {
+    "project-setup": {
+      "reads": ["TEAMS.md"],
+      "creates": ["PROJECT.md", "TOOLS.md"],
+      "updates": ["PROJECT.md", "TOOLS.md"],
+      "worksWith": ["team-register"],
+      "proposesTo": [],
+      "suggests": ["team-register"],
+      "starts": [],
+      "writes": {"en": "The declaration and the Working documents section in the instruction file; on request, a Definition of Done or of Workflow", "it": "Dichiarazione e sezione Working documents nel file di istruzioni; su richiesta, Definition of Done o of Workflow"},
+      "alsoNames": ["status-report"]
+    },
+    "decision-log": {
+      "reads": ["TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["DECISIONS.md"],
+      "updates": ["DECISIONS.md"],
+      "worksWith": ["risk-register"],
+      "proposesTo": ["risk-register"],
+      "suggests": [],
+      "starts": [],
+      "alsoNames": ["RISKS.md"]
+    },
+    "action-log": {
+      "reads": ["TEAMS.md", "RISKS.md", "STAKEHOLDERS.md", "CHANGES.md", "GATES.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["ACTIONS.md"],
+      "updates": ["ACTIONS.md"],
+      "worksWith": ["risk-register", "stakeholder-register", "change-request", "phase-gate-review"],
+      "proposesTo": [],
+      "suggests": ["risk-register", "stakeholder-register", "change-request", "phase-gate-review"],
+      "starts": [],
+      "alsoNames": ["backlog-refinement", "retrospective"],
+      "inOtherWords": ["RISKS.md", "STAKEHOLDERS.md", "CHANGES.md", "GATES.md"]
+    },
+    "inbox-triage": {
+      "reads": ["PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["meeting-minutes", "change-request", "decision-log", "risk-register", "action-log", "stakeholder-register", "team-register", "raci-matrix", "schedule-check", "budget-tracker"],
+      "proposesTo": ["meeting-minutes", "change-request", "decision-log", "risk-register", "action-log", "stakeholder-register", "team-register", "raci-matrix", "schedule-check", "budget-tracker"],
+      "suggests": [],
+      "starts": [],
+      "writes": {"en": "Moves the files of the inbox", "it": "Sposta i file dell’inbox"},
+      "alsoNames": ["RACI.md"]
+    },
+    "status-report": {
+      "reads": ["RISKS.md", "DECISIONS.md", "CHANGES.md", "SCHEDULE.md", "GATES.md", "BUDGET.md", "TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["risk-register", "decision-log", "change-request", "action-log", "publish-deliverable", "project-activity-scout", "pm-critical-reviewer"],
+      "proposesTo": ["risk-register", "decision-log", "change-request", "action-log"],
+      "suggests": ["publish-deliverable"],
+      "starts": ["project-activity-scout", "pm-critical-reviewer"],
+      "writes": {"en": "Status report", "it": "Report di avanzamento"},
+      "alsoNames": ["estimate"],
+      "inOtherWords": ["SCHEDULE.md"]
+    },
+    "change-request": {
+      "reads": ["RISKS.md", "DECISIONS.md", "TEAMS.md", "CAPACITY.md", "SCHEDULE.md", "BUDGET.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["CHANGES.md"],
+      "updates": ["CHANGES.md"],
+      "worksWith": ["decision-log", "risk-register", "action-log", "estimate", "project-charter", "wbs-builder", "budget-tracker", "schedule-check", "pm-critical-reviewer"],
+      "proposesTo": ["decision-log", "risk-register", "action-log"],
+      "suggests": ["estimate", "project-charter", "wbs-builder", "budget-tracker", "schedule-check"],
+      "starts": ["pm-critical-reviewer"]
+    },
+    "retrospective": {
+      "reads": ["TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["risk-register", "decision-log", "action-log", "flow-metrics"],
+      "proposesTo": ["risk-register", "decision-log", "action-log"],
+      "suggests": ["flow-metrics"],
+      "starts": [],
+      "writes": {"en": "Retrospective", "it": "Retrospettiva"},
+      "alsoNames": ["lessons-learned"]
+    },
+    "product-roadmap": {
+      "reads": ["DECISIONS.md", "CHANGES.md", "RISKS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["decision-log", "change-request", "action-log", "delivery-forecast", "backlog-refinement", "publish-deliverable"],
+      "proposesTo": ["decision-log", "change-request", "action-log"],
+      "suggests": ["delivery-forecast", "backlog-refinement", "publish-deliverable"],
+      "starts": [],
+      "writes": {"en": "Product roadmap", "it": "Roadmap di prodotto"},
+      "alsoNames": ["estimate"]
+    },
+    "project-charter": {
+      "reads": ["STAKEHOLDERS.md", "RISKS.md", "DECISIONS.md", "SCHEDULE.md", "BUDGET.md", "RACI.md", "GATES.md", "CHANGES.md", "PROJECT.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["risk-register", "stakeholder-register", "phase-gate-review", "publish-deliverable", "change-request", "pm-critical-reviewer"],
+      "proposesTo": ["risk-register", "stakeholder-register", "phase-gate-review"],
+      "suggests": ["publish-deliverable", "change-request"],
+      "starts": ["pm-critical-reviewer"],
+      "writes": {"en": "Project charter", "it": "Project charter"},
+      "alsoNames": ["schedule-check"],
+      "inOtherWords": ["DECISIONS.md", "BUDGET.md"]
+    },
+    "phase-gate-review": {
+      "reads": ["RISKS.md", "CHANGES.md", "DECISIONS.md", "SCHEDULE.md", "BUDGET.md", "RACI.md", "PROJECT.md", "TAILORING.md", "TOOLS.md"],
+      "creates": ["GATES.md"],
+      "updates": ["GATES.md"],
+      "worksWith": ["change-request", "decision-log", "lessons-learned", "pm-critical-reviewer"],
+      "proposesTo": ["change-request", "decision-log"],
+      "suggests": ["lessons-learned"],
+      "starts": ["pm-critical-reviewer"],
+      "writes": {"en": "Gate review", "it": "Revisione di fase"},
+      "inOtherWords": ["SCHEDULE.md", "TOOLS.md"]
+    },
+    "lessons-learned": {
+      "reads": ["GATES.md", "DECISIONS.md", "CHANGES.md", "RISKS.md", "SCHEDULE.md", "BUDGET.md", "TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["action-log", "risk-register", "decision-log", "publish-deliverable"],
+      "proposesTo": ["action-log"],
+      "suggests": ["risk-register", "decision-log", "publish-deliverable"],
+      "starts": [],
+      "writes": {"en": "Lessons learned", "it": "Lezioni apprese"},
+      "alsoNames": ["phase-gate-review", "retrospective"],
+      "inOtherWords": ["DECISIONS.md", "CHANGES.md", "RISKS.md", "SCHEDULE.md", "BUDGET.md"]
+    },
+    "wbs-builder": {
+      "reads": ["RACI.md", "CHANGES.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["raci-matrix", "schedule-check", "action-log", "estimate", "change-request"],
+      "proposesTo": ["raci-matrix", "schedule-check", "action-log"],
+      "suggests": ["estimate", "change-request"],
+      "starts": [],
+      "writes": {"en": "WBS", "it": "WBS"},
+      "alsoNames": ["SCHEDULE.md"]
+    },
+    "backlog-refinement": {
+      "reads": ["DECISIONS.md", "RISKS.md", "CHANGES.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["risk-register", "decision-log", "change-request", "action-log"],
+      "proposesTo": ["risk-register", "decision-log", "change-request", "action-log"],
+      "suggests": [],
+      "starts": [],
+      "alsoNames": ["estimate"]
+    },
+    "schedule-check": {
+      "reads": ["CAPACITY.md", "CHANGES.md", "DECISIONS.md", "RISKS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["SCHEDULE.md"],
+      "updates": ["SCHEDULE.md"],
+      "worksWith": ["risk-register", "change-request"],
+      "proposesTo": [],
+      "suggests": ["risk-register", "change-request"],
+      "starts": [],
+      "alsoNames": ["release-plan"]
+    },
+    "sprint-planning": {
+      "reads": ["CAPACITY.md", "TEAMS.md", "RISKS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["risk-register", "capacity-register", "action-log", "backlog-refinement"],
+      "proposesTo": ["risk-register", "capacity-register", "action-log"],
+      "suggests": ["backlog-refinement"],
+      "starts": [],
+      "writes": {"en": "Sprint plan", "it": "Piano dello Sprint"},
+      "alsoNames": ["estimate"]
+    },
+    "sprint-review": {
+      "reads": ["RISKS.md", "DECISIONS.md", "STAKEHOLDERS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["risk-register", "decision-log", "action-log", "change-request", "backlog-refinement", "publish-deliverable", "project-activity-scout"],
+      "proposesTo": ["risk-register", "decision-log", "action-log"],
+      "suggests": ["change-request", "backlog-refinement", "publish-deliverable"],
+      "starts": ["project-activity-scout"],
+      "writes": {"en": "Sprint review", "it": "Sprint Review"}
+    },
+    "release-plan": {
+      "reads": ["CHANGES.md", "DECISIONS.md", "RISKS.md", "CAPACITY.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["change-request", "risk-register", "decision-log", "action-log", "flow-data-scout"],
+      "proposesTo": ["change-request", "risk-register", "decision-log", "action-log"],
+      "suggests": [],
+      "starts": ["flow-data-scout"],
+      "writes": {"en": "Release plan and flow snapshot", "it": "Piano di rilascio e snapshot dei dati di flusso"},
+      "alsoNames": ["product-roadmap"]
+    },
+    "flow-metrics": {
+      "reads": ["PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["delivery-forecast", "retrospective", "flow-data-scout"],
+      "proposesTo": [],
+      "suggests": ["delivery-forecast", "retrospective"],
+      "starts": ["flow-data-scout"],
+      "writes": {"en": "Flow snapshot", "it": "Snapshot dei dati di flusso"}
+    },
+    "delivery-forecast": {
+      "reads": ["CAPACITY.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["release-plan", "estimate", "flow-data-scout"],
+      "proposesTo": [],
+      "suggests": ["release-plan", "estimate"],
+      "starts": ["flow-data-scout"],
+      "writes": {"en": "Flow snapshot", "it": "Snapshot dei dati di flusso"},
+      "alsoNames": ["decision-log", "schedule-check"]
+    },
+    "budget-tracker": {
+      "reads": ["TEAMS.md", "CHANGES.md", "DECISIONS.md", "SCHEDULE.md", "RISKS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["BUDGET.md"],
+      "updates": ["BUDGET.md"],
+      "worksWith": ["risk-register", "change-request"],
+      "proposesTo": [],
+      "suggests": ["risk-register", "change-request"],
+      "starts": [],
+      "alsoNames": ["estimate"]
+    },
+    "estimate": {
+      "reads": ["BUDGET.md", "TEAMS.md", "RISKS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["change-request", "budget-tracker", "action-log", "risk-register", "pm-critical-reviewer"],
+      "proposesTo": ["change-request", "budget-tracker", "action-log"],
+      "suggests": ["risk-register"],
+      "starts": ["pm-critical-reviewer"],
+      "alsoNames": ["CHANGES.md"]
+    },
+    "stakeholder-register": {
+      "reads": ["DECISIONS.md", "TEAMS.md", "CHANGES.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["STAKEHOLDERS.md"],
+      "updates": ["STAKEHOLDERS.md"],
+      "worksWith": [],
+      "proposesTo": [],
+      "suggests": [],
+      "starts": []
+    },
+    "meeting-minutes": {
+      "reads": ["TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["decision-log", "risk-register", "change-request", "action-log", "publish-deliverable"],
+      "proposesTo": ["decision-log", "risk-register", "change-request", "action-log"],
+      "suggests": ["publish-deliverable"],
+      "starts": [],
+      "writes": {"en": "Meeting minutes", "it": "Verbale di riunione"},
+      "alsoNames": ["meeting-prep"]
+    },
+    "meeting-prep": {
+      "reads": ["ACTIONS.md", "DECISIONS.md", "RISKS.md", "CHANGES.md", "GATES.md", "STAKEHOLDERS.md", "PROJECT.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["risk-register", "decision-log", "change-request", "action-log", "meeting-minutes", "publish-deliverable"],
+      "proposesTo": ["risk-register", "decision-log", "change-request", "action-log"],
+      "suggests": ["meeting-minutes", "publish-deliverable"],
+      "starts": [],
+      "writes": {"en": "Meeting brief", "it": "Scheda di preparazione della riunione"},
+      "alsoNames": ["retrospective"],
+      "inOtherWords": ["DECISIONS.md", "RISKS.md", "CHANGES.md", "GATES.md", "STAKEHOLDERS.md"]
+    },
+    "actionable-message": {
+      "reads": ["TEAMS.md", "RACI.md", "STAKEHOLDERS.md", "CAPACITY.md", "DECISIONS.md", "CHANGES.md", "RISKS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["team-register", "stakeholder-register"],
+      "proposesTo": ["team-register", "stakeholder-register"],
+      "suggests": [],
+      "starts": []
+    },
+    "communication-plan": {
+      "reads": ["STAKEHOLDERS.md", "RACI.md", "GATES.md", "TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["stakeholder-register", "raci-matrix"],
+      "proposesTo": ["stakeholder-register", "raci-matrix"],
+      "suggests": [],
+      "starts": [],
+      "writes": {"en": "Communication plan", "it": "Piano di comunicazione"},
+      "alsoNames": ["meeting-minutes", "phase-gate-review", "sprint-review", "status-report"]
+    },
+    "publish-deliverable": {
+      "reads": ["PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["project-setup", "pm-tailoring"],
+      "proposesTo": ["project-setup"],
+      "suggests": ["pm-tailoring"],
+      "starts": [],
+      "writes": {"en": "The document in its distribution format", "it": "Il documento nel formato di distribuzione"},
+      "alsoNames": ["status-report"]
+    },
+    "team-register": {
+      "reads": ["PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["TEAMS.md"],
+      "updates": ["TEAMS.md"],
+      "worksWith": ["capacity-register", "project-activity-scout"],
+      "proposesTo": [],
+      "suggests": ["capacity-register"],
+      "starts": ["project-activity-scout"],
+      "alsoNames": ["CAPACITY.md"]
+    },
+    "capacity-register": {
+      "reads": ["TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["CAPACITY.md"],
+      "updates": ["CAPACITY.md"],
+      "worksWith": ["team-register"],
+      "proposesTo": [],
+      "suggests": ["team-register"],
+      "starts": [],
+      "alsoNames": ["sprint-planning"]
+    },
+    "assignment-advisor": {
+      "reads": ["TEAMS.md", "CAPACITY.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["team-register", "project-activity-scout"],
+      "proposesTo": [],
+      "suggests": ["team-register"],
+      "starts": ["project-activity-scout"]
+    },
+    "raci-matrix": {
+      "reads": ["TEAMS.md", "STAKEHOLDERS.md", "DECISIONS.md", "PROJECT.md", "TAILORING.md"],
+      "creates": ["RACI.md"],
+      "updates": ["RACI.md"],
+      "worksWith": [],
+      "proposesTo": [],
+      "suggests": [],
+      "starts": [],
+      "alsoNames": ["project-charter"]
+    },
+    "team-charter": {
+      "reads": ["TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["retrospective"],
+      "proposesTo": [],
+      "suggests": ["retrospective"],
+      "starts": [],
+      "writes": {"en": "Team charter", "it": "Carta del team"}
+    },
+    "risk-register": {
+      "reads": ["DECISIONS.md", "TEAMS.md", "PROJECT.md", "TOOLS.md", "TAILORING.md"],
+      "creates": ["RISKS.md"],
+      "updates": ["RISKS.md"],
+      "worksWith": ["actionable-message", "project-activity-scout", "pm-critical-reviewer"],
+      "proposesTo": [],
+      "suggests": ["actionable-message"],
+      "starts": ["project-activity-scout", "pm-critical-reviewer"]
+    },
+    "pm-tailoring": {
+      "reads": ["PROJECT.md", "TOOLS.md"],
+      "creates": ["TAILORING.md"],
+      "updates": ["TAILORING.md"],
+      "worksWith": ["project-setup"],
+      "proposesTo": ["project-setup"],
+      "suggests": [],
+      "starts": [],
+      "writes": {"en": "Project formats and skills", "it": "Modelli e skill del progetto"}
+    },
+    "pm-coach": {
+      "reads": ["PROJECT.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": [],
+      "proposesTo": [],
+      "suggests": [],
+      "starts": [],
+      "readsNote": {"en": "the registers your question needs", "it": "i registri che servono alla domanda"},
+      "alsoNames": ["RACI.md", "pm-tailoring"]
+    },
+    "project-activity-scout": {
+      "agent": true,
+      "reads": ["PROJECT.md", "TOOLS.md", "TEAMS.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["status-report", "sprint-review", "team-register", "assignment-advisor", "risk-register"],
+      "proposesTo": [],
+      "suggests": [],
+      "starts": []
+    },
+    "pm-critical-reviewer": {
+      "agent": true,
+      "reads": ["PROJECT.md", "RISKS.md", "DECISIONS.md", "TEAMS.md", "TAILORING.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["status-report", "change-request", "project-charter", "phase-gate-review", "estimate", "risk-register"],
+      "proposesTo": [],
+      "suggests": [],
+      "starts": [],
+      "readsNote": {"en": "and the other registers the skill gives it", "it": "e gli altri registri che la skill gli indica"},
+      "inOtherWords": ["PROJECT.md", "RISKS.md", "DECISIONS.md", "TEAMS.md", "TAILORING.md"]
+    },
+    "flow-data-scout": {
+      "agent": true,
+      "reads": ["PROJECT.md", "TOOLS.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["release-plan", "flow-metrics", "delivery-forecast"],
+      "proposesTo": [],
+      "suggests": [],
+      "starts": []
+    },
+    "register-reviewer": {
+      "agent": true,
+      "reads": ["PROJECT.md", "TOOLS.md", "TAILORING.md", "DECISIONS.md", "ACTIONS.md", "RISKS.md", "CHANGES.md", "SCHEDULE.md", "BUDGET.md", "GATES.md", "TEAMS.md", "CAPACITY.md", "STAKEHOLDERS.md", "RACI.md"],
+      "creates": [],
+      "updates": [],
+      "worksWith": ["project-activity-scout", "flow-data-scout"],
+      "proposesTo": [],
+      "suggests": [],
+      "starts": [],
+      "alsoNames": ["decision-log", "pm-critical-reviewer"]
+    }
+  }
+}

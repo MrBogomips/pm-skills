@@ -3,6 +3,8 @@ title: "The pm-critical-reviewer agent"
 description: "Reviews project plans, estimates and deliverables using the supplied evidence and ranks findings by severity."
 ---
 
+import WorksWith from "../../../components/guide/WorksWith.astro";
+
 The `pm-critical-reviewer` agent challenges a draft before it goes out: a plan, an estimate, a risk response, an impact analysis or a deliverable.
 
 ## What it does
@@ -25,6 +27,12 @@ Six skills call the agent.
 ## What it receives and returns
 
 It receives the draft, its purpose and audience, the paths of the registers that bear on it and the facts already collected from the tools. It returns findings ranked by severity, separating what should not go out as it is from what a reader is likely to challenge and what is minor. Each finding is tied to a passage or fact and paired with a question or a concrete fix. The agent also records what holds up under review and which facts it lacked.
+
+## Works with
+
+<WorksWith name="pm-critical-reviewer" />
+
+The whole picture is in [Who works with whom](/pm-skills/guide/relations/#pm-critical-reviewer).
 
 ## Limits and model
 

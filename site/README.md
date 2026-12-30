@@ -60,14 +60,27 @@ writes, from the repository's own files, pages that git ignores:
 | --- | --- |
 | `skills/<name>/` | `skills/<name>/README.md`: the summary becomes the description, the body the page |
 | `skills/` | The finder, then the "Included components" and "Agents" sections of `README.md` |
-| `start/` | The Installation, Quick start, Hooks, Requirements and Limitations sections of `README.md` |
+| `start/` | The Installation, Quick start, Hooks, Requirements and Limitations sections of `README.md`, after an opening kept in `prepare.mjs` |
+| `guide/<name>/` | `docs/<name>.md`, the user guide: its `title` and `description` are in its front matter |
 
 Relative links in a README point to the skill pages or to the repository on GitHub, and each page's edit link
-opens its README. The first time a section names a skill or an agent, the name leads to its page: `prepare.mjs` adds
+opens its source. The first time a section names a skill or an agent, the name leads to its page: `prepare.mjs` adds
 those links as it writes the pages, in both languages (`src/lib/names.mjs`), so the READMEs and the translations carry
 none. The sidebar groups the skills by the first domain of each row in `README.md`'s components
 table (`src/lib/catalog.mjs`), so a new skill appears without touching the site; a skill directory missing from
 the table, or a row with no directory, fails the build.
+
+A page of `docs/` shows a component of the site with a line of its own, `<!-- site: Name -->`, which GitHub does not
+show: `prepare.mjs` puts `src/components/guide/Name.astro` there and writes the page as MDX. Links between pages of
+`docs/` are relative, so they work on GitHub too. A new page also needs its entry in the sidebar (`astro.config.mjs`) and
+its Italian title (`scripts/i18n.mjs`).
+
+`src/data/relations.json` holds what each skill and agent reads (`reads`), keeps (`creates`, `updates`) and works with
+(`worksWith`, the sum of `proposesTo`, `suggests` and `starts`), and what it `writes` besides registers. From it come
+"Works with" on every skill and agent page, the table of the registers, the map and the view of the relations. `alsoNames`
+lists what a tool's file names without working with it, `inOtherWords` the registers it reads but calls by another name.
+`tests/test_relations.py`, which runs on every pull request, compares the file with `skills/`, `agents/` and
+`shared/handoff.md`: it sees a skill, an agent, a keeper or a name added or removed, not a relation that changes kind while the names stay, which takes a reader.
 
 The **finder**, on the home page and on `skills/`, leads from a need to a skill. `src/lib/needs.mjs` reads the needs
 from each README: the titles under `## Use cases`, the words quoted after `**Action:**`, the command
@@ -88,7 +101,7 @@ again with `node scripts/forecast.mjs`. The tests need `python3`.
 ## Translations
 
 The Italian copy of each generated page is a committed file under `i18n/it/`, with the page's path:
-`i18n/it/skills/<name>.md`, `i18n/it/skills/index.md`, `i18n/it/start.md`. The READMEs stay the only English
+`i18n/it/skills/<name>.md`, `i18n/it/skills/index.md`, `i18n/it/start.md`, `i18n/it/guide/<name>.md`. The READMEs and `docs/` stay the only English
 source, and the skill directories stay as the plugin installs them. A translation's front matter records where
 it comes from:
 
@@ -135,6 +148,9 @@ so that every full title stays within 30-60 characters.
 | `src/lib/needs.mjs`, `src/lib/skills.mjs` | Reading the needs each skill answers, and searching them |
 | `src/components/finder/` | The finder |
 | `src/components/home/` | The home page |
+| `src/components/guide/` | The diagrams, tables and relations of the guide |
+| `src/data/relations.json` | What each skill and agent reads, writes and works with |
+| `docs-check.json` | What the documentation check of the `site-kit` plugin (`ds-docs`) needs to know of this site |
 | `scripts/forecast.mjs` | Writes the figures of the home page's forecast |
 | `scripts/prepare.mjs` | Writes the generated pages before each build, and their fresh translations |
 | `scripts/i18n.mjs` | The translations' format, freshness check, status, export and import |
@@ -161,5 +177,5 @@ claim the READMEs, `DESIGN.md` or the agent files do not support. An agent page 
 
 `.github/workflows/pages.yml` writes the generated pages, checks the sources, runs `pnpm test`, builds the site with
 the harness's build checks and runs the browser and preview gates on every push to `main` that touches the site, the
-READMEs, the plugin's manifest (the home shows its version) or `shared/scripts/`, and deploys `site/dist/` to
+READMEs, `docs/`, the plugin's manifest (the home shows its version) or `shared/scripts/`, and deploys `site/dist/` to
 GitHub Pages (the repository's Pages source must be "GitHub Actions").

@@ -1,0 +1,31 @@
+---
+// The registers, their keepers and how many skills read each one.
+import { pageLanguage, pickLabels } from "@mrbogomips/components";
+import { anchorOf, base, pageOf, readersOf, registers, RULES, type Lang } from "./relations";
+
+const LABELS = {
+  en: { title: "Registers and keepers", register: "Register", file: "File", keeper: "Keeper", readers: "Who reads it", rules: "every skill that needs it", one: "1 skill", many: "{n} skills" },
+  it: { title: "Registri e skill custodi", register: "Registro", file: "File", keeper: "Custode", readers: "Chi lo legge", rules: "tutte le skill a cui serve", one: "1 skill", many: "{n} skill" },
+};
+
+const lang = pageLanguage(Astro.locals, Astro.currentLocale) as Lang;
+const t = pickLabels(LABELS, lang, "register-table");
+const readers = (file: string, group: string) => {
+  const n = readersOf(file).length;
+  return group === RULES ? t.rules : n === 1 ? t.one : t.many.replace("{n}", String(n));
+};
+---
+
+<div class="tablebox"><div class="tablebox__scroll" tabindex="0" role="region" aria-label={t.title}><table>
+  <thead><tr><th scope="col">{t.register}</th><th scope="col">{t.file}</th><th scope="col">{t.keeper}</th><th scope="col">{t.readers}</th></tr></thead>
+  <tbody>
+    {Object.entries(registers).map(([file, register]) => (
+      <tr>
+        <td>{register[lang]}</td>
+        <td><code translate="no">{file}</code></td>
+        <td><a href={pageOf(lang, register.keeper)}><code translate="no">{register.keeper}</code></a></td>
+        <td><a href={`${base(lang)}guide/relations/#${anchorOf(file)}`}>{readers(file, register.group)}</a></td>
+      </tr>
+    ))}
+  </tbody>
+</table></div></div>

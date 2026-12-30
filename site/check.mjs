@@ -21,7 +21,7 @@ const BASE = "/pm-skills/";
 
 /** Pages written by scripts/prepare.mjs: the Italian copy, when there is one, comes from i18n/. */
 export function isGenerated(id) {
-  return id === "start" || id === "skills/index" || id.startsWith("skills/");
+  return id === "start" || id.startsWith("skills/") || id.startsWith("guide/");
 }
 
 /** Pages that need no hand-written Italian twin: the generated pages and the 404 page. */

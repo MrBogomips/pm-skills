@@ -3,6 +3,8 @@ title: "The register-reviewer agent"
 description: "Checks project registers against each other or against collected facts and names the skill that can address each finding."
 ---
 
+import WorksWith from "../../../components/guide/WorksWith.astro";
+
 The `register-reviewer` agent checks the project's registers more widely than the validators do.
 
 ## What it does
@@ -19,6 +21,12 @@ No skill calls it: you ask for the check in your own words, for example "check t
 ## What it receives and returns
 
 It receives the path of `PROJECT.md` and the mode; for `alignment`, also the facts and the period they cover. It returns findings by severity, each with the evidence for the discrepancy and the skill that maintains the register to correct. It also reports which checks passed, which registers it skipped and which facts it lacked.
+
+## Works with
+
+<WorksWith name="register-reviewer" />
+
+The whole picture is in [Who works with whom](/pm-skills/guide/relations/#register-reviewer).
 
 ## Limits and model
 

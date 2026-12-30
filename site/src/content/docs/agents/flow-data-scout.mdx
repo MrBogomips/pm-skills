@@ -3,6 +3,8 @@ title: "The flow-data-scout agent"
 description: "Collects work item transitions in a CSV snapshot for flow metrics, delivery forecasts and release plans."
 ---
 
+import WorksWith from "../../../components/guide/WorksWith.astro";
+
 The `flow-data-scout` agent collects the history of a project's work items: when each one entered each state.
 
 ## What it does
@@ -22,6 +24,12 @@ Three skills call the agent; you do not ask for it directly.
 ## What it receives and returns
 
 It receives the path of `PROJECT.md`, the period (180 days by default), the board or project to read and the item types to include. It returns the CSV snapshot, the period and scope covered, the gaps in the history and the status of each source it checked. The calling skill validates and saves the snapshot.
+
+## Works with
+
+<WorksWith name="flow-data-scout" />
+
+The whole picture is in [Who works with whom](/pm-skills/guide/relations/#flow-data-scout).
 
 ## Limits and model
 

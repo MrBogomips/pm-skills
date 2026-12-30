@@ -59,7 +59,7 @@ evaluations of people.
 Every register has one keeper skill: the others hand their changes off to it, so each register is written in one
 place. Two exceptions: the skill that creates a register adds the line that declares it to `PROJECT.md`, and
 `project-setup` removes one line from the team register when it migrates a project from 0.x. The [user
-guide](docs/index.md) explains the principles, the registers, the project folders and the practices.
+guide](docs/overview.md) explains the principles, the registers, the project folders and the practices.
 
 Domains are the performance domains of the PMBOK Guide, Eighth Edition. Agile skills follow the Scrum Guide 2020
 and the Kanban Guide; more are planned (see [`DESIGN.md`](DESIGN.md)).
@@ -90,6 +90,9 @@ team register as before version 1.0 gets a reminder at every session start until
 off one by one: disable the plugin to stop them.
 
 ## Installation
+
+You need Claude Code. Start it in the project's folder and type these two commands, one at a time, where you usually write
+your requests:
 
 ```text
 /plugin marketplace add MrBogomips/claude-plugins
