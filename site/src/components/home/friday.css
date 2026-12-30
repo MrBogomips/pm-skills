@@ -14,6 +14,7 @@
 .comes--not::before { border-top-style: dotted; border-color: var(--ink-3); }
 .comes--not::after { border-color: var(--ink-3); border-width: 2px; }
 .paper .comes { margin-top: .7rem; }
+.paper .todo__by { margin-top: 1.4rem; font-size: var(--fs-small); color: var(--ink-2); }
 .paper .comes--not { color: var(--ink-2); font-style: normal; }
 .comes--not .btn { margin-top: .6rem; margin-bottom: .2rem; }
 .paper--todo ul { margin-top: .6rem; }

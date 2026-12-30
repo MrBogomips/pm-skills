@@ -3,16 +3,30 @@ title: "L'agente flow-data-scout"
 description: "Raccoglie i passaggi di stato dei work item in un CSV per metriche di flusso, previsioni di consegna e piani di rilascio."
 ---
 
-L’agente `flow-data-scout` legge lo storico dei work item nello strumento `issues` dichiarato in `TOOLS.md` e restituisce un CSV con le date di ingresso nei vari stati. Oltre al CSV, indica il periodo e l’ambito della raccolta, le lacune nello storico e l’esito della verifica di ogni fonte.
+L’agente `flow-data-scout` raccoglie lo storico dei work item di un progetto: quando ciascuno è entrato in ogni stato.
 
-Tre skill richiamano l’agente:
+## Che cosa fa
 
-- [`flow-metrics`](/pm-skills/it/skills/flow-metrics/), quando chiedi di misurare il flusso di lavoro, per calcolare cycle time, throughput, WIP ed età dei work item;
-- [`delivery-forecast`](/pm-skills/it/skills/delivery-forecast/), per stimare quanti work item puoi completare entro una data o quando puoi completarne un certo numero;
-- [`release-plan`](/pm-skills/it/skills/release-plan/), per prevedere le date di rilascio e capire quali work item rientrano probabilmente nel rilascio pianificato per una certa data.
+Legge lo storico dei work item nello strumento per le issue dichiarato in `TOOLS.md` e lo riporta in uno snapshot CSV. Nello snapshot puoi trovare anche passaggi di stato precedenti al periodo richiesto: un work item concluso in quel periodo può essere iniziato prima, e per calcolare il cycle time serve sapere quando.
 
-Nel CSV puoi trovare anche passaggi di stato precedenti al periodo richiesto: per calcolare il cycle time di un work item concluso in quel periodo, infatti, serve sapere quando è iniziato.
+## Chi lo chiama
 
-L’agente opera in sola lettura ed esclude dal risultato nomi, assegnatari, segnalatori e qualsiasi altro dato sulle persone. Usa `haiku` perché raccoglie dati grezzi e li organizza in un formato prestabilito. La skill che ha richiesto la raccolta convalida e salva il CSV; gli script calcolano le metriche e la stessa skill interpreta i risultati.
+Lo richiamano tre skill; non lo chiedi direttamente.
+
+| Skill | A che cosa le serve lo storico |
+| --- | --- |
+| [`flow-metrics`](/pm-skills/it/skills/flow-metrics/) | Cycle time, throughput, WIP ed età dei work item |
+| [`delivery-forecast`](/pm-skills/it/skills/delivery-forecast/) | Quanti work item il team può completare entro una data, o quando può completarne un certo numero |
+| [`release-plan`](/pm-skills/it/skills/release-plan/) | Le date di un rilascio e i work item che probabilmente rientrano entro una certa data |
+
+## Che cosa riceve e restituisce
+
+Riceve il percorso di `PROJECT.md`, il periodo (180 giorni per impostazione predefinita), la board o il progetto da leggere e i tipi di work item da includere. Restituisce lo snapshot CSV, il periodo e l’ambito coperti, le lacune nello storico e l’esito della verifica di ogni fonte. La skill che lo ha chiamato convalida e salva lo snapshot.
+
+## Limiti e modello
+
+L’agente opera in sola lettura. Non restituisce metriche né raccomandazioni, lascia visibili le lacune ed esclude nomi, assegnatari, segnalatori e qualsiasi altro dato sulle persone.
+
+Usa `haiku`, un modello Claude piccolo e veloce, perché si limita a raccogliere dati grezzi e a organizzarli in un formato prestabilito.
 
 Leggi la definizione dell’agente in [agents/flow-data-scout.md](https://github.com/MrBogomips/pm-skills/blob/main/agents/flow-data-scout.md).

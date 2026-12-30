@@ -59,17 +59,19 @@ writes, from the repository's own files, pages that git ignores:
 | Page | Written from |
 | --- | --- |
 | `skills/<name>/` | `skills/<name>/README.md`: the summary becomes the description, the body the page |
-| `skills/` | The finder, then the "Included components" section of `README.md` |
+| `skills/` | The finder, then the "Included components" and "Agents" sections of `README.md` |
 | `start/` | The Installation, Quick start, Hooks, Requirements and Limitations sections of `README.md` |
 
 Relative links in a README point to the skill pages or to the repository on GitHub, and each page's edit link
-opens its README. The sidebar groups the skills by the first domain of each row in `README.md`'s components
+opens its README. The first time a section names a skill or an agent, the name leads to its page: `prepare.mjs` adds
+those links as it writes the pages, in both languages (`src/lib/names.mjs`), so the READMEs and the translations carry
+none. The sidebar groups the skills by the first domain of each row in `README.md`'s components
 table (`src/lib/catalog.mjs`), so a new skill appears without touching the site; a skill directory missing from
 the table, or a row with no directory, fails the build.
 
 The **finder**, on the home page and on `skills/`, leads from a need to a skill. `src/lib/needs.mjs` reads the needs
-from each README: the titles under `## Use cases`, the words quoted after `**Action:**` and the phrases of
-`## Usage`; in Italian, from the fresh translations. `prepare.mjs` writes them to `src/generated/skills.json`, also
+from each README: the titles under `## Use cases`, the words quoted after `**Action:**`, the command
+the action begins with and the phrases of `## Usage`; in Italian, from the fresh translations. `prepare.mjs` writes them to `src/generated/skills.json`, also
 ignored by git. A README without use cases fails the build. `needs.test.mjs` holds the needs that must find their skill.
 
 ## The home page
@@ -129,6 +131,7 @@ so that every full title stays within 30-60 characters.
 | `src/content/docs/` | Hand-written pages: the home page (one component) and the agent pages, English at the root and Italian under `it/` |
 | `src/lib/catalog.mjs` | Reading the skills and their domains from `README.md`, with the domains' Italian labels |
 | `src/lib/markdown.mjs` | Telling fenced code from text, so that headings, rows and links in examples are left alone |
+| `src/lib/names.mjs` | Linking the names of skills and agents to their pages |
 | `src/lib/needs.mjs`, `src/lib/skills.mjs` | Reading the needs each skill answers, and searching them |
 | `src/components/finder/` | The finder |
 | `src/components/home/` | The home page |

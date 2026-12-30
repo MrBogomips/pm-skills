@@ -1,11 +1,11 @@
 ---
 source: "skills/estimate/README.md"
-sourceHash: "73236dc1ddb342ac"
+sourceHash: "fc50b5acedce318e"
 title: "Guida alla skill estimate"
 description: "Stime di effort e costo a tre punti (PERT) e per analogia, con ogni numero calcolato da uno script e i costi ricavati dalle tariffe per ruolo in BUDGET.md."
 ---
 
-Trasforma gli intervalli forniti dal team e il lavoro già svolto nel progetto in stime di effort e costo: medie PERT e livelli di confidenza, analogie con lavori precedenti comparabili e costi calcolati in base alle tariffe per ruolo nel registro del budget. Mostra la stima con le relative ipotesi e la scrive nello strumento per i work item o in una richiesta di modifica solo se lo chiedi.
+Trasforma gli intervalli forniti dal team e il lavoro già svolto nel progetto in stime di effort e costo: medie PERT e livelli di confidenza, analogie con lavori precedenti e costi calcolati in base alle tariffe per ruolo nel registro del budget. Mostra la stima con le relative ipotesi; la scrive nello strumento per le issue, o ne passa le cifre a una richiesta di modifica, solo se lo chiedi.
 
 ## Perché
 
@@ -31,7 +31,7 @@ Un singolo numero pronunciato in riunione diventa un impegno. Questa skill manti
 
 ### Stima per analogia basata su lavori precedenti
 
-**Contesto:** Lo strumento per i work item contiene un'integrazione simile completata tre mesi fa.
+**Contesto:** Lo strumento per le issue contiene un'integrazione simile completata tre mesi fa.
 
 **Azione:** Chiedi "stima la nuova integrazione sulla base dell'ultima".
 
@@ -43,9 +43,10 @@ Chiedi con parole tue ("quanto effort richiede", "quanto costa") oppure esegui `
 
 ## Input e output
 
-- Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), la sezione `estimate` di `TAILORING.md`, il registro del budget (tariffe per ruolo), il registro del team (ruoli) e gli strumenti per i work item e per i costi elencati in `TOOLS.md`.
+- Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), la sezione `estimate` di `TAILORING.md`, il registro del budget (tariffe per ruolo), il registro del team (ruoli) e gli strumenti per le issue e per i costi elencati in `TOOLS.md`.
 - Non scrive nulla nel progetto. Gli input provvisori per lo script restano nello spazio temporaneo della sessione.
-- Scrive le stime solo in uno strumento per i work item dichiarato con Mode `write`, dopo che hai confermato l'elenco dettagliato.
+- Avvia `pm-critical-reviewer` su una stima destinata al cliente, a una richiesta di modifica o a un contratto a prezzo fisso, oppure oltre una soglia fissata in `TAILORING.md`. Per un preventivo al cliente o a uno steering committee la revisione usa un modello più potente: la skill lo dice prima, e puoi rifiutare.
+- Scrive le stime solo in uno strumento per le issue dichiarato con Mode `write`, dopo che hai confermato l'elenco dettagliato. Per una richiesta di modifica suggerisce `/pm-skills:change-request` e le passa le cifre.
 
 ## Requisiti
 
@@ -56,4 +57,4 @@ Servono Python 3 per gli script condivisi, un registro di progetto (`/pm-skills:
 - I totali al 50, 85 e 95% usano un'approssimazione normale che presuppone elementi indipendenti.
 - I costi di più ruoli all'85% sommati non danno un totale all'85%: il costo totale è quello atteso.
 - Il costo riguarda il lavoro per ruolo; altri costi sono inclusi solo se li fornisci. Nessun costo individuale, in nessun caso.
-- La skill non salva le stime; registrale in una richiesta di modifica o nello strumento per i work item.
+- La skill non salva le stime; registrale in una richiesta di modifica o nello strumento per le issue.

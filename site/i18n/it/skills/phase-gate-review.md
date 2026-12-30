@@ -1,6 +1,6 @@
 ---
 source: "skills/phase-gate-review/README.md"
-sourceHash: "f2a8f3d213656af3"
+sourceHash: "9741f9336bcc888c"
 title: "Guida alla skill phase-gate-review"
 description: "Gestisce GATES.md, prepara le revisioni dei gate valutando ogni criterio in base alle evidenze e registra l'esito solo dopo che chi decide si è espresso."
 ---
@@ -19,13 +19,13 @@ Le revisioni dei gate si riducono spesso a una slide che indica "verde" senza al
 
 **Azione:** Chiedi "prepara la revisione del gate per G-002".
 
-**Risultato:** Una bozza che riporta ogni criterio classificato come `met`, `partly met`, `not met` o `no evidence` con la relativa fonte, i rischi aperti che incidono sulla decisione, una raccomandazione e i rilievi del revisore critico; il documento viene vagliato a fondo perché la decisione spetta allo steering committee.
+**Risultato:** Una bozza che riporta ogni criterio classificato come `met`, `partly met`, `not met` o `no evidence` con la relativa fonte, i rischi aperti che incidono sulla decisione, una raccomandazione e i rilievi del revisore critico. Poiché la decisione spetta allo steering committee, la revisione usa un modello più potente: la skill lo dice prima, e puoi rifiutare.
 
 ### Registrare la decisione
 
 **Contesto:** Lo steering committee ha deciso "go con condizioni": correzioni del pen test entro l'11 dicembre.
 
-**Azione:** Chiedi "registra l'esito del gate G-002" e indica chi ha deciso e in quale data (funziona anche in italiano).
+**Azione:** Chiedi "registra l'esito del gate G-002" e indica chi ha deciso e in quale data.
 
 **Risultato:** La skill aggiunge l'esito a `GATES.md`, contrassegna il gate come `passed` e compila la sezione Decisione nella revisione; alla successiva revisione del gate ripropone la condizione con il suo stato.
 
@@ -38,7 +38,7 @@ Formula la richiesta con parole tue ("gate di fase", "go/no-go", "possiamo chiud
 - Legge `PROJECT.md`, `TAILORING.md`, `GATES.md`, il registro dei rischi, il registro delle modifiche, il registro delle decisioni, il cronoprogramma, il registro del budget, la matrice RACI, il project charter, il piano di rilascio, le revisioni precedenti e gli strumenti `ci`, `releases`, `issues` e `incidents` tramite `TOOLS.md`.
 - Scrive `GATES.md` nel formato di [`shared/registers/gates.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/gates.md), convalidato da `shared/scripts/gates_register.py`, e le revisioni di fase nel formato di [`shared/documents/phase-gate-review.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/phase-gate-review.md).
 - Salva i documenti di revisione nella cartella della sezione Working documents del progetto, come bozze fino all'emissione.
-- Riceve in handoff le modifiche da altre skill (ad esempio da un verbale di riunione), le verifica rispetto alle proprie regole e riporta gli ID assegnati.
+- Riceve in handoff le modifiche da altre skill (ad esempio da `/pm-skills:project-charter`), le verifica rispetto alle proprie regole e riporta gli ID dei gate e degli esiti che ha assegnato.
 
 ## Requisiti
 

@@ -22,10 +22,10 @@ which item, and the pre-reads (to whom, by when). If the project has a communica
 of meeting, its cadence and participants are the defaults.
 
 The result is a **meeting brief**, written as a draft once you agree. It has these headings: Objective, Attendees,
-Agenda, Content brief, Open items and Pre-reads. Every agenda item has a decision sought, or says `information
-only`. The brief is for you: it may hold your position and the objections you expect, so it is not distributed as
-it is. Preparation changes no register; what it finds that a register should hold goes to the keeper as a handoff
-proposal, and your preparation tasks ("send the pre-read by Friday") go to `action-log`.
+Agenda, Content brief, Open items and Pre-reads. Every agenda item has a decision sought, or says `information only`.
+The brief is for you: it may hold your position and the objections you expect, so it is not distributed: only the
+pre-reads go out. Preparation changes no register; what it finds that a register should hold goes to the keeper as a
+handoff proposal, and your preparation tasks ("send the pre-read by Friday") go to `action-log`.
 
 ## 2. Hold the meeting
 
@@ -91,7 +91,7 @@ always removes the Internal notes section, whatever language its heading is in, 
 from the Markdown source. If the
 minutes are still a draft, it asks you to confirm. It sends or uploads only through a tool declared `write`, showing
 exactly what goes where and waiting for your confirmation. If no renderer is declared, it proposes one to reuse
-and offers to add it to `TOOLS.md`.
+and shows the row for `TOOLS.md` with the command `/pm-skills:project-setup`, which you run to have it written.
 
 Neither `meeting-prep` nor `meeting-minutes` sends anything.
 

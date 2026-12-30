@@ -1,6 +1,6 @@
 ---
 source: "skills/pm-coach/README.md"
-sourceHash: "1655a599b9f05662"
+sourceHash: "08d6f22d28295b65"
 title: "Guida alla skill pm-coach"
 description: "Un coach che legge i registri del progetto, fa qualche domanda e offre consigli ragionati, una risposta diretta o domande socratiche."
 ---
@@ -25,7 +25,7 @@ I consigli di project management sono facili da trovare, ma difficili da adattar
 
 **Contesto:** Devi capire se portare un rischio legato a una dipendenza allo steering committee di domani.
 
-**Azione:** "Dimmi cosa fare: faccio escalation?"
+**Azione:** Esegui `/pm-skills:pm-coach` e scrivi "dimmi cosa fare: faccio escalation?".
 
 **Risultato:** Una raccomandazione diretta in poche righe, accompagnata dall'ipotesi principale su cui si basa.
 
@@ -33,13 +33,13 @@ I consigli di project management sono facili da trovare, ma difficili da adattar
 
 **Contesto:** Un team Scrum continua a mancare lo Sprint Goal e vuoi capirne il motivo prima di agire.
 
-**Azione:** "Aiutami a ragionare."
+**Azione:** Esegui `/pm-skills:pm-coach` e scrivi "fammi ragionare".
 
 **Risultato:** Una o due domande alla volta, basate sulle tue risposte, senza alcuna raccomandazione finché non la chiedi; il coach indica a chi spetta ogni responsabilità Scrum invece di assegnartene una.
 
 ## Utilizzo
 
-Esegui `/pm-skills:pm-coach` e descrivi la situazione con parole tue ("come dovrei gestire...", "consigliami come PM"). Scrivi "dimmi cosa fare" o "aiutami a ragionare" per cambiare stile in qualsiasi momento. La skill si avvia solo quando la invochi.
+Esegui `/pm-skills:pm-coach` e descrivi la situazione con parole tue ("come dovrei gestire...", "consigliami come PM"). Scrivi "dimmi cosa fare" o "fammi ragionare" per cambiare stile in qualsiasi momento. La skill si avvia solo quando la invochi.
 
 ## Input e output
 

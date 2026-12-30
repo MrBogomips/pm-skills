@@ -5,7 +5,7 @@ import { fillIn, inWords } from "./climb";
 import { skillPage } from "./links";
 import { START, when } from "./state";
 import { HOME, type Lang, whole } from "./text";
-import { approvedId, todo, WEEK } from "./week.mjs";
+import { type Answer, approvedId, todo, WEEK } from "./week.mjs";
 import Week from "./Week.astro";
 
 interface Props {
@@ -17,6 +17,7 @@ const t = HOME[lang].friday;
 const { now } = HOME[lang];
 const w = WEEK[lang];
 const items = todo(lang);
+const ANSWERS: readonly Answer[] = ["open", "yes", "no"];
 const TRACKER = ["read", "unread"] as const;
 const conditions = { action: "action", change: "change yes" };
 ---
@@ -27,17 +28,20 @@ const conditions = { action: "action", change: "change yes" };
     <div class="part__head"><h2 id="friday-title">{t.title}</h2><p>{t.text}</p></div>
     <div class="papers">
       <article class="paper paper--report" aria-labelledby="report-title">
-        <header><h3 id="report-title">{t.report}</h3><p>{t.project}, {t.draft}</p></header>
+        <header><h3 id="report-title">{t.report}</h3><p>{t.project}, {t.extract}</p></header>
         <p class="paper__part">{t.parts.outcomes}</p>
         {TRACKER.map((state) => <p {...when(state)}>{t.outcomes[state]}</p>)}
+        <p class="paper__part">{t.parts.scope}</p>
+        {ANSWERS.map((answer) => <p class="comes" {...when(`change ${answer}`)}><b>{w.change.id}</b>, {t.scope[answer]}</p>)}
+        <div class="comes comes--not" {...when("!change")}><p>{t.missing.request}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="change" data-parity-ignore>{now}</button></div>
         <p class="paper__part">{t.parts.risks}</p>
         <p><b>{w.risks[0]![0]}</b>, {t.risk.known}</p>
         <p class="comes" {...when("risk")}><b>{w.risk[0]}</b>, {t.risk.fresh}</p>
         <div class="comes comes--not" {...when("!risk")}><p>{t.missing.risk}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="risk" data-parity-ignore>{now}</button></div>
         <p class="paper__part">{t.parts.decisions}</p>
-        <p class="comes" {...when("decision")}><b>{w.decision.id}</b>, {t.decision}</p>
+        <p class="comes" {...when("decision")}><b>{w.decision.id}</b>, {t.decision}<span {...when("change yes")}> {fillIn(t.replacedBy, { id: approvedId(true) })}</span></p>
         <div class="comes comes--not" {...when("!decision")}><p>{t.missing.decision}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="decision" data-parity-ignore>{now}</button></div>
-        <p class="comes" {...when("change yes")}><b {...when("decision")}>{approvedId(true)}</b><b {...when("!decision")}>{approvedId(false)}</b>, {t.approved}</p>
+        <p class="comes" {...when("change yes")}><b {...when("decision")}>{approvedId(true)}</b><b {...when("!decision")}>{approvedId(false)}</b>, {t.approved}<span {...when("decision")}> {fillIn(t.replaces, { id: w.decision.id })}</span></p>
         <p class="paper__part">{t.parts.sources}</p>
         {TRACKER.map((state) => <p {...when(state)}>{t.sources[state]}</p>)}
       </article>
@@ -55,6 +59,7 @@ const conditions = { action: "action", change: "change yes" };
           <div class="comes comes--not" {...when("!action")}><p>{t.missing.action}</p><button class="btn btn--line btn--s js-only" type="button" data-confirm="action" data-parity-ignore>{now}</button></div>
           <p class="comes comes--not" {...when("!yes")}>{t.missing.change}</p>
           <p class="comes comes--not" {...when("yes !change")}>{t.missing.change}</p>
+          <p class="todo__by">{t.listed} <a href={skillPage(lang, "action-log")}><code translate="no">action-log</code></a>.</p>
         </section>
         <div class="tracker">
           <p id="tracker-name">{t.tracker}</p>
@@ -66,6 +71,6 @@ const conditions = { action: "action", change: "change yes" };
       </div>
     </div>
     <p class="friday__publish">{t.publish}</p>
-    <p class="part__more"><a href={skillPage(lang, "status-report")}>{t.more}<Fragment set:html={ARROW} /></a></p>
+    <p class="part__more"><a href={skillPage(lang, "status-report")}>{t.more} <code translate="no">status-report</code><Fragment set:html={ARROW} /></a></p>
   </div>
 </section>

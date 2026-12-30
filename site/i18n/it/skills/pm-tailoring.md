@@ -1,6 +1,6 @@
 ---
 source: "skills/pm-tailoring/README.md"
-sourceHash: "f4efd7bff86f55f1"
+sourceHash: "807f33ef3a388f3a"
 title: "Guida alla skill pm-tailoring"
 description: "Adatta pm-skills al modo di lavorare del progetto con la modifica più leggera che basti allo scopo."
 ---
@@ -25,7 +25,7 @@ Ogni progetto adatta un po' lo standard: un cliente chiede una sezione in ogni r
 
 **Contesto:** Il team chiama il report di avanzamento "highlight report".
 
-**Azione:** Scrivi "chiama il report di avanzamento highlight report".
+**Azione:** Esegui `/pm-skills:pm-tailoring` e scrivi "chiama il report di avanzamento highlight report".
 
 **Risultato:** Una regola `terms` sotto `status-report`; la skill segnala anche che il codice del documento si può impostare nella sezione Conventions di `PROJECT.md` tramite `/pm-skills:project-setup`.
 
@@ -33,7 +33,7 @@ Ogni progetto adatta un po' lo standard: un cliente chiede una sezione in ogni r
 
 **Contesto:** I deliverable devono essere prodotti nel template Word dell'organizzazione e non c'è alcun renderer dichiarato.
 
-**Azione:** Scrivi "ci servono i report di avanzamento nel nostro template Word".
+**Azione:** Esegui `/pm-skills:pm-tailoring` e scrivi "ci servono i report di avanzamento nel nostro template Word".
 
 **Risultato:** Prima la verifica sulla scala di riutilizzo (una skill disponibile, una CLI come un convertitore, uno script); solo se nessuna opzione è adatta, un brief per una skill di progetto conforme al contratto di integrazione e registrata in `TOOLS.md` come strumento `publish`.
 
@@ -44,8 +44,7 @@ Esegui `/pm-skills:pm-tailoring` e descrivi l'esigenza. La skill si attiva solo 
 ## Input e output
 
 - Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), `TAILORING.md`, `TOOLS.md`, la sezione Working documents e i punti di estensione dichiarati da ciascuna skill.
-- Sempre dopo la conferma, scrive le regole in `TAILORING.md` nel formato di [`shared/registers/tailoring.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/tailoring.md), passa le righe degli strumenti a `/pm-skills:project-setup` (custode di `TOOLS.md`), salva i formati di progetto come template nel progetto e scrive le skill di progetto in `.claude/skills/` secondo [`shared/integration-contract.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/integration-contract.md).
-- Riceve in handoff le modifiche da altre skill (ad esempio da un verbale di riunione), le verifica rispetto alle proprie regole e riporta gli ID assegnati.
+- Sempre dopo la conferma, scrive le regole in `TAILORING.md` nel formato di [`shared/registers/tailoring.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/tailoring.md), mostra le righe degli strumenti per `TOOLS.md` con il comando `/pm-skills:project-setup`, che esegui tu, salva i formati di progetto come template nel progetto e scrive le skill di progetto in `.claude/skills/` secondo [`shared/integration-contract.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/integration-contract.md).
 
 ## Requisiti
 

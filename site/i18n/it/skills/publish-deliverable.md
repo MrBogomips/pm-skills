@@ -1,6 +1,6 @@
 ---
 source: "skills/publish-deliverable/README.md"
-sourceHash: "d90dd3cbb86d72be"
+sourceHash: "cf5d3d34760dff6c"
 title: "Guida alla skill publish-deliverable"
 description: "Converte un deliverable Markdown in Word, PDF, slide, email o in un artefatto tramite il renderer dichiarato dal progetto."
 ---
@@ -9,7 +9,7 @@ Trasforma un deliverable Markdown (un report di avanzamento, un verbale di riuni
 
 ## Perché
 
-I deliverable sono in Markdown su git, mentre i lettori vogliono file Word, PDF o un'email. I file convertiti a mano finiscono per divergere dal sorgente e vengono modificati a parte. Questa skill usa un unico renderer dichiarato per ciascun tipo di documento e formato, mantiene il nome del sorgente e rigenera il file invece di modificarlo. Rifiuta le bozze a meno che tu non confermi e non invia nulla all'esterno del progetto senza uno strumento abilitato alla scrittura e il tuo consenso. Quando il progetto non ha ancora un renderer, ne propone uno da riutilizzare e passa la riga al custode del registro `TOOLS.md`. Prima di generare o inviare un verbale di riunione, rimuove la sezione `Internal notes`.
+I deliverable sono in Markdown su git, mentre i lettori vogliono file Word, PDF o un'email. I file convertiti a mano finiscono per divergere dal sorgente e vengono modificati a parte. Questa skill usa un unico renderer dichiarato per ciascun tipo di documento e formato, mantiene il nome del sorgente e rigenera il file invece di modificarlo. Rifiuta le bozze a meno che tu non confermi e non invia nulla all'esterno del progetto senza uno strumento abilitato alla scrittura e il tuo consenso. Quando il progetto non ha ancora un renderer, ne propone uno da riutilizzare e mostra la riga per `TOOLS.md` con il comando che la scrive, che esegui tu. Prima di generare o inviare un verbale di riunione, rimuove la sezione `Internal notes`.
 
 ## Casi d'uso
 
@@ -37,7 +37,7 @@ Chiedi con parole tue ("esporta in Word", "crea un PDF", "pubblica il documento"
 
 - Legge il documento Markdown (con il frontmatter), `PROJECT.md`, `TOOLS.md` e la sezione `publish-deliverable` di `TAILORING.md`.
 - Scrive il file generato, con lo stesso nome base del sorgente, dove indicato dalla sezione Working documents del progetto.
-- Con il tuo consenso, può passare una riga per il renderer a `/pm-skills:project-setup`, custode del registro `TOOLS.md`.
+- Mostra la riga di un nuovo renderer con il comando `/pm-skills:project-setup` pronto da incollare: eseguilo, e quella skill scrive la riga in `TOOLS.md`.
 - Rimuove sempre dai verbali di riunione generati o inviati la sezione delle note interne, in qualunque lingua sia il titolo (`Internal notes`, `Note interne`), e indica quale ha tolto; il sorgente Markdown la conserva.
 - Invia o carica solo tramite uno strumento in Mode `write`, dopo che hai confermato cosa inviare e dove.
 

@@ -1,6 +1,6 @@
 ---
 source: "skills/meeting-prep/README.md"
-sourceHash: "40a8ce5f91b3d954"
+sourceHash: "b4601739f4a20cf7"
 title: "Guida alla skill meeting-prep"
 description: "Prepara steering committee, incontri col cliente o altri da registri e verbali passati, con scheda di preparazione della riunione e ordine del giorno."
 ---
@@ -46,5 +46,5 @@ Serve un registro di progetto (`/pm-skills:project-setup`). Gli altri registri e
 ## Limitazioni
 
 - Non scrive in nessun registro: esegue l'handoff.
-- Non invia la scheda di preparazione della riunione né i materiali preliminari: usa `/pm-skills:publish-deliverable`. La scheda contiene la tua posizione, quindi è a uso interno.
+- Non invia i materiali preliminari: usa `/pm-skills:publish-deliverable`. La scheda contiene la tua posizione, quindi è a uso interno e non viene distribuita.
 - Riporta ruoli e livelli degli stakeholder, mai i contatti.

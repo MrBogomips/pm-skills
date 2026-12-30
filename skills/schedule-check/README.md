@@ -46,7 +46,7 @@ critical path can be computed.
 
 ## Usage
 
-Ask in your own words ("critical path", "cammino critico", "slittamento rispetto alla baseline") or run
+Ask in your own words ("critical path", "are we late", "slip against the baseline") or run
 `/pm-skills:schedule-check`.
 
 ## Inputs and outputs
@@ -57,7 +57,8 @@ Ask in your own words ("critical path", "cammino critico", "slittamento rispetto
 - Writes `SCHEDULE.md` in the format of [`shared/registers/schedule.md`](../../shared/registers/schedule.md), and
   once, with your consent, the `Schedule register` line in `PROJECT.md`.
 - Never writes to the schedule tool.
-- Takes changes handed off by other skills (for example from meeting minutes), checks them against its own rules, and reports the IDs it assigned.
+- Takes changes handed off by other skills (for example from `/pm-skills:wbs-builder`), checks them against its own
+  rules, and reports the activity IDs or the baseline it assigned.
 
 ## Requirements
 

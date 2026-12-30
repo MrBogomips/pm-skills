@@ -27,7 +27,7 @@ I verbali di riunione si scrivono in ritardo, si leggono di rado e hanno ancora 
 
 **Azione:** Chiedi: "Scrivi il verbale della riunione con il cliente".
 
-**Risultato:** Per ogni richiesta di modifica puoi scegliere se fare l'handoff come proposto, valutarla subito, registrarla e rifiutarla, oppure conservarla solo nella sezione Note interne, che `/pm-skills:publish-deliverable` rimuove prima della diffusione del verbale.
+**Risultato:** Per ogni richiesta di modifica puoi scegliere se passarla con stato `proposed` per valutarla in seguito, valutarla subito, registrarla e rifiutarla, oppure conservarla solo nella sezione Note interne, che `/pm-skills:publish-deliverable` rimuove prima della diffusione del verbale.
 
 ## Utilizzo
 

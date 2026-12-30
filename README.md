@@ -46,7 +46,7 @@ evaluations of people.
 | [`estimate`](skills/estimate/README.md) | Finance, Schedule | Three-point and analogous estimates of effort and cost, from the rates per role in `BUDGET.md`. |
 | [`schedule-check`](skills/schedule-check/README.md) | Schedule | Critical path, float and slip against the baseline; keeps `SCHEDULE.md` and its baselines. |
 | [`budget-tracker`](skills/budget-tracker/README.md) | Finance | Keeps `BUDGET.md`; earned value, reserves apart, forecasts at completion. |
-| [`project-charter`](skills/project-charter/README.md) | Governance, Scope | The project charter from the registers, critically reviewed; seeds the risk, stakeholder and gate registers. |
+| [`project-charter`](skills/project-charter/README.md) | Governance, Scope | The project charter from the registers, critically reviewed; proposes the first risks, stakeholders and gates to their registers. |
 | [`wbs-builder`](skills/wbs-builder/README.md) | Scope | The work breakdown structure and its dictionary, checked against the 100% rule; work packages as work items on request. |
 | [`raci-matrix`](skills/raci-matrix/README.md) | Resources | Keeps `RACI.md`: responsibilities by role, exactly one accountable per deliverable. |
 | [`communication-plan`](skills/communication-plan/README.md) | Stakeholders | Who receives what, when and through which channel, from the stakeholder register and the RACI matrix. |
@@ -57,12 +57,17 @@ evaluations of people.
 | [`pm-coach`](skills/pm-coach/README.md) | All | Reasoned advice grounded in your registers. User-invocable only. |
 
 Every register has one keeper skill: the others hand their changes off to it, so each register is written in one
-place. The [user guide](docs/index.md) explains the principles, the registers, the project folders and the practices.
+place. Two exceptions: the skill that creates a register adds the line that declares it to `PROJECT.md`, and
+`project-setup` removes one line from the team register when it migrates a project from 0.x. The [user
+guide](docs/index.md) explains the principles, the registers, the project folders and the practices.
 
 Domains are the performance domains of the PMBOK Guide, Eighth Edition. Agile skills follow the Scrum Guide 2020
-and the Kanban Guide; more are planned (see `DESIGN.md`).
+and the Kanban Guide; more are planned (see [`DESIGN.md`](DESIGN.md)).
 
 ## Agents
+
+An agent is a separate assistant that works in a context of its own and reports back. The plugin's agents never change
+anything. The skills start the first three; you ask for the last one.
 
 - `project-activity-scout`: collects recent activity from the project's tools, per person or per project,
   read only.
@@ -70,16 +75,19 @@ and the Kanban Guide; more are planned (see `DESIGN.md`).
   assessments and deliverables before they go out, read only.
 - `flow-data-scout`: collects the transition history of work items from the issues tool as a flow snapshot,
   with no assignees, read only.
-- `register-reviewer`: checks the declared registers for consistency with each other and, with facts a collector
-  gathered, for alignment with the real state of the project, read only.
+- `register-reviewer`: checks the declared registers for consistency with each other and, with facts another
+  agent gathered, for alignment with the real state of the project, read only.
 
 ## Hooks
+
+A hook is a command that Claude Code runs by itself at a given moment. The plugin has two:
 
 - **SessionStart**: adds one line to the session's context summing up the registers the project declares, or a reminder when one is missing or invalid.
 - **PostToolUse** (Write, Edit): when Claude edits a declared register, reports its validation errors back.
 
-Both stay silent in projects that declare no project register. They cannot be switched off one by one: disable the
-plugin to stop them.
+Both stay silent in projects that declare no project register, with one exception: a project that still declares its
+team register as before version 1.0 gets a reminder at every session start until it migrates. They cannot be switched
+off one by one: disable the plugin to stop them.
 
 ## Installation
 
@@ -89,7 +97,7 @@ plugin to stop them.
 ```
 
 **Standalone skills: no, plugin only.** The skills share register formats, validators and scripts inside the
-plugin, and dispatch its agents.
+plugin, and start its agents: separate assistants that only read and report back.
 
 ## Quick start
 
@@ -102,16 +110,17 @@ plugin, and dispatch its agents.
 
 ### Upgrading from 0.x
 
-Version 1.0 declares registers in `PROJECT.md` instead of `AGENTS.md`, moves the team register's `Sources:` line to
-`TOOLS.md`, and renames the `team-activity-scout` agent to `project-activity-scout`. At the first session the hook
-reminds you; run `/pm-skills:project-setup` and it proposes the migration in one step.
+Version 1.0 declares registers in `PROJECT.md` instead of `AGENTS.md` (the project's instruction file), moves the team
+register's `Sources:` line to `TOOLS.md`, and renames the `team-activity-scout` agent to `project-activity-scout`.
+Until you migrate, a line at every session start reminds you: run `/pm-skills:project-setup` and it proposes the
+migration in one step.
 
 ## Requirements
 
 - Python 3, on macOS or Linux, for the validators, the scripts and the hooks; git for the project.
 - For facts from your tools: the ones you declare in `TOOLS.md`, for example the `gh` CLI logged in for GitHub and an
-  Atlassian MCP server for Jira. Without a code host CLI, commits are read from local clones. Skills say in their
-  output which sources they could not read.
+  Atlassian MCP server for Jira (an MCP server connects Claude Code to an external tool). Without a code host CLI,
+  commits are read from local clones. Skills say in their output which sources they could not read.
 
 ## Limitations
 

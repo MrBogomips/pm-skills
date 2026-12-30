@@ -61,11 +61,17 @@ export function registers(lang, confirmed, answer) {
   const w = WEEK[lang];
   const entry = ({ id, title, ...fields }) => [`## ${id} ${title}`, "", ...Object.entries(fields).map(([key, value]) => `- ${key}: ${value}`), ""].join("\n");
   const list = (title, entries) => [`# ${title}`, "", ...entries.map(entry)].join("\n");
-  const decisions = [...w.decisions, ...(confirmed.has("decision") ? [w.decision] : [])];
-  // An approved request is offered to the decision log too; its ID is the next one free.
-  if (confirmed.has("change") && answer === "yes") decisions.push({ id: approvedId(confirmed.has("decision")), ...w.approved });
+  const moved = confirmed.has("decision");
+  const approved = confirmed.has("change") && answer === "yes";
+  // An approved request is offered to the decision log too. Its ID is the next one, and it supersedes Monday's date of the go-live.
+  const on = approvedId(moved);
+  const monday = approved ? { ...w.decision, Status: "superseded", "Superseded by": on } : w.decision;
+  const decisions = [
+    ...w.decisions, ...(moved ? [monday] : []),
+    ...(approved ? [{ id: on, ...w.approved, ...(moved ? { Supersedes: w.decision.id } : {}) }] : []),
+  ];
   const status = { open: "assessed", yes: "approved", no: "rejected" }[answer];
-  const decided = answer === "open" ? {} : { "Decided by": "Steering committee", "Decided on": "2026-11-26" };
+  const decided = answer === "open" ? {} : { "Decided by": "Steering committee", "Decided on": "2026-11-26", ...(approved ? { Decision: on } : {}) };
   const row = ([id, type, risk, category, p, i, ...rest]) => `| ${[id, type, risk, category, p, i, p * i, ...rest].join(" | ")} |`;
   return {
     "DECISIONS.md": list("Decisions", decisions),

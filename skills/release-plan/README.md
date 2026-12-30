@@ -59,5 +59,7 @@ history, and a Definition of Done for the release criteria; without it the plan 
 ## Limitations
 
 - The forecast counts items and assumes the scope does not grow; revise the plan when it does.
+- Without a committed date, or with less than a whole week to it, the plan gives the forecast dates but does not split
+  the scope, and says why.
 - It never cuts scope or moves the date itself: it shows the options and you decide.
 - It does not change fix versions or the order of the backlog.

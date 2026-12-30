@@ -47,6 +47,7 @@ html:not(.js) .home .js-only { display: none; }
 .turns__names { position: relative; display: grid; padding: 1.4rem 0 .4rem 3.25rem; font-size: var(--fs-small); color: var(--chalk-2); }
 .turns__names::before { content: ""; position: absolute; left: calc(.625rem - var(--l) / 2); top: -3.25rem; bottom: 0; border-left: var(--l) solid var(--chalk); }
 .turns ul { position: relative; }
+.turns__how { max-width: 46rem; padding: 1.25rem 0 0 3.25rem; font-size: var(--fs-small); color: var(--chalk-2); }
 .turn { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding-left: 3.25rem; }
 /* From the meeting to the gate. The branch draws the line down to its corner and out to the button. */
 .turn__branch { position: absolute; left: calc(.625rem - var(--l) / 2); top: 0; border: 0 solid var(--chalk); border-width: 0 0 var(--l) var(--l); border-bottom-left-radius: 1.4rem; }

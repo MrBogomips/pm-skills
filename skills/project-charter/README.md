@@ -1,5 +1,5 @@
 ---
-summary: For project managers and sponsors - drafts the project charter from the registers, has it challenged, and seeds the risk, stakeholder and gate registers on your confirmation.
+summary: For project managers and sponsors - drafts the project charter from the registers, has it challenged, and proposes the first risks, stakeholders and gates to their registers.
 ---
 
 # project-charter
@@ -14,7 +14,7 @@ still empty.
 A charter written once in a word processor drifts away from the registers within weeks, and nobody can say which
 version was approved or why it changed. This skill builds the charter from the registers and points back to them,
 records who approved it and when, and revises it only when an approved change requires it. The registers that the
-charter introduces (initial risks, stakeholders, gates) are seeded from it, so the work is not typed twice.
+charter introduces (initial risks, stakeholders, gates) start from it, so the work is not typed twice.
 
 ## Use cases
 
@@ -48,7 +48,8 @@ Ask in your own words ("project charter", "revise the charter") or run `/pm-skil
   `shared/scripts/doc_naming.py`, in the format of
   [`shared/documents/project-charter.md`](../../shared/documents/project-charter.md).
 - On your confirmation, hands initial risks, stakeholders and gates off to `/pm-skills:risk-register`, `/pm-skills:stakeholder-register` and `/pm-skills:phase-gate-review`, which write them and report the IDs; the charter itself is the only file written here.
-- Dispatches `pm-critical-reviewer` on the draft.
+- Dispatches `pm-critical-reviewer` on the draft. When the charter goes to a steering committee or the client, the
+  review uses a stronger model: the skill says so beforehand, and you can decline.
 
 ## Requirements
 

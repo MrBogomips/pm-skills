@@ -3,17 +3,37 @@ title: "L'agente project-activity-scout"
 description: "Riepiloga le attività recenti rilevate negli strumenti, per membro del team o per l’intero progetto."
 ---
 
-L’agente `project-activity-scout` raccoglie i dati sulle attività recenti dagli strumenti elencati in `TOOLS.md`. Per il periodo richiesto restituisce un riepilogo in Markdown, riferito all’intero progetto o ai membri del team indicati, e riporta l’esito dell’accesso alle fonti.
+L’agente `project-activity-scout` raccoglie ciò che è successo di recente negli strumenti del progetto.
 
-Lo richiamano diverse skill del plugin:
+## Che cosa fa
 
-- [`status-report`](/pm-skills/it/skills/status-report/), per ottenere i fatti del periodo (come i work item chiusi e i rilasci) quando prepari un report di avanzamento;
-- [`sprint-review`](/pm-skills/it/skills/sprint-review/), per raccogliere i riscontri sul lavoro dello Sprint;
-- [`team-register`](/pm-skills/it/skills/team-register/), per verificare se il registro del team rispecchia l’attività recente negli strumenti `code` e `issues`;
-- [`assignment-advisor`](/pm-skills/it/skills/assignment-advisor/), per avere i dati recenti quando cerchi a chi assegnare un work item oppure la revisione di una pull request o di un documento.
+Legge gli strumenti dichiarati in `TOOLS.md` per il periodo richiesto e scrive un riepilogo, riferito all’intero progetto o ai membri del team indicati.
 
-Nel riepilogo per persona trovi le pull request che ciascun membro ha creato o revisionato, i conteggi dei work item, la data dell’ultima attività e gli account non associati a nessuno nel registro del team. Quello di progetto include invece work item, codice, rilasci, incidenti ed esito della CI sul ramo principale, in base alle fonti disponibili.
+## Chi lo chiama
 
-L’agente usa `haiku` perché il suo compito è raccogliere e sintetizzare fatti in un formato prestabilito. Lavora in sola lettura, senza scrivere file, pubblicare commenti, inviare revisioni o assegnare work item. Se una fonte è inaccessibile, lo segnala e indica come non disponibili i conteggi che ne dipendono. Spetta poi alla skill che lo ha chiamato interpretare i dati e formulare eventuali proposte.
+Lo richiamano cinque skill.
+
+| Skill | A che cosa le serve l’attività |
+| --- | --- |
+| [`status-report`](/pm-skills/it/skills/status-report/) | I fatti del periodo del report, come i work item chiusi e i rilasci |
+| [`sprint-review`](/pm-skills/it/skills/sprint-review/) | I riscontri sul lavoro dello Sprint |
+| [`team-register`](/pm-skills/it/skills/team-register/) | Verificare se il registro del team rispecchia l’attività recente negli strumenti per il codice e per le issue |
+| [`assignment-advisor`](/pm-skills/it/skills/assignment-advisor/) | Suggerire chi può prendere un’attività oppure revisionare una pull request o un documento |
+| [`risk-register`](/pm-skills/it/skills/risk-register/) | Cercare nuovi rischi, quando c’è molto da leggere |
+
+## Che cosa riceve e restituisce
+
+Riceve il percorso di `PROJECT.md`, il tipo di riepilogo, il periodo (42 giorni per impostazione predefinita) e, per il riepilogo per persona, i membri da includere. Restituisce un riepilogo in Markdown:
+
+- per persona, le pull request create o revisionate, i conteggi dei work item, l’ultima attività e gli account che il registro del team non associa a nessun membro;
+- per progetto, work item, codice, rilasci, incidenti ed esito della CI sul ramo principale, quando le fonti corrispondenti sono disponibili.
+
+Entrambi indicano quali fonti l’agente è riuscito a leggere.
+
+## Limiti e modello
+
+L’agente opera in sola lettura: non scrive file, non pubblica commenti, non invia revisioni e non fa assegnazioni. Se non riesce ad accedere a una fonte, il riepilogo lo segnala e indica come non disponibili i conteggi che ne dipendono. Spetta alla skill che lo ha chiamato interpretare i fatti e decidere che cosa proporre.
+
+Usa `haiku`, un modello Claude piccolo e veloce, perché raccoglie e sintetizza fatti grezzi in un formato prestabilito.
 
 Leggi la definizione dell’agente in [agents/project-activity-scout.md](https://github.com/MrBogomips/pm-skills/blob/main/agents/project-activity-scout.md).

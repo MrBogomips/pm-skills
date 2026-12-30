@@ -1,6 +1,6 @@
 ---
 source: "skills/raci-matrix/README.md"
-sourceHash: "a2b8a1899bebcdb1"
+sourceHash: "d654618f97732349"
 title: "Guida alla skill raci-matrix"
 description: "Gestisce RACI.md, la matrice RACI per ruoli con un unico responsabile per deliverable, costruita da WBS o project charter e verificata sui registri."
 ---
@@ -9,7 +9,7 @@ La skill gestisce la matrice RACI del progetto: per ogni deliverable o attività
 
 ## Perché
 
-Una matrice delle responsabilità fallisce in due modi: da un lato, due persone pensano di essere responsabili dello stesso deliverable, oppure non lo pensa nessuno; dall'altro, diventa obsoleta non appena qualcuno se ne va. Questa skill mantiene un unico ruolo responsabile per riga, garantito da un validatore eseguito dopo ogni modifica, e usa i ruoli al posto dei nomi. Segnala inoltre quando un ruolo non compare più nel registro del team o in quello degli stakeholder, oppure quando un work package non è più presente nell'ultima WBS.
+Una matrice delle responsabilità fallisce in due modi: da un lato, due persone pensano di essere responsabili dello stesso deliverable, oppure non lo pensa nessuno; dall'altro, diventa obsoleta non appena qualcuno se ne va. Questa skill mantiene un unico ruolo responsabile per riga, garantito da un validatore eseguito dopo ogni modifica fatta da Claude, e usa i ruoli al posto dei nomi. Segnala inoltre quando un ruolo non compare più nel registro del team o in quello degli stakeholder, oppure quando un work package non è più presente nell'ultima WBS.
 
 ## Casi d'uso
 
@@ -36,9 +36,9 @@ Chiedi con parole tue ("RACI", "matrice delle responsabilità", "chi è il respo
 ## Input e output
 
 - Legge `PROJECT.md`, `TAILORING.md`, `TEAMS.md` (solo i ruoli), `STAKEHOLDERS.md`, `DECISIONS.md`, l'ultima WBS e il project charter.
-- Scrive `RACI.md` nel formato di [`shared/registers/raci.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/raci.md), verificato da `shared/scripts/raci_register.py`; gli hook del plugin eseguono la validazione dopo ogni modifica.
+- Scrive `RACI.md` nel formato di [`shared/registers/raci.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/raci.md), verificato da `shared/scripts/raci_register.py`; gli hook del plugin eseguono la validazione dopo ogni modifica fatta da Claude.
 - Durante la configurazione iniziale aggiunge la riga `- RACI matrix:` a `PROJECT.md`.
-- Riceve in handoff le modifiche da altre skill (ad esempio dai verbali di riunione), le verifica rispetto alle proprie regole e riporta gli ID assegnati.
+- Riceve in handoff le modifiche da altre skill (ad esempio da `/pm-skills:wbs-builder`), le verifica rispetto alle proprie regole e riporta gli ID assegnati.
 
 ## Requisiti
 

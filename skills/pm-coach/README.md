@@ -31,7 +31,7 @@ outcome with `/pm-skills:decision-log` and update `/pm-skills:risk-register`.
 
 **Context:** You need to know whether to raise a dependency risk at tomorrow's steering committee.
 
-**Action:** "Just tell me: do I escalate it?"
+**Action:** Run `/pm-skills:pm-coach` and say "just tell me: do I escalate it?".
 
 **Result:** A direct recommendation in a few lines with its main assumption.
 
@@ -39,7 +39,7 @@ outcome with `/pm-skills:decision-log` and update `/pm-skills:risk-register`.
 
 **Context:** A Scrum team keeps missing its Sprint Goal and you want to understand why before acting.
 
-**Action:** "Let me think it through."
+**Action:** Run `/pm-skills:pm-coach` and say "let me think it through".
 
 **Result:** One or two questions at a time, building on your answers, with no recommendation until you ask for one;
 the coach names who holds each Scrum accountability rather than assigning one to you.

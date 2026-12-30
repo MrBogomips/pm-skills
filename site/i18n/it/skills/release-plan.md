@@ -1,6 +1,6 @@
 ---
 source: "skills/release-plan/README.md"
-sourceHash: "053f5de33938ff84"
+sourceHash: "43f173273ea2c4a4"
 title: "Guida alla skill release-plan"
 description: "Crea il piano di rilascio con obiettivo, date al 50/85/95% e ambito diviso in probabile, a rischio e improbabile secondo la previsione del throughput."
 ---
@@ -46,5 +46,6 @@ Un registro di progetto (`/pm-skills:project-setup`), un registro degli strument
 ## Limitazioni
 
 - La previsione conta i work item e presuppone che l'ambito non cresca; rivedi il piano quando aumenta.
+- Senza una data vincolante, o se a quella data manca meno di una settimana intera, il piano riporta le date previste ma non suddivide l'ambito, e spiega perché.
 - Non taglia mai l'ambito né sposta la data da sola: mostra le opzioni e lascia a te la decisione.
 - Non modifica le fix version né l'ordine del backlog.

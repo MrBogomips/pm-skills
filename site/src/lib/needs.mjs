@@ -19,9 +19,12 @@ function section(markdown, name) {
 
 const quoted = (text) => [...text.matchAll(/"([^"]+)"/g)].map((m) => m[1].replace(/\s+/g, " ").trim());
 
+/** The command an action begins with: "Run `/pm-skills:name` and say ...". A command named later belongs to another skill. */
+const commandOf = (action) => /^\s*\S+ `(\/pm-skills:[^`]+)`/.exec(action)?.[1] ?? "";
+
 /**
- * The use cases of a skill, `[{ title, ask }]`, and the other `phrases` that start it. `ask` is what the user says, or the
- * command when the use case names no words. A README without use cases fails, naming it.
+ * The use cases of a skill, `[{ title, command, ask }]`, and the other `phrases` that start it. `command` is the command to run,
+ * for the skills that start only so, and `ask` what the user says; either may be empty. A README without use cases fails, naming it.
  */
 export function needsOf(markdown, lang, where) {
   const part = PARTS[lang];
@@ -29,16 +32,16 @@ export function needsOf(markdown, lang, where) {
   const cases = (text ?? "").split(/^### /m).slice(1).map((block) => {
     const [title, ...rest] = block.split("\n");
     const action = new RegExp(`\\*\\*${part.action}:\\*\\*([\\s\\S]*?)(?:\\n\\n|$)`).exec(rest.join("\n"))?.[1] ?? "";
-    return { title: title.trim(), ask: quoted(action)[0] ?? /`([^`]+)`/.exec(action)?.[1] ?? "" };
+    return { title: title.trim(), command: commandOf(action), ask: quoted(action)[0] ?? "" };
   });
   if (cases.length === 0) throw new Error(`${where}: no use case under '## ${part.cases}'`);
   return { cases, phrases: quoted(section(markdown, part.usage) ?? "") };
 }
 
-/** What each skill does, from a components table: skill → the last cell of its row, without marks. */
+/** What each skill does, from a components table: skill → the last cell of its row, with its code marks. */
 export function purposesOf(markdown) {
   const rows = [...markdown.matchAll(/^\|\s*\[`([a-z0-9-]+)`\]\([^)]*\)\s*\|[^|]*\|([^|]+)\|\s*$/gm)];
-  return new Map(rows.map(([, name, does]) => [name, does.trim().replace(/`/g, "")]));
+  return new Map(rows.map(([, name, does]) => [name, does.trim()]));
 }
 
 /* ---------- finding a skill ---------- */

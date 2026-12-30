@@ -10,10 +10,10 @@ each role.
 
 ## Why
 
-A responsibility matrix goes wrong in two ways: two people think they own the same deliverable, or nobody does, and
-it goes stale as soon as someone leaves. This skill keeps one accountable role per row, enforced by a validator that
-runs after every edit, and uses roles instead of names. It also tells you when a role no longer exists in the team or stakeholder register, or a work package
-no longer exists in the latest WBS.
+A responsibility matrix goes wrong in two ways: two people think they own the same deliverable, or nobody does, and it
+goes stale as soon as someone leaves. This skill keeps one accountable role per row, enforced by a validator that runs
+after every edit Claude makes, and uses roles instead of names. It also tells you when a role no longer exists in the
+team or stakeholder register, or a work package no longer exists in the latest WBS.
 
 ## Use cases
 
@@ -44,9 +44,10 @@ Ask in your own words ("RACI", "responsibility matrix", "who is accountable for"
 - Reads `PROJECT.md`, `TAILORING.md`, `TEAMS.md` (roles only), `STAKEHOLDERS.md`, `DECISIONS.md`, the latest
   WBS and project charter.
 - Writes `RACI.md` in the format of [`shared/registers/raci.md`](../../shared/registers/raci.md), validated by
-  `shared/scripts/raci_register.py`; the plugin's hooks validate it after every edit.
+  `shared/scripts/raci_register.py`; the plugin's hooks validate it after every edit Claude makes.
 - At set-up, adds the `- RACI matrix:` line to `PROJECT.md`.
-- Takes changes handed off by other skills (for example from meeting minutes), checks them against its own rules, and reports the IDs it assigned.
+- Takes changes handed off by other skills (for example from `/pm-skills:wbs-builder`), checks them against its own
+  rules, and reports the IDs it assigned.
 
 ## Requirements
 

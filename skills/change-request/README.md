@@ -13,8 +13,8 @@ decision and who took it, and marks the change implemented.
 A change agreed in a corridor turns up later as a missed date or an invoice nobody expected. This skill puts every
 change through the same path: what is asked and why, what it does to scope, schedule, cost and risk with the facts
 behind each impact, a critical review of that analysis, a decision by the approvers your project names, and a link
-to the decision log. It never invents an approver, an estimate or a rate, and the validator keeps the history
-intact.
+to the decision log. It never invents an approver, an estimate or a rate, and never rewrites a request already
+decided; the validator checks the format of the log.
 
 ## Use cases
 

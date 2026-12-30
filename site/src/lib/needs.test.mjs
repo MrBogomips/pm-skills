@@ -27,6 +27,14 @@ notifications?", then wait.
 
 **Action:** Run \`/pm-skills:project-setup\`.
 
+### Review
+
+**Action:** Run \`/pm-skills:project-setup\` and say "review it".
+
+### Collect
+
+**Action:** Accept what \`/pm-skills:meeting-minutes\` proposes, and ask "add these".
+
 ## Usage
 
 Ask in your own words ("decision log", "why did we").
@@ -38,8 +46,10 @@ Ask in your own words ("decision log", "why did we").
 test("needsOf reads the use cases, the words that ask for them and the phrases of the usage", () => {
   assert.deepEqual(needsOf(README, "en", "x"), {
     cases: [
-      { title: "Find out why", ask: "what did we decide about notifications?" },
-      { title: "Set up", ask: "/pm-skills:project-setup" },
+      { title: "Find out why", command: "", ask: "what did we decide about notifications?" },
+      { title: "Set up", command: "/pm-skills:project-setup", ask: "" },
+      { title: "Review", command: "/pm-skills:project-setup", ask: "review it" },
+      { title: "Collect", command: "", ask: "add these" },
     ],
     phrases: ["decision log", "why did we"],
   });
@@ -50,11 +60,11 @@ test("needsOf fails without use cases, naming the file", () => {
 });
 
 test("purposesOf reads the last cell of each skill's row", () => {
-  assert.deepEqual([...purposesOf("| [`a-b`](skills/a-b/README.md) | Risk | Keeps `X.md`. |\n")], [["a-b", "Keeps X.md."]]);
+  assert.deepEqual([...purposesOf("| [`a-b`](skills/a-b/README.md) | Risk | Keeps `X.md`. |\n")], [["a-b", "Keeps `X.md`."]]);
 });
 
 const entriesIn = (lang) =>
-  skillsIn(lang).map(({ name, does, cases, phrases }) => ({ name, does, said: [name, ...cases.flatMap(({ title, ask }) => [title, ask]), ...phrases].join(" ") }));
+  skillsIn(lang).map(({ name, does, cases, phrases }) => ({ name, does, said: [name, ...cases.flatMap(({ title, command, ask }) => [title, command, ask]), ...phrases].join(" ") }));
 
 test("every skill has, in both languages, a purpose and a need with its words", () => {
   for (const lang of ["en", "it"]) {
@@ -62,7 +72,18 @@ test("every skill has, in both languages, a purpose and a need with its words", 
     assert.ok(skills.length > 0);
     for (const { name, does, cases } of skills) {
       assert.ok(does, `${lang} ${name}: no purpose`);
-      assert.ok(cases.some(({ ask }) => ask), `${lang} ${name}: no words to ask with`);
+      assert.ok(cases.some(({ command, ask }) => command || ask), `${lang} ${name}: no words to ask with`);
+    }
+  }
+});
+
+test("the skills that only their command starts show it in every need", () => {
+  const body = (name) => readFileSync(new URL(`../../../skills/${name}/SKILL.md`, import.meta.url), "utf8");
+  for (const lang of ["en", "it"]) {
+    const alone = skillsIn(lang).filter(({ name }) => /^disable-model-invocation: true$/m.test(body(name)));
+    assert.equal(alone.length, 3, "the home says how many they are: needs.text in text.en.ts and text.it.ts");
+    for (const { name, cases } of alone) {
+      for (const { title, command } of cases) assert.equal(command, `/pm-skills:${name}`, `${lang} ${name}: "${title}"`);
     }
   }
 });

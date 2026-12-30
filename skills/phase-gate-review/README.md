@@ -25,7 +25,8 @@ missing.
 **Action:** Ask "prepare the gate review for G-002".
 
 **Result:** A draft with each criterion `met`, `partly met`, `not met` or `no evidence` and its source, open risks
-that bear on the decision, a recommendation, and the critical reviewer's findings; challenged in depth because the steering committee decides.
+that bear on the decision, a recommendation, and the critical reviewer's findings. Because the steering committee
+decides, the review uses a stronger model: the skill says so beforehand, and you can decline.
 
 ### Record the decision
 
@@ -50,7 +51,8 @@ whether you are defining gates, reviewing one or recording a decision; the skill
   `shared/scripts/gates_register.py`, and gate reviews in the format of
   [`shared/documents/phase-gate-review.md`](../../shared/documents/phase-gate-review.md).
 - Review documents go in the folder of the project's Working documents section, as drafts until issued.
-- Takes changes handed off by other skills (for example from meeting minutes), checks them against its own rules, and reports the IDs it assigned.
+- Takes changes handed off by other skills (for example from `/pm-skills:project-charter`), checks them against its
+  own rules, and reports the gate and outcome IDs it assigned.
 
 ## Requirements
 

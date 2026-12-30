@@ -1,15 +1,15 @@
 ---
 source: "skills/sprint-planning/README.md"
-sourceHash: "a20055851613f5c2"
+sourceHash: "7c489a7ac534acb1"
 title: "Guida alla skill sprint-planning"
 description: "Pianifica lo Sprint con Sprint Goal legato al Product Goal e work item verificati su capacità calcolata, throughput recente e stato di preparazione."
 ---
 
-Il piano comprende lo Sprint Goal, i work item selezionati per raggiungerlo, la capacità del team per lo Sprint e i punti aperti (sovraccarico, work item non pronti, rischi per l'obiettivo). La capacità arriva dal registro della capacità, il throughput o la velocity dallo strumento di gestione dei work item, mentre la Definition of Done (DoD) serve a verificare se i work item sono pronti.
+Il piano comprende lo Sprint Goal, i work item selezionati per raggiungerlo, la capacità del team per lo Sprint e i punti aperti (sovraccarico, work item non pronti, rischi per l'obiettivo). La capacità arriva dal registro della capacità, il throughput o la velocity dallo strumento per le issue, mentre la Definition of Done (DoD) serve a verificare se i work item sono pronti.
 
 ## Perché
 
-Chi pianifica uno Sprint a intuito finisce per sovraccaricare il team proprio quando c'è una festività e a metà percorso scopre che un work item su due non era mai stato pronto. Questa skill calcola i giorni disponibili a partire dalle allocazioni e dal calendario di progetto, riproporziona la previsione sugli Sprint recenti, collega gli obiettivi candidati al Product Goal e segnala ciò che non rientra nella capacità prima che il team si impegni. Scrive lo Sprint nello strumento di gestione dei work item solo dopo la tua conferma, elemento per elemento.
+Chi pianifica uno Sprint a intuito finisce per sovraccaricare il team proprio quando c'è una festività e a metà percorso scopre che un work item su due non era mai stato pronto. Questa skill calcola i giorni disponibili a partire dalle allocazioni e dal calendario di progetto, ricava la previsione dagli Sprint recenti, collega gli obiettivi candidati al Product Goal e segnala ciò che non rientra nella capacità prima che il team si impegni. Scrive lo Sprint nello strumento per le issue solo dopo che hai confermato un elenco dettagliato.
 
 ## Casi d'uso
 
@@ -39,13 +39,13 @@ Chi pianifica uno Sprint a intuito finisce per sovraccaricare il team proprio qu
 
 ## Utilizzo
 
-Chiedilo con parole tue ("pianifica il prossimo sprint", "obiettivo dello sprint") oppure esegui `/pm-skills:sprint-planning`. Se conosci già lo Sprint, indicalo; altrimenti la skill lo individua nello strumento di gestione dei work item o ne propone uno.
+Chiedilo con parole tue ("pianifica il prossimo sprint", "obiettivo dello sprint") oppure esegui `/pm-skills:sprint-planning`. Se conosci già lo Sprint, indicalo; altrimenti la skill lo individua nello strumento per le issue o ne propone uno.
 
 ## Input e output
 
-- Legge `PROJECT.md` (framework, durata dello Sprint, Definition of Done, convenzioni di denominazione, lingua, registri), `TAILORING.md`, `CAPACITY.md`, `TEAMS.md`, `RISKS.md`, l'ultima roadmap, i documenti degli Sprint precedenti e lo strumento di gestione dei work item tramite `TOOLS.md`.
+- Legge `PROJECT.md` (framework, durata dello Sprint, Definition of Done, convenzioni di denominazione, lingua, registri), `TAILORING.md`, `CAPACITY.md`, `TEAMS.md`, `RISKS.md`, l'ultima roadmap, i documenti degli Sprint precedenti e lo strumento per le issue tramite `TOOLS.md`.
 - Scrive un piano nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/sprint-planning.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/sprint-planning.md).
-- Su richiesta, crea lo Sprint e aggiunge i relativi work item tramite uno strumento di gestione dei work item dichiarato con Mode `write`, dopo che hai confermato l'elenco dettagliato.
+- Su richiesta, crea lo Sprint e aggiunge i relativi work item tramite uno strumento per le issue dichiarato con Mode `write`, dopo che hai confermato l'elenco dettagliato.
 
 ## Requisiti
 
@@ -53,6 +53,6 @@ Servono un registro di progetto (`/pm-skills:project-setup`) con `Sprint length`
 
 ## Limitazioni
 
-- La previsione è una media semplice degli Sprint recenti riproporzionata in base alla capacità e calcolata da uno script; le previsioni probabilistiche sono compito di `delivery-forecast`.
-- La skill verifica se i work item sono pronti confrontando ciò che mostra lo strumento di gestione dei work item con la Definition of Done; se manca il file della DoD, la portata del controllo si riduce.
+- La previsione è una media semplice degli Sprint recenti, calcolata da uno script. Viene riproporzionata in base alla capacità solo quando il registro della capacità copre tutti quegli Sprint; altrimenti resta una media semplice, e la skill lo dice. Le previsioni probabilistiche sono compito di `delivery-forecast`.
+- La skill verifica se i work item sono pronti confrontando ciò che mostra lo strumento per le issue con la Definition of Done; se manca il file della DoD, la portata del controllo si riduce.
 - Non modifica mai il backlog, l'ordine o le stime.

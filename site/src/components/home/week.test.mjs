@@ -60,7 +60,7 @@ function inProject(files, check) {
 
 const STATES = [
   [new Set(SAID), "yes"], [new Set(SAID), "open"], [new Set(SAID), "no"], [new Set(), "open"],
-  [new Set(["decision", "change", "action"]), "open"], [new Set(["risk"]), "open"],
+  [new Set(["decision", "change", "action"]), "open"], [new Set(["risk"]), "open"], [new Set(["risk", "change"]), "yes"],
 ];
 
 for (const lang of ["en", "it"]) {
@@ -85,6 +85,15 @@ for (const lang of ["en", "it"]) {
     }
   });
 }
+
+test("the approval of the request supersedes Monday's date, when that is on record", () => {
+  const both = registers("en", new Set(SAID), "yes");
+  assert.match(both["DECISIONS.md"], /## D-004 [\s\S]*- Status: superseded[\s\S]*- Superseded by: D-005[\s\S]*## D-005 [\s\S]*- Supersedes: D-004/);
+  assert.match(both["CHANGES.md"], /- Decision: D-005/);
+  const alone = registers("en", new Set(["change"]), "yes");
+  assert.doesNotMatch(alone["DECISIONS.md"], /Supersedes: D-004|D-005/);
+  assert.match(alone["CHANGES.md"], /- Decision: D-004/);
+});
 
 test("the forecast of Wednesday is what the forecast script computes", () => {
   assert.deepEqual(JSON.parse(readFileSync(FIGURES, "utf8")), forecast());

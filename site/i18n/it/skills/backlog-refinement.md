@@ -5,11 +5,11 @@ title: "Guida alla skill backlog-refinement"
 description: "Verifica che gli elementi in cima al backlog siano pronti, propone come suddividerli, suggerisce un ordine motivato e segnala quelli obsoleti o duplicati."
 ---
 
-Esamina la parte alta del Product Backlog nell'issue tracker del progetto. Controlla se ogni elemento è pronto per essere pianificato, indica come suddividere quelli troppo grandi, propone un ordine motivando ogni posizione e individua gli elementi fermi da troppo tempo o presenti due volte.
+Esamina la parte alta del Product Backlog nello strumento per le issue del progetto. Controlla se ogni elemento è pronto per essere pianificato, indica come suddividere quelli troppo grandi, propone un ordine motivando ogni posizione e individua gli elementi fermi da troppo tempo o presenti due volte.
 
 ## Perché
 
-Il refinement tende a perdere efficacia nel tempo: gli elementi arrivano allo Sprint Planning senza criteri di accettazione, le epiche restano in cima per mesi e la stessa richiesta viene inserita due volte. Questa skill legge il backlog, la Definition of Ready del progetto (se presente), la roadmap e i registri per fornire al Product Owner un elenco breve e motivato di ciò che va sistemato prima della pianificazione. Si limita a proporre: la decisione sull'ordine resta al Product Owner e non modifica nulla nell'issue tracker senza la tua conferma.
+Il refinement tende a perdere efficacia nel tempo: gli elementi arrivano allo Sprint Planning senza criteri di accettazione, le epiche restano in cima per mesi e la stessa richiesta viene inserita due volte. Questa skill legge il backlog, la Definition of Ready del progetto (se presente), la roadmap e i registri per fornire al Product Owner un elenco breve e motivato di ciò che va sistemato prima della pianificazione. Si limita a proporre: la decisione sull'ordine resta al Product Owner e non modifica nulla nello strumento per le issue senza la tua conferma.
 
 ## Casi d'uso
 
@@ -27,7 +27,7 @@ Il refinement tende a perdere efficacia nel tempo: gli elementi arrivano allo Sp
 
 **Azione:** Chiedi "suddividi ACME-412".
 
-**Risultato:** Le parti proposte, ciascuna con risultato atteso e criteri di accettazione, insieme all'approccio di suddivisione scelto e alla motivazione. Una volta confermato l'elenco dettagliato, la skill le crea nell'issue tracker, se questo consente la scrittura.
+**Risultato:** Le parti proposte, ciascuna con risultato atteso e criteri di accettazione, insieme all'approccio di suddivisione scelto e alla motivazione. Una volta confermato l'elenco dettagliato, la skill le crea nello strumento per le issue, se questo consente la scrittura.
 
 ### Ripulire gli elementi obsoleti e duplicati
 
@@ -45,11 +45,11 @@ Chiedi con parole tue ("fai il refinement del backlog", "proponi un ordine per i
 
 - Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `backlog-refinement` di `TAILORING.md` (ad esempio la Definition of Ready), il registro delle decisioni, il registro dei rischi, il registro delle modifiche e la roadmap di prodotto, oltre al backlog tramite la funzionalità per le issue in `TOOLS.md`.
 - Restituisce la tabella dello stato di preparazione, le suddivisioni, l'ordine proposto, gli elementi obsoleti o duplicati e le fonti consultate.
-- Scrive nell'issue tracker solo tramite uno strumento dichiarato con Mode `write`, dopo che hai confermato ogni singola modifica o un elenco dettagliato.
+- Scrive nello strumento per le issue solo tramite uno strumento dichiarato con Mode `write`, dopo che hai confermato ogni singola modifica o un elenco dettagliato.
 
 ## Requisiti
 
-Un registro di progetto (`/pm-skills:project-setup`) e un issue tracker in `TOOLS.md`. Senza questo strumento, la skill lavora sugli elementi che incolli direttamente.
+Un registro di progetto (`/pm-skills:project-setup`) e uno strumento per le issue in `TOOLS.md`. Senza questo strumento, la skill lavora sugli elementi che incolli direttamente.
 
 ## Limitazioni
 

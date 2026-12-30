@@ -27,7 +27,7 @@ Una carta del team ha valore solo se è il team a scriverla. La skill si occupa 
 
 **Azione:** Chiedi "registra la carta del team".
 
-**Risultato:** Una carta del team con gli accordi riformulati per descrivere ciò che il team fa concretamente, i valori accompagnati dal loro significato pratico, nomi e voti rimossi, l'elenco delle questioni ancora aperte e una data di revisione.
+**Risultato:** Una carta del team con gli accordi riformulati per descrivere ciò che il team fa concretamente, i valori accompagnati dal loro significato pratico, nomi e voti rimossi e una data di revisione; le questioni ancora aperte non entrano nella carta: ti vengono elencate a parte.
 
 ## Utilizzo
 

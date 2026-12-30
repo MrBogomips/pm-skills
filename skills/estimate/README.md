@@ -4,9 +4,9 @@ summary: For project managers - three-point (PERT) and analogous estimates of ef
 
 # estimate
 
-Turns the team's ranges and the project's past work into effort and cost estimates: PERT means and confidence
-levels, analogies with comparable past items, and cost from the rates per role in the budget register. The estimate
-is shown with its assumptions, and written into the issues tool or a change request only if you ask.
+Turns the team's ranges and the project's past work into effort and cost estimates: PERT means and confidence levels,
+analogies with past items, and cost from the rates per role in the budget register. The estimate is shown with its
+assumptions; writing it into the issues tool, or handing its figures to a change request, takes your request.
 
 ## Why
 
@@ -53,8 +53,11 @@ Ask in your own words ("how much effort is this", "how much will it cost") or ru
 - Reads `PROJECT.md` (declared in `AGENTS.md` or `CLAUDE.md`), the `estimate` section of `TAILORING.md`, the
   budget register (rates per role), the team register (roles), and the issues and costs tools listed in `TOOLS.md`.
 - Writes nothing in the project. Temporary inputs for the script stay in the session's scratch space.
+- Dispatches `pm-critical-reviewer` on an estimate for the client, for a change request or for a fixed-price contract,
+  or above a threshold set in `TAILORING.md`. For a quote to the client or a steering committee the review uses a
+  stronger model: the skill says so beforehand, and you can decline.
 - Writes estimates to the issues tool only through a tool declared with Mode `write`, after you confirm the itemized
-  list.
+  list. For a change request it suggests `/pm-skills:change-request` and gives it the figures.
 
 ## Requirements
 
