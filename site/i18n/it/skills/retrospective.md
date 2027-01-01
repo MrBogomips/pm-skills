@@ -1,6 +1,6 @@
 ---
-source: "skills/retrospective/README.md"
-sourceHash: "202b65ca1c1df96a"
+source: "plugins/pm-skills/skills/retrospective/README.md"
+sourceHash: "e7c72c94e5c6a3cd"
 title: "Guida alla skill retrospective"
 description: "Prepara retrospettive con fatti del periodo e stato delle azioni precedenti; annota azioni con owner e scadenza e cosa mantenere, cambiare e provare."
 ---
@@ -36,7 +36,7 @@ Chiedi con parole tue ("retro", "prepara la retrospettiva", "azioni della retro"
 ## Input e output
 
 - Legge `PROJECT.md` (framework, durata dello Sprint, Definition of Workflow, nomenclatura, lingua, registri), `TAILORING.md`, `TEAMS.md`, la retrospettiva precedente, il piano dello Sprint, l'ultimo snapshot del flusso e gli strumenti del progetto tramite `TOOLS.md`.
-- Scrive la retrospettiva nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/retrospective.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/retrospective.md).
+- Scrive la retrospettiva nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/retrospective.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/retrospective.md).
 - Su richiesta, crea le azioni come work item tramite uno strumento per le issue dichiarato con Mode `write`, dopo che hai confermato l'elenco dettagliato.
 
 ## Requisiti

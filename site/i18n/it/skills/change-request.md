@@ -1,6 +1,6 @@
 ---
-source: "skills/change-request/README.md"
-sourceHash: "94186e2d0cbe2fc5"
+source: "plugins/pm-skills/skills/change-request/README.md"
+sourceHash: "0839ba8b00d5849d"
 title: "Guida alla skill change-request"
 description: "Gestisce CHANGES.md, registro delle modifiche: documenta impatto su ambito, cronoprogramma, costi e rischi, revisione critica e chi decide e quando."
 ---
@@ -44,7 +44,7 @@ Chiedi con parole tue ("richiesta di modifica", "valuta l'impatto di questa modi
 ## Input e output
 
 - Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `change-request` di `TAILORING.md`, il registro dei rischi, il registro delle decisioni, i registri del team, della capacità, del cronoprogramma e del budget, oltre agli strumenti del progetto elencati in `TOOLS.md` per funzionalità (issue, cronoprogramma, costi, rilasci).
-- Scrive `CHANGES.md` nel formato di [`shared/registers/changes.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/changes.md) e, una sola volta e con il tuo consenso, la riga `Change log` in `PROJECT.md`.
+- Scrive `CHANGES.md` nel formato di [`shared/registers/changes.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/changes.md) e, una sola volta e con il tuo consenso, la riga `Change log` in `PROJECT.md`.
 - Con il tuo consenso, passa in handoff una decisione a `/pm-skills:decision-log` e i nuovi rischi a `/pm-skills:risk-register`, che li scrivono; accetta inoltre richieste di modifica ricevute in handoff da altre skill, ad esempio dai verbali di riunione.
 - Chi ne ha l'autorità può respingere subito una richiesta, senza valutarla; il registro la riporta con `Recommendation: not assessed`.
 - Avvia l'agente `pm-critical-reviewer` su ogni analisi d'impatto.

@@ -1,6 +1,6 @@
 ---
-source: "skills/delivery-forecast/README.md"
-sourceHash: "5b115a2820bf0eab"
+source: "plugins/pm-skills/skills/delivery-forecast/README.md"
+sourceHash: "2bc4a0d386e99923"
 title: "Guida alla skill delivery-forecast"
 description: "Prevede quando il team completerà un certo numero di work item, o quanti ne chiuderà entro una data, con una simulazione Monte Carlo del throughput settimanale."
 ---
@@ -36,7 +36,7 @@ Chiedi con parole tue ("quando sarà pronto", "previsione", "quanti work item en
 ## Input e output
 
 - Legge `PROJECT.md` (Definition of Workflow, lingua, registri), `TAILORING.md`, `CAPACITY.md`, il file della Definition of Workflow e lo strumento per le issue tramite `TOOLS.md`, usando l'agente `flow-data-scout` per lo storico.
-- Scrive uno snapshot, dopo conferma, nella cartella dei dati di flusso indicata nella sezione Working documents del progetto (di default `flow/`), nel formato di [`shared/registers/flow-snapshot.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/flow-snapshot.md).
+- Scrive uno snapshot, dopo conferma, nella cartella dei dati di flusso indicata nella sezione Working documents del progetto (di default `flow/`), nel formato di [`shared/registers/flow-snapshot.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/flow-snapshot.md).
 - Risponde nella conversazione; non genera documenti e non modifica nulla negli strumenti.
 
 ## Requisiti

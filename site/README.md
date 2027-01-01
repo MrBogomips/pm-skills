@@ -54,7 +54,8 @@ and no source carries AI attribution.
 ## Generated pages
 
 The site keeps no second copy of what the repository already says. Before every build, `scripts/prepare.mjs`
-writes, from the repository's own files, pages that git ignores:
+writes, from the repository's own files, pages that git ignores. Here `README.md`, `skills/`, `agents/` and `shared/` are
+those of the plugin's folder, `plugins/pm-skills/`:
 
 | Page | Written from |
 | --- | --- |
@@ -107,8 +108,8 @@ it comes from:
 
 ```yaml
 ---
-source: "skills/risk-register/README.md"   # the file the English page is written from
-sourceHash: "3f1c0a9b2e7d4c61"              # the English description and body it was translated from
+source: "plugins/pm-skills/skills/risk-register/README.md"   # the file the English page is written from
+sourceHash: "3f1c0a9b2e7d4c61"                                 # the English description and body it was translated from
 title: "Guida alla skill risk-register"
 description: "Gestisce RISKS.md, il registro di minacce e opportunità con valutazione, risposta e owner."
 ---

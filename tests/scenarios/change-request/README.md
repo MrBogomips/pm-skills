@@ -1,6 +1,6 @@
 # Scenarios: change-request
 
-Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, `claude -p --plugin-dir <repo> --
+Manual checks of the skill, run with `claude --plugin-dir <repo>/plugins/pm-skills` (or headless, `claude -p --plugin-dir <repo>/plugins/pm-skills --
 "<prompt>"`) in a throwaway git repository. The project (Acme Corp, Acme Portal) and the team (ada-l, bo-k, cy-t)
 are invented; never commit real names.
 

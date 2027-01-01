@@ -10,7 +10,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from _support import FIXTURES, REPO, SCRIPTS, fixture_text
+from _support import FIXTURES, PLUGIN, SCRIPTS, fixture_text
 
 import budget_register as br
 import estimate as es
@@ -42,7 +42,7 @@ def summary_of(module, name: str, text: str | None) -> str:
 
 
 def doc_example(format_file: str) -> str:
-    text = (REPO / "shared" / "registers" / format_file).read_text(encoding="utf-8")
+    text = (PLUGIN / "shared" / "registers" / format_file).read_text(encoding="utf-8")
     return re.search(r"```markdown\n(.*?)```", text, re.S).group(1)
 
 

@@ -1,6 +1,6 @@
 ---
-source: "skills/team-charter/README.md"
-sourceHash: "6175dbede3580a1f"
+source: "plugins/pm-skills/skills/team-charter/README.md"
+sourceHash: "e30381a0616d4b6a"
 title: "Guida alla skill team-charter"
 description: "Prepara un workshop per la carta del team con una bozza e le questioni aperte, poi registra gli accordi del team senza mai riferirsi a singole persone."
 ---
@@ -36,7 +36,7 @@ Fai la richiesta con parole tue ("carta del team", "accordi di lavoro del team",
 ## Input e output
 
 - Legge `PROJECT.md`, `TAILORING.md`, `TEAMS.md` (solo i ruoli), il project charter, la versione precedente della carta del team, le retrospettive recenti e lo strumento per le riunioni da `TOOLS.md`.
-- Scrive una carta del team nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/team-charter.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/team-charter.md).
+- Scrive una carta del team nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/team-charter.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/team-charter.md).
 
 ## Requisiti
 

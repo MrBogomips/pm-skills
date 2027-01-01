@@ -1,6 +1,6 @@
 ---
-source: "skills/flow-metrics/README.md"
-sourceHash: "3af8c8c23efc6f78"
+source: "plugins/pm-skills/skills/flow-metrics/README.md"
+sourceHash: "b4a22caba733a2c8"
 title: "Guida alla skill flow-metrics"
 description: "Calcola cycle time, throughput, WIP ed età dei work item del team rispetto all'SLE da snapshot salvati delle transizioni e li confronta nel tempo."
 ---
@@ -44,7 +44,7 @@ Chiedi con parole tue ("metriche di flusso", "cycle time", "throughput", "work i
 ## Input e output
 
 - Legge `PROJECT.md` (Definition of Workflow, lingua, registri), `TAILORING.md`, il file della Definition of Workflow e, tramite l'agente `flow-data-scout`, lo strumento per le issue dichiarato in `TOOLS.md`; per le metriche DORA, gli strumenti `releases`, `code`, `ci` e `incidents`.
-- Scrive uno snapshot per ogni raccolta, dopo la tua conferma, nella cartella dei dati di flusso della sezione Working documents del progetto (predefinita: `flow/`), nel formato di [`shared/registers/flow-snapshot.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/flow-snapshot.md): solo work item e transizioni.
+- Scrive uno snapshot per ogni raccolta, dopo la tua conferma, nella cartella dei dati di flusso della sezione Working documents del progetto (predefinita: `flow/`), nel formato di [`shared/registers/flow-snapshot.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/flow-snapshot.md): solo work item e transizioni.
 - Risponde nella conversazione; non scrive documenti e non modifica nulla negli strumenti.
 
 ## Requisiti

@@ -1,6 +1,6 @@
 ---
-source: "skills/action-log/README.md"
-sourceHash: "fccab8f5930efad0"
+source: "plugins/pm-skills/skills/action-log/README.md"
+sourceHash: "a76caf4f39a287c5"
 title: "Guida alla skill action-log"
 description: "Gestisce ACTIONS.md, il registro delle azioni con owner e scadenza, e mostra il backlog del PM raccolto dai registri, ordinato per scadenza."
 ---
@@ -44,7 +44,7 @@ Fai una richiesta con parole tue oppure esegui `/pm-skills:action-log`. Se manca
 ## Input e output
 
 - Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `action-log` di `TAILORING.md`, il registro del team, le proposte di handoff da altre skill e, per il backlog del PM, i registri dei rischi, degli stakeholder, delle modifiche e dei gate. Con uno strumento di tipo `issues`, legge lo stato dei work item collegati.
-- Scrive `ACTIONS.md` nel formato di [`shared/registers/actions.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/actions.md) e, una sola volta e con il tuo consenso, la riga `Action log` in `PROJECT.md`. Con uno strumento di tipo `issues` in modalità di scrittura, crea un work item dopo la tua conferma.
+- Scrive `ACTIONS.md` nel formato di [`shared/registers/actions.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/actions.md) e, una sola volta e con il tuo consenso, la riga `Action log` in `PROJECT.md`. Con uno strumento di tipo `issues` in modalità di scrittura, crea un work item dopo la tua conferma.
 - Genera il backlog del PM tramite `shared/scripts/pm_backlog.py`; non scrive mai in altri registri.
 
 ## Requisiti

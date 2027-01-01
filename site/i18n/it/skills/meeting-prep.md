@@ -1,6 +1,6 @@
 ---
-source: "skills/meeting-prep/README.md"
-sourceHash: "b4601739f4a20cf7"
+source: "plugins/pm-skills/skills/meeting-prep/README.md"
+sourceHash: "85aba0e2deac7e3c"
 title: "Guida alla skill meeting-prep"
 description: "Prepara steering committee, incontri col cliente o altri da registri e verbali passati, con scheda di preparazione della riunione e ordine del giorno."
 ---
@@ -36,7 +36,7 @@ Chiedi con parole tue ("prepara la riunione", "scheda di preparazione della riun
 ## Input e output
 
 - Legge `PROJECT.md`, i registri dichiarati al suo interno (azioni, decisioni, rischi, modifiche, gate, stakeholder), i verbali precedenti, il piano di comunicazione e `TAILORING.md`.
-- Scrive una scheda di preparazione della riunione nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/meeting-brief.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/meeting-brief.md).
+- Scrive una scheda di preparazione della riunione nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/meeting-brief.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/meeting-brief.md).
 - Passa le nuove voci di registro e le tue attività di preparazione ai rispettivi custodi dei registri tramite handoff, dopo la tua conferma.
 
 ## Requisiti

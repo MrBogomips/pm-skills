@@ -7,7 +7,7 @@ import { parseComponents } from "./catalog.mjs";
 import { skillsIn as skillsOf } from "./skills.mjs";
 
 const pages = generatedPages();
-const components = parseComponents(readFileSync(new URL("../../../README.md", import.meta.url), "utf8"));
+const components = parseComponents(readFileSync(new URL("../../../plugins/pm-skills/README.md", import.meta.url), "utf8"));
 const skillsIn = (lang) => skillsOf(lang, pages, components);
 
 const README = `Text.
@@ -78,7 +78,7 @@ test("every skill has, in both languages, a purpose and a need with its words", 
 });
 
 test("the skills that only their command starts show it in every need", () => {
-  const body = (name) => readFileSync(new URL(`../../../skills/${name}/SKILL.md`, import.meta.url), "utf8");
+  const body = (name) => readFileSync(new URL(`../../../plugins/pm-skills/skills/${name}/SKILL.md`, import.meta.url), "utf8");
   for (const lang of ["en", "it"]) {
     const alone = skillsIn(lang).filter(({ name }) => /^disable-model-invocation: true$/m.test(body(name)));
     assert.equal(alone.length, 3, "the home says how many they are: needs.text in text.en.ts and text.it.ts");

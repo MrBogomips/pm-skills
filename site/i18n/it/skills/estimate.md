@@ -1,5 +1,5 @@
 ---
-source: "skills/estimate/README.md"
+source: "plugins/pm-skills/skills/estimate/README.md"
 sourceHash: "fc50b5acedce318e"
 title: "Guida alla skill estimate"
 description: "Stime di effort e costo a tre punti (PERT) e per analogia, con ogni numero calcolato da uno script e i costi ricavati dalle tariffe per ruolo in BUDGET.md."

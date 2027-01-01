@@ -1,6 +1,6 @@
 # Scenarios: project-activity-scout
 
-Manual checks of the agent, run with `claude --plugin-dir <repo>` (or `claude -p --plugin-dir <repo> "<prompt>"`)
+Manual checks of the agent, run with `claude --plugin-dir <repo>/plugins/pm-skills` (or `claude -p --plugin-dir <repo>/plugins/pm-skills "<prompt>"`)
 in a throwaway project. Never commit real names: the registers below are built at run time.
 
 ## Setup

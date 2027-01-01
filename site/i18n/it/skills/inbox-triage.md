@@ -1,6 +1,6 @@
 ---
-source: "skills/inbox-triage/README.md"
-sourceHash: "097271c0464c290d"
+source: "plugins/pm-skills/skills/inbox-triage/README.md"
+sourceHash: "aca0cafc000259e9"
 title: "Guida alla skill inbox-triage"
 description: "Smista i file che arrivano nella cartella inbox del progetto, identifica cos'è ciascuno e indica quale skill deve occuparsene."
 ---
@@ -36,7 +36,7 @@ Chiedi a parole tue ("smista l'inbox", "elabora l'inbox", "ordina i documenti in
 ## Input e output
 
 - Legge `PROJECT.md` (registri dichiarati), la sezione Working documents del file di istruzioni del progetto (inbox e destinazioni), la sezione `inbox-triage` di `TAILORING.md` e i file presenti nell'inbox.
-- Sposta i file confermati nelle rispettive destinazioni e ne avvia l'handoff secondo [`shared/handoff.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/handoff.md); nei registri scrivono solo i rispettivi custodi.
+- Sposta i file confermati nelle rispettive destinazioni e ne avvia l'handoff secondo [`shared/handoff.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/handoff.md); nei registri scrivono solo i rispettivi custodi.
 
 ## Requisiti
 

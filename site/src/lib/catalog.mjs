@@ -1,5 +1,5 @@
 // The plugin's skills and their domains, read from the "Included components" table of the
-// repository's README.md, so the site keeps no second list: the sidebar groups and the generated
+// plugin's README.md, so the site keeps no second list: the sidebar groups and the generated
 // skill pages both come from here. A missing table, an unknown domain or a malformed row fails the
 // build and names it.
 

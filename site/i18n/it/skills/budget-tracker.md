@@ -1,6 +1,6 @@
 ---
-source: "skills/budget-tracker/README.md"
-sourceHash: "372482eba23ee92c"
+source: "plugins/pm-skills/skills/budget-tracker/README.md"
+sourceHash: "e18a054285c7eefa"
 title: "Guida alla skill budget-tracker"
 description: "Gestisce BUDGET.md (voci di budget, riserve, tariffe per ruolo e modifiche approvate) e monitora la spesa con l'earned value e la previsione a finire."
 ---
@@ -44,7 +44,7 @@ Chiedi con parole tue ("earned value", "quanto abbiamo speso", "previsione a fin
 ## Input e output
 
 - Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), la sezione `budget-tracker` di `TAILORING.md`, il registro del team (ruoli), il registro delle modifiche, il cronoprogramma e gli strumenti per costi, issue e cronoprogramma elencati in `TOOLS.md`.
-- Scrive `BUDGET.md` nel formato di [`shared/registers/budget.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/budget.md) e, una sola volta e con il tuo consenso, la riga `Budget register` in `PROJECT.md`.
+- Scrive `BUDGET.md` nel formato di [`shared/registers/budget.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/budget.md) e, una sola volta e con il tuo consenso, la riga `Budget register` in `PROJECT.md`.
 - Non scrive mai nello strumento dei costi.
 - Riceve in handoff le modifiche da altre skill (ad esempio da `/pm-skills:estimate`), le verifica rispetto alle proprie regole e restituisce gli ID delle voci che ha assegnato.
 

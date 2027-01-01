@@ -1,6 +1,6 @@
 ---
-source: "skills/sprint-review/README.md"
-sourceHash: "90ba73bcf928e9cd"
+source: "plugins/pm-skills/skills/sprint-review/README.md"
+sourceHash: "faf5307243c2b61f"
 title: "Guida alla skill sprint-review"
 description: "Redige la Sprint Review, indicando cosa è stato consegnato rispetto allo Sprint Goal e alla Definition of Done, cosa non è stato consegnato e perché."
 ---
@@ -36,7 +36,7 @@ Chiedi con parole tue ("Sprint Review", "cosa ha consegnato lo Sprint") oppure e
 ## Input e output
 
 - Legge `PROJECT.md` (framework, Definition of Done, tipo di contratto, convenzioni di denominazione, lingua, registri), `TAILORING.md`, `RISKS.md`, `DECISIONS.md`, `STAKEHOLDERS.md`, il piano dello Sprint, gli appunti o lo strumento per le riunioni e gli strumenti del progetto tramite `TOOLS.md`.
-- Scrive una Sprint Review nella cartella della sezione Working documents del progetto, assegnandole il nome con `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/sprint-review.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/sprint-review.md).
+- Scrive una Sprint Review nella cartella della sezione Working documents del progetto, assegnandole il nome con `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/sprint-review.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/sprint-review.md).
 - Su richiesta, crea gli elementi del Product Backlog accettati tramite uno strumento per le issue dichiarato con Mode `write`, solo dopo la conferma dell'elenco dettagliato.
 
 ## Requisiti

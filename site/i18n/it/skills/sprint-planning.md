@@ -1,6 +1,6 @@
 ---
-source: "skills/sprint-planning/README.md"
-sourceHash: "7c489a7ac534acb1"
+source: "plugins/pm-skills/skills/sprint-planning/README.md"
+sourceHash: "6f7ba588f3ff3876"
 title: "Guida alla skill sprint-planning"
 description: "Pianifica lo Sprint con Sprint Goal legato al Product Goal e work item verificati su capacità calcolata, throughput recente e stato di preparazione."
 ---
@@ -44,7 +44,7 @@ Chiedilo con parole tue ("pianifica il prossimo sprint", "obiettivo dello sprint
 ## Input e output
 
 - Legge `PROJECT.md` (framework, durata dello Sprint, Definition of Done, convenzioni di denominazione, lingua, registri), `TAILORING.md`, `CAPACITY.md`, `TEAMS.md`, `RISKS.md`, l'ultima roadmap, i documenti degli Sprint precedenti e lo strumento per le issue tramite `TOOLS.md`.
-- Scrive un piano nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/sprint-planning.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/sprint-planning.md).
+- Scrive un piano nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/sprint-planning.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/sprint-planning.md).
 - Su richiesta, crea lo Sprint e aggiunge i relativi work item tramite uno strumento per le issue dichiarato con Mode `write`, dopo che hai confermato l'elenco dettagliato.
 
 ## Requisiti

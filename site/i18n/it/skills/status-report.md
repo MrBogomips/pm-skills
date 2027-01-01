@@ -1,6 +1,6 @@
 ---
-source: "skills/status-report/README.md"
-sourceHash: "a2974b621f4c3840"
+source: "plugins/pm-skills/skills/status-report/README.md"
+sourceHash: "8fd3bd4559c36be8"
 title: "Guida alla skill status-report"
 description: "Redige il report di avanzamento per il periodo di rendicontazione a partire dai registri e dagli strumenti del progetto, mettendo in primo piano i risultati."
 ---
@@ -36,7 +36,7 @@ Chiedi il report con parole tue ("report di avanzamento", "stato di avanzamento"
 ## Input e output
 
 - Legge `PROJECT.md` (cadenza, denominazione, lingua, registri), `TAILORING.md`, `RISKS.md`, `DECISIONS.md`, `CHANGES.md`, `SCHEDULE.md`, `GATES.md`, `BUDGET.md`, `TEAMS.md` e il report precedente; consulta inoltre gli strumenti del progetto tramite `TOOLS.md`.
-- Scrive il report nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/status-report.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/status-report.md): prima come `draft`, poi come `issued` quando lo approvi.
+- Scrive il report nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/status-report.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/status-report.md): prima come `draft`, poi come `issued` quando lo approvi.
 
 ## Requisiti
 

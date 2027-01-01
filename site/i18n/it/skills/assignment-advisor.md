@@ -1,5 +1,5 @@
 ---
-source: "skills/assignment-advisor/README.md"
+source: "plugins/pm-skills/skills/assignment-advisor/README.md"
 sourceHash: "617acf67a42b9ad9"
 title: "Guida alla skill assignment-advisor"
 description: "Suggerisce a chi affidare un'attività o la revisione di pull request o documenti, motivando in base al registro del team; assegna solo dopo conferma."

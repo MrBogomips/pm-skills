@@ -1,6 +1,6 @@
 ---
-source: "skills/risk-register/README.md"
-sourceHash: "0f013ca529cfbbfc"
+source: "plugins/pm-skills/skills/risk-register/README.md"
+sourceHash: "11cbbc27360b7307"
 title: "Guida alla skill risk-register"
 description: "Gestisce RISKS.md, il registro di minacce e opportunità con valutazione, risposta, owner e data di revisione, e lo riesamina alla luce dei fatti del progetto."
 ---
@@ -44,7 +44,7 @@ Formula la richiesta con parole tue ("aggiungi un rischio: il fornitore dei paga
 ## Input e output
 
 - Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `risk-register` di `TAILORING.md`, il registro delle decisioni e il registro del team, oltre agli strumenti di progetto elencati per funzionalità in `TOOLS.md` (ticket, incidenti, codice, CI, rilasci); quando c'è molto da leggere, avvia l'agente `project-activity-scout`.
-- Scrive `RISKS.md` nel formato definito in [`shared/registers/risks.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/risks.md) e, una sola volta e con il tuo consenso, la riga `Risk register` in `PROJECT.md`.
+- Scrive `RISKS.md` nel formato definito in [`shared/registers/risks.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/risks.md) e, una sola volta e con il tuo consenso, la riga `Risk register` in `PROJECT.md`.
 - Invia un messaggio di escalation solo tramite uno strumento di messaggistica dichiarato con Mode `write` e solo dopo una tua conferma.
 - Riceve le modifiche in handoff da altre skill (per esempio dai verbali di riunione), le verifica in base alle proprie regole e restituisce gli ID assegnati.
 

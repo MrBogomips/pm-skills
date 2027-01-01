@@ -1,6 +1,6 @@
 # Scenarios: pm-coach
 
-Manual checks of the skill, run with `claude --plugin-dir <repo>` in a throwaway git repository, invoking
+Manual checks of the skill, run with `claude --plugin-dir <repo>/plugins/pm-skills` in a throwaway git repository, invoking
 `/pm-skills:pm-coach` explicitly (the skill is user-invocable only). The project and team are invented; never commit
 real names.
 

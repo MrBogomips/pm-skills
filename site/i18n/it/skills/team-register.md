@@ -1,6 +1,6 @@
 ---
-source: "skills/team-register/README.md"
-sourceHash: "b6869315bdbcf749"
+source: "plugins/pm-skills/skills/team-register/README.md"
+sourceHash: "2bfff0d00da3a4df"
 title: "Guida alla skill team-register"
 description: "Mantiene TEAMS.md, l'elenco dei membri attuali e precedenti del team con account, ruoli e aree, allineato agli strumenti del progetto."
 ---
@@ -35,7 +35,7 @@ Fai la richiesta con parole tue ("aggiorna il team", "da oggi Ada è la tech lea
 
 ## Input e output
 
-- Legge e scrive il registro dichiarato con `` - Team register: `<path>` `` nella sezione Registers di `PROJECT.md`; per impostazione predefinita è `TEAMS.md` nella root del progetto. Il formato è definito in [`shared/registers/teams.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/teams.md).
+- Legge e scrive il registro dichiarato con `` - Team register: `<path>` `` nella sezione Registers di `PROJECT.md`; per impostazione predefinita è `TEAMS.md` nella root del progetto. Il formato è definito in [`shared/registers/teams.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/teams.md).
 - Legge gli strumenti `code` e `issues` del progetto tramite l'agente `project-activity-scout`.
 - Non scrive nient'altro, a parte la riga di dichiarazione, che aggiunge una sola volta con il tuo consenso.
 - Riceve in handoff le modifiche da altre skill (ad esempio da `/pm-skills:actionable-message`), le verifica in base alle proprie regole e comunica ciò che ha scritto.

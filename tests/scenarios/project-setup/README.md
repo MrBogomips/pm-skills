@@ -1,6 +1,6 @@
 # Scenarios: project-setup
 
-Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, `claude -p --plugin-dir <repo> --
+Manual checks of the skill, run with `claude --plugin-dir <repo>/plugins/pm-skills` (or headless, `claude -p --plugin-dir <repo>/plugins/pm-skills --
 "/pm-skills:project-setup <request>"`) in a throwaway folder. The project is invented (Acme Portal); never commit
 real names.
 

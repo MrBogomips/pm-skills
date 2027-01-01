@@ -21,8 +21,9 @@ From the caller: the base branch (default `main`) or the list of changed files. 
 ## What to read
 
 1. `AGENTS.md` (sections Repository harness and User guide) and `DESIGN.md`: the rules the guide explains.
-2. The changed files under `skills/`, `agents/`, `hooks/`, `shared/` and `.claude-plugin/plugin.json`.
-3. Every page of `docs/`, and `README.md` where it points to the guide.
+2. The changed files under `plugins/pm-skills/`, the folder of the plugin. Below, `skills/`, `agents/`, `shared/` and
+   `README.md` are those of that folder.
+3. Every page of `docs/`, and the plugin's `README.md` where it points to the guide.
 
 ## What to check
 
@@ -46,7 +47,7 @@ From the caller: the base branch (default `main`) or the list of changed files. 
 
 | # | Severity | Page | Finding | Change that caused it |
 |---|---|---|---|---|
-| 1 | high | docs/inbox.md | `inbox-triage` is missing | skills/inbox-triage/ added |
+| 1 | high | docs/inbox.md | `inbox-triage` is missing | plugins/pm-skills/skills/inbox-triage/ added |
 ```
 
 Severity: **high** when the guide states something false or omits a component the change added; **medium** when a

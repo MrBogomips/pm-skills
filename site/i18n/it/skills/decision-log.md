@@ -1,6 +1,6 @@
 ---
-source: "skills/decision-log/README.md"
-sourceHash: "d4e4f821e5af946b"
+source: "plugins/pm-skills/skills/decision-log/README.md"
+sourceHash: "fdd2eeadfa6b3248"
 title: "Guida alla skill decision-log"
 description: "Gestisce DECISIONS.md, il registro delle decisioni con il contesto, le opzioni e chi le ha prese, e risponde alle domande su cosa è stato deciso e perché."
 ---
@@ -44,7 +44,7 @@ Fai una richiesta con parole tue oppure esegui `/pm-skills:decision-log`. Se non
 ## Input e output
 
 - Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `decision-log` di `TAILORING.md` e il registro del team; quando indichi una fonte, la legge tramite gli strumenti del progetto (riunioni, messaggi, documenti, issue).
-- Scrive `DECISIONS.md` nel formato di [`shared/registers/decisions.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/decisions.md) e, una sola volta e con il tuo consenso, la riga `Decision log` in `PROJECT.md`.
+- Scrive `DECISIONS.md` nel formato di [`shared/registers/decisions.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/decisions.md) e, una sola volta e con il tuo consenso, la riga `Decision log` in `PROJECT.md`.
 - Passa i rischi a `/pm-skills:risk-register` come proposte; non scrive mai nel registro dei rischi.
 - Riceve le modifiche trasmesse da altre skill (ad esempio dai verbali di riunione), le verifica secondo le proprie regole e restituisce gli ID assegnati.
 

@@ -1,6 +1,6 @@
 ---
-source: "skills/project-charter/README.md"
-sourceHash: "8607fa4356db7104"
+source: "plugins/pm-skills/skills/project-charter/README.md"
+sourceHash: "1b2e140d90481362"
 title: "Guida alla skill project-charter"
 description: "Redige il project charter dai registri con revisione critica e propone i primi rischi, stakeholder e gate ai rispettivi registri."
 ---
@@ -36,7 +36,7 @@ Chiedi con parole tue ("project charter", "revisiona il charter") oppure esegui 
 ## Input e output
 
 - Legge `PROJECT.md`, `TAILORING.md`, i registri degli stakeholder, dei rischi, delle decisioni, del budget, dei gate e delle modifiche, il cronoprogramma, la matrice RACI e la roadmap.
-- Scrive il charter nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py` e nel formato definito in [`shared/documents/project-charter.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/project-charter.md).
+- Scrive il charter nella cartella della sezione Working documents del progetto, con il nome assegnato da `shared/scripts/doc_naming.py` e nel formato definito in [`shared/documents/project-charter.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/project-charter.md).
 - Su tua conferma, passa i rischi, gli stakeholder e i gate iniziali a `/pm-skills:risk-register`, `/pm-skills:stakeholder-register` e `/pm-skills:phase-gate-review`, che li scrivono e ne riportano gli ID; il charter è l'unico file scritto da questa skill.
 - Avvia `pm-critical-reviewer` sulla bozza. Quando il charter è destinato a uno steering committee o al cliente, la revisione usa un modello più potente: la skill lo dice prima, e puoi rifiutare.
 

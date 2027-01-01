@@ -1,6 +1,6 @@
 ---
-source: "skills/communication-plan/README.md"
-sourceHash: "fe957d90e9ba9265"
+source: "plugins/pm-skills/skills/communication-plan/README.md"
+sourceHash: "be292f1714947ef1"
 title: "Guida alla skill communication-plan"
 description: "Redige il piano di comunicazione a partire dal registro degli stakeholder, dalla matrice RACI e dalla cadenza di reporting."
 ---
@@ -36,7 +36,7 @@ Chiedilo con parole tue ("piano di comunicazione", "chi riceve quale report") op
 ## Input e output
 
 - Legge `PROJECT.md`, `TAILORING.md`, `STAKEHOLDERS.md`, `RACI.md`, `GATES.md`, `TEAMS.md` (i ruoli), il project charter, il piano precedente e gli strumenti `publish` e `meetings` tramite `TOOLS.md`.
-- Scrive un piano di comunicazione nella cartella indicata dalla sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/communication-plan.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/communication-plan.md).
+- Scrive un piano di comunicazione nella cartella indicata dalla sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py`, nel formato di [`shared/documents/communication-plan.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/communication-plan.md).
 
 ## Requisiti
 

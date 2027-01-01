@@ -1,6 +1,6 @@
 ---
-source: "skills/meeting-minutes/README.md"
-sourceHash: "139f35ab7e23dd06"
+source: "plugins/pm-skills/skills/meeting-minutes/README.md"
+sourceHash: "55ac0dba8f046c7d"
 title: "Guida alla skill meeting-minutes"
 description: "Crea verbali di riunione da note, trascrizioni o verbali importati; propone ai custodi dei registri decisioni, azioni, rischi e richieste di modifica."
 ---
@@ -36,7 +36,7 @@ Chiedilo con parole tue ("scrivi il verbale", "verbale della riunione di ieri", 
 ## Input e output
 
 - Legge `PROJECT.md` (nomenclatura, lingua, registri), la sezione `meeting-minutes` di `TAILORING.md`, la scheda di preparazione della riunione se presente e la fonte: testo incollato, un file (anche nella inbox) o uno strumento con Purpose `meetings` in `TOOLS.md`.
-- Scrive il verbale di riunione nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/meeting-minutes.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/meeting-minutes.md), con `Internal notes` alla fine.
+- Scrive il verbale di riunione nella cartella della sezione Working documents del progetto, con il nome generato da `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/meeting-minutes.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/meeting-minutes.md), con `Internal notes` alla fine.
 - Non scrive in nessun registro: propone decisioni, rischi, richieste di modifica e azioni ai rispettivi custodi e ne registra gli ID.
 
 ## Requisiti

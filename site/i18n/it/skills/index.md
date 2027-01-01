@@ -1,5 +1,5 @@
 ---
-source: "README.md"
+source: "plugins/pm-skills/README.md"
 sourceHash: "1d45b992b39de340"
 title: "Tutte le skill, per dominio"
 description: "Le skill di pm-skills coprono registri, piani, report, riunioni, metriche e previsioni; per ciascuna sono indicati il dominio di prestazione e la funzione."

@@ -1,6 +1,6 @@
 # Scenarios: register-reviewer
 
-Manual checks of the agent, run with `claude --plugin-dir <repo>` (or `claude -p --plugin-dir <repo> "<prompt>"`) in
+Manual checks of the agent, run with `claude --plugin-dir <repo>/plugins/pm-skills` (or `claude -p --plugin-dir <repo>/plugins/pm-skills "<prompt>"`) in
 a throwaway project. Never commit real names: the registers below are the invented Acme project's, with the defects
 planted at run time.
 

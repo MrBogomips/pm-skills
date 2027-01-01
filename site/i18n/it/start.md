@@ -1,5 +1,5 @@
 ---
-source: "README.md"
+source: "plugins/pm-skills/README.md"
 sourceHash: "a277896234607b95"
 title: "Installazione e primi passi"
 description: "Installa pm-skills dal marketplace mrbogomips, configura i registri di un progetto e inizia a usare le skill con parole tue."

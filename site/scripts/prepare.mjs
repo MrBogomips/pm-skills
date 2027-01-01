@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Writes the site pages that come from elsewhere in the repository, before every build, so the site
 // keeps no second copy of them (all are ignored by git):
-// - src/content/docs/skills/<name>.md, one page per skill, from skills/<name>/README.md: its summary
+// - src/content/docs/skills/<name>.md, one page per skill, from the README.md of each skill in plugins/pm-skills/: its summary
 //   becomes the page description, its body the page, its relative links point to the repository on
 //   GitHub or to the other skill pages, and its edit link to the README;
 // - src/content/docs/skills/index.mdx, the list of skills: the finder, which leads from a need to a
-//   skill, then README.md's components table, the paragraphs that follow it and the agents;
-// - src/content/docs/start.md, the install and quick start page, from the sections of README.md that
+//   skill, then the components table of the plugin's README.md, the paragraphs that follow it and the agents;
+// - src/content/docs/start.md, the install and quick start page, from the sections of the same README.md that
 //   say how to install and use the plugin;
 // - src/content/docs/guide/<name>.md, the user guide, one page per file of docs/. A line
 //   `<!-- site: Name -->` there becomes the component src/components/guide/Name.astro;
@@ -31,12 +31,14 @@ import { LANGS, localizeLinks, orphansOf, statusOf } from "./i18n.mjs";
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = resolve(site, "..");
 
+/** The plugin's folder, from the root of the repository: what an install copies. */
+export const PLUGIN = "plugins/pm-skills";
 export const BASE = "/pm-skills/";
 export const REPO_URL = "https://github.com/MrBogomips/pm-skills";
 const MAX_DESCRIPTION = 160;
 const MIN_DESCRIPTION = 70;
 
-/** Sections of README.md that a page of the guide links to, and where the site shows them. */
+/** Sections of the plugin's README.md that a page of the guide links to, and where the site shows them. */
 const README_PAGES = Object.freeze({ "#installation": "start/", "#included-components": "skills/" });
 
 /** README.md sections, in this order, that make the install and quick start page. */
@@ -107,11 +109,12 @@ export function rewriteLinks(markdown, fromDir) {
     const [path, anchor = ""] = target.split(/(?=#)/);
     const resolved = posix.normalize(posix.join(fromDir || ".", path));
     if (resolved.startsWith("..")) throw new Error(`${fromDir || "."}: link ${target} leaves the repository`);
-    const skill = /^skills\/([a-z0-9-]+)\/README\.md$/.exec(resolved);
+    const shipped = resolved.startsWith(`${PLUGIN}/`) ? resolved.slice(PLUGIN.length + 1) : "";
+    const skill = /^skills\/([a-z0-9-]+)\/README\.md$/.exec(shipped);
     if (skill) return `${BASE}skills/${skill[1]}/${anchor}`;
     const guide = /^docs\/([a-z0-9-]+)\.md$/.exec(resolved);
     if (guide) return `${BASE}guide/${guide[1]}/${anchor}`;
-    if (resolved === "README.md" && README_PAGES[anchor]) return `${BASE}${README_PAGES[anchor]}`;
+    if (shipped === "README.md" && README_PAGES[anchor]) return `${BASE}${README_PAGES[anchor]}`;
     const kind = path.endsWith("/") ? "tree" : "blob";
     const clean = resolved === "." ? "" : resolved.replace(/\/$/, "");
     return `${REPO_URL}/${kind}/main/${clean}${path.endsWith("/") && clean ? "/" : ""}${anchor}`;
@@ -151,10 +154,10 @@ export function renderPage({ title, description, source, body }, lastUpdated) {
 
 /** The content of a skill's page, from its README. */
 export function skillContent(name, readme) {
-  const source = `skills/${name}/README.md`;
+  const source = `${PLUGIN}/skills/${name}/README.md`;
   const { fields, body } = bodyOf(readme, source);
   if (!fields.summary) throw new Error(`${source}: no summary in the front matter`);
-  return { id: `skills/${name}`, source, title: `The ${name} skill`, description: describe(fields.summary, source), body: rewriteLinks(body, `skills/${name}`) };
+  return { id: `skills/${name}`, source, title: `The ${name} skill`, description: describe(fields.summary, source), body: rewriteLinks(body, `${PLUGIN}/skills/${name}`) };
 }
 
 /** The site page of a skill, from its README. */
@@ -185,8 +188,9 @@ export function sections(markdown, where = "README.md") {
 }
 
 /** What opens the install page: where a reader who is not starting from zero goes. */
+// Its links are relative to the plugin's folder, like those of the README it opens.
 const START_OPENING =
-  "Is the project already under way, or are you taking it over? After installing, follow [A project already under way](docs/running-project.md). If you do not know the plugin yet, read [pm-skills in brief](docs/overview.md) first.";
+  "Is the project already under way, or are you taking it over? After installing, follow [A project already under way](../../docs/running-project.md). If you do not know the plugin yet, read [pm-skills in brief](../../docs/overview.md) first.";
 
 /** The content of the install and quick start page, from README.md. */
 export function startContent(readme) {
@@ -195,7 +199,7 @@ export function startContent(readme) {
     if (!found.has(name)) throw new Error(`README.md: no '## ${name}' section`);
     return `## ${name}\n\n${found.get(name)}`;
   });
-  return { id: "start", source: "README.md", ...START_FRONT, body: rewriteLinks([START_OPENING, ...parts].join("\n\n"), "") };
+  return { id: "start", source: `${PLUGIN}/README.md`, ...START_FRONT, body: rewriteLinks([START_OPENING, ...parts].join("\n\n"), PLUGIN) };
 }
 
 /** The install and quick start page, from README.md. */
@@ -214,7 +218,7 @@ export function skillsIndexContent(readme) {
   const found = sections(splitFrontMatter(readme).body);
   for (const name of ["Included components", "Agents"]) if (!found.has(name)) throw new Error(`README.md: no '## ${name}' section`);
   const body = `${found.get("Included components")}\n\n## Agents\n\n${found.get("Agents")}`;
-  return { id: "skills/index", source: "README.md", ...SKILLS_FRONT, body: rewriteLinks(body, "") };
+  return { id: "skills/index", source: `${PLUGIN}/README.md`, ...SKILLS_FRONT, body: rewriteLinks(body, PLUGIN) };
 }
 
 /** The list of skills: README.md's components and agents sections, their links pointing to the skill pages. */
@@ -261,15 +265,15 @@ export function checkCatalog(listed, directories) {
 
 /** Every generated page, in English, from the repository's files. */
 export function generatedPages(dir = repo) {
-  const readme = readFileSync(join(dir, "README.md"), "utf8");
+  const readme = readFileSync(join(dir, PLUGIN, "README.md"), "utf8");
   const components = parseComponents(readme);
-  const directories = readdirSync(join(dir, "skills")).filter((d) => existsSync(join(dir, "skills", d, "README.md")));
+  const directories = readdirSync(join(dir, PLUGIN, "skills")).filter((d) => existsSync(join(dir, PLUGIN, "skills", d, "README.md")));
   checkCatalog(components.map((c) => c.name), directories);
   const folder = readdirSync(join(dir, "docs"), { withFileTypes: true }).find((e) => e.isDirectory());
   if (folder) throw new Error(`docs/${folder.name}: the guide's pages go directly in docs/`);
   const guides = readdirSync(join(dir, "docs")).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, "")).sort();
   return [
-    ...components.map(({ name }) => skillContent(name, readFileSync(join(dir, "skills", name, "README.md"), "utf8"))),
+    ...components.map(({ name }) => skillContent(name, readFileSync(join(dir, PLUGIN, "skills", name, "README.md"), "utf8"))),
     skillsIndexContent(readme),
     startContent(readme),
     ...guides.map((name) => guideContent(name, readFileSync(join(dir, "docs", `${name}.md`), "utf8"))),
@@ -343,7 +347,7 @@ function writePage(lang, id, markdown) {
 
 function main() {
   const pages = generatedPages();
-  const components = parseComponents(readFileSync(join(repo, "README.md"), "utf8"));
+  const components = parseComponents(readFileSync(join(repo, PLUGIN, "README.md"), "utf8"));
   const docs = join(site, "src/content/docs");
   for (const lang of ["en", ...LANGS]) {
     const root = lang === "en" ? docs : join(docs, lang);
@@ -360,7 +364,7 @@ function main() {
     // An uncommitted translation (while it is being written) takes its source's date.
     writePage(s.lang, s.page.id, translatedPage(s.page, linked(s.page, s.translation), s.lang, lastCommitDate(s.path) ?? lastCommitDate(s.page.source)));
   }
-  const { version } = JSON.parse(readFileSync(join(repo, ".claude-plugin/plugin.json"), "utf8"));
+  const { version } = JSON.parse(readFileSync(join(repo, PLUGIN, ".claude-plugin/plugin.json"), "utf8"));
   mkdirSync(join(site, "src/generated"), { recursive: true });
   writeFileSync(join(site, "src/generated/skills.json"), JSON.stringify({ version, ...Object.fromEntries(["en", ...LANGS].map((lang) => [lang, skillsIn(lang, pages, components)])) }));
   const stale = status.filter((x) => x.state === "stale");

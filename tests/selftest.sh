@@ -11,11 +11,14 @@ FAILURES=0
 
 # --- fixture builders -------------------------------------------------------
 
+# new_repo <name>: a repository with one plugin folder, plugins/test-skills/; prints that folder. repo_of gives the root.
 new_repo() {
-    local dir="$WORK/$1"
+    local dir="$WORK/$1/plugins/test-skills"
     mkdir -p "$dir/.claude-plugin"
     printf '%s\n' "$dir"
 }
+
+repo_of() { printf '%s\n' "${1%/plugins/test-skills}"; }
 
 write_plugin() {
     local dir="$1" name="${2:-test-skills}" version="${3:-0.1.0}" extra="${4:-}"
@@ -50,7 +53,7 @@ expect_fail() { queue check_fail "$@"; }
 
 check_pass() {
     local label="$1" dir="$2" out
-    if out="$(bash "$VALIDATE" "$dir" 2>&1)"; then
+    if out="$(bash "$VALIDATE" "$(repo_of "$dir")" 2>&1)"; then
         echo "PASS: $label"
     else
         echo "FAIL: $label (expected success)"; echo "$out" | sed 's/^/    /'
@@ -59,7 +62,7 @@ check_pass() {
 
 check_fail() {
     local label="$1" dir="$2" pattern="$3" out
-    if out="$(bash "$VALIDATE" "$dir" 2>&1)"; then
+    if out="$(bash "$VALIDATE" "$(repo_of "$dir")" 2>&1)"; then
         echo "FAIL: $label (expected failure)"
     elif ! grep -qE "$pattern" <<< "$out"; then
         echo "FAIL: $label (no line matching /$pattern/)"; echo "$out" | sed 's/^/    /'
@@ -97,7 +100,7 @@ d="$(new_repo longdesc)"; write_skill "$d" alpha alpha "$(printf 'x%.0s' $(seq 1
 expect_fail "description over 400 characters" "$d" "description is 401 characters"
 
 d="$(new_repo noreadme)"; write_skill "$d" alpha; rm "$d/skills/alpha/README.md"; write_plugin "$d"
-expect_fail "skill without README.md" "$d" "MISSING skills/alpha/README.md"
+expect_fail "skill without README.md" "$d" "MISSING plugins/test-skills/skills/alpha/README.md"
 
 d="$(new_repo nopoints)"; mkdir -p "$d/skills/alpha"; printf '# alpha\n' > "$d/skills/alpha/README.md"
 printf -- '---\nname: alpha\ndescription: Does a thing.\n---\n\n# alpha\n' > "$d/skills/alpha/SKILL.md"; write_plugin "$d"
@@ -151,13 +154,51 @@ expect_fail "plugin.json declares skills" "$d" "remove the skills field"
 
 d="$(new_repo stray)"; write_skill "$d" alpha; write_plugin "$d"
 printf '{"name":"m","owner":{"name":"o"},"plugins":[]}\n' > "$d/.claude-plugin/marketplace.json"
-expect_fail "marketplace.json next to the plugin" "$d" "STRAY marketplace.json"
+expect_fail "marketplace.json next to the plugin" "$d" "STRAY plugins/test-skills/.claude-plugin/marketplace.json"
 
 d="$(new_repo nomanifest)"; write_skill "$d" alpha
 expect_fail "missing plugin.json" "$d" "missing .*plugin.json"
 
 d="$(new_repo badjson)"; printf '{ not json' > "$d/.claude-plugin/plugin.json"
 expect_fail "invalid plugin.json" "$d" "not valid JSON"
+
+# --- the plugin in plugins/<name>/, and only there ---------------------------
+
+d="$(new_repo rootplugin)"; write_plugin "$d"; r="$(repo_of "$d")"; mkdir -p "$r/.claude-plugin"
+cp "$d/.claude-plugin/plugin.json" "$r/.claude-plugin/plugin.json"
+expect_fail "plugin at the repository root" "$d" "PLUGIN OUTSIDE plugins/ .claude-plugin/plugin.json"
+
+d="$(new_repo oldlayout)"; r="$(repo_of "$d")"; write_skill "$r" alpha; mv "$d/.claude-plugin" "$r/"; rm -r "$r/plugins"; write_plugin "$r"
+expect_fail "the whole repository as the plugin" "$d" "PLUGIN OUTSIDE plugins/ .claude-plugin/plugin.json"
+
+d="$(new_repo beside)"; write_plugin "$d"; r="$(repo_of "$d")"; mkdir -p "$r/extra/.claude-plugin"
+cp "$d/.claude-plugin/plugin.json" "$r/extra/.claude-plugin/plugin.json"
+expect_fail "plugin beside plugins/" "$d" "PLUGIN OUTSIDE plugins/ extra/.claude-plugin/plugin.json"
+
+d="$(new_repo rootmarket)"; write_plugin "$d"; r="$(repo_of "$d")"; mkdir -p "$r/.claude-plugin"
+printf '{}' > "$r/.claude-plugin/marketplace.json"
+expect_fail "marketplace.json at the repository root" "$d" "STRAY .claude-plugin/marketplace.json"
+
+for folder in skills agents hooks shared; do
+    d="$(new_repo "root$folder")"; write_plugin "$d"; mkdir -p "$(repo_of "$d")/$folder"; : > "$(repo_of "$d")/$folder/a.md"
+    expect_fail "$folder/ at the repository root" "$d" "OUTSIDE plugins/ $folder/"
+done
+
+d="$(new_repo leftcache)"; write_plugin "$d"; r="$(repo_of "$d")"; mkdir -p "$r/shared/scripts/__pycache__"; : > "$r/shared/scripts/__pycache__/a.pyc"
+expect_pass "a root folder left with compiled Python only" "$d"
+
+d="$(new_repo second)"; write_plugin "$d"; r="$(repo_of "$d")"; mkdir -p "$r/plugins/other/.claude-plugin"
+cp "$d/.claude-plugin/plugin.json" "$r/plugins/other/.claude-plugin/plugin.json"
+expect_fail "a second plugin" "$d" "one plugin expected in plugins/"
+
+d="$(new_repo foldername)"; write_plugin "$d" other-skills
+expect_fail "plugin name differs from its folder" "$d" "NAME MISMATCH .*'other-skills' differs from the folder 'test-skills'"
+
+for extra in tests/ docs/ AGENTS.md; do
+    d="$(new_repo "ships${extra%%[/.]*}")"; write_plugin "$d"
+    if [[ "$extra" == */ ]]; then mkdir -p "$d/$extra"; else : > "$d/$extra"; fi
+    expect_fail "$extra inside the plugin" "$d" "NOT SHIPPED plugins/test-skills/${extra%/}"
+done
 
 # --- agents -----------------------------------------------------------------
 
@@ -182,7 +223,7 @@ d="$(new_repo agentnodesc)"; write_plugin "$d"; write_agent "$d" scout scout ""
 expect_fail "agent without description" "$d" "agents/scout.md: frontmatter description missing"
 
 d="$(new_repo agentmismatch)"; write_plugin "$d"; write_agent "$d" scout other
-expect_fail "agent name differs from file" "$d" "NAME MISMATCH agents/scout.md"
+expect_fail "agent name differs from file" "$d" "NAME MISMATCH plugins/test-skills/agents/scout.md"
 
 # --- hooks ------------------------------------------------------------------
 
@@ -204,7 +245,7 @@ d="$(new_repo hooksscript)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hoo
 printf '%s\n' '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"python3 \"${CLAUDE_PLUGIN_ROOT}\"/hooks/here.py"}]}]}}' > "$d/hooks/hooks.json"
 expect_pass "hook script that exists" "$d"
 d="$(new_repo hooksnoscript)"; write_plugin "$d"; mkdir -p "$d/hooks"
-cp "$WORK/hooksscript/hooks/hooks.json" "$d/hooks/hooks.json"
+cp "$WORK/hooksscript/plugins/test-skills/hooks/hooks.json" "$d/hooks/hooks.json"
 expect_fail "hook script that does not exist" "$d" "hooks/hooks.json: no such script hooks/here.py"
 
 d="$(new_repo hooksfolder)"; write_plugin "$d"; mkdir -p "$d/hooks"; : > "$d/hooks/a.py"
@@ -250,7 +291,7 @@ TERMS="$WORK/terms.txt"; printf 'globex\n' > "$TERMS"
 
 d="$(new_repo termshit)"; write_plugin "$d"; write_skill "$d" alpha
 printf 'Line one.\nWorks for Globex too.\n' > "$d/skills/alpha/notes.md"
-out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$d" 2>&1)" && rc=0 || rc=$?
+out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$(repo_of "$d")" 2>&1)" && rc=0 || rc=$?
 if [[ $rc -ne 0 ]] && grep -qE 'FORBIDDEN TERM .*skills/alpha/notes.md:2' <<< "$out"; then
     echo "PASS: forbidden term found"
 else
@@ -258,12 +299,20 @@ else
 fi
 
 d="$(new_repo termsclean)"; write_plugin "$d"; write_skill "$d" alpha
-out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$d" 2>&1)" && rc=0 || rc=$?
+out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$(repo_of "$d")" 2>&1)" && rc=0 || rc=$?
 if [[ $rc -eq 0 ]]; then echo "PASS: no forbidden term"; else echo "FAIL: no forbidden term"; echo "$out" | sed 's/^/    /'; FAILURES=$((FAILURES + 1)); fi
 
+d="$(new_repo termsoutside)"; write_plugin "$d"; mkdir -p "$(repo_of "$d")/tests"; printf 'For Globex.\n' > "$(repo_of "$d")/tests/notes.md"
+out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$(repo_of "$d")" 2>&1)" && rc=0 || rc=$?
+if [[ $rc -ne 0 ]] && grep -qE 'FORBIDDEN TERM .* in tests/notes.md:1' <<< "$out"; then
+    echo "PASS: forbidden term outside the plugin"
+else
+    echo "FAIL: forbidden term outside the plugin (rc=$rc)"; echo "$out" | sed 's/^/    /'; FAILURES=$((FAILURES + 1))
+fi
+
 d="$(new_repo termspath)"; write_plugin "$d"; write_skill "$d" alpha; printf 'Nothing here.\n' > "$d/skills/alpha/Globex-notes.md"
-out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$d" 2>&1)" && rc=0 || rc=$?
-if [[ $rc -ne 0 ]] && grep -qE 'FORBIDDEN TERM .*in the path skills/alpha/Globex-notes.md' <<< "$out"; then
+out="$(PM_SKILLS_FORBIDDEN_TERMS="$TERMS" bash "$VALIDATE" "$(repo_of "$d")" 2>&1)" && rc=0 || rc=$?
+if [[ $rc -ne 0 ]] && grep -qE 'FORBIDDEN TERM .*in the path plugins/test-skills/skills/alpha/Globex-notes.md' <<< "$out"; then
     echo "PASS: forbidden term in a file name"
 else
     echo "FAIL: forbidden term in a file name (rc=$rc)"; echo "$out" | sed 's/^/    /'; FAILURES=$((FAILURES + 1))
@@ -278,7 +327,7 @@ else
 fi
 
 d="$(new_repo termsunset)"; write_plugin "$d"
-out="$(env -u PM_SKILLS_FORBIDDEN_TERMS bash "$VALIDATE" "$d" 2>&1)" && rc=0 || rc=$?
+out="$(env -u PM_SKILLS_FORBIDDEN_TERMS bash "$VALIDATE" "$(repo_of "$d")" 2>&1)" && rc=0 || rc=$?
 if [[ $rc -eq 0 ]] && grep -q '^WARN: PM_SKILLS_FORBIDDEN_TERMS' <<< "$out"; then
     echo "PASS: forbidden-term check skipped with a warning"
 else
@@ -314,9 +363,9 @@ expect_pass "register format that names no script" "$d"
 # --- user guide ---------------------------------------------------------------
 
 write_guide() {
-    local dir="$1" area="${2:-plugin}" type="${3:-concept}"
-    mkdir -p "$dir/docs"
-    printf -- '---\ntitle: Overview\ndescription: What it does\narea: %s\ntype: %s\n---\n' "$area" "$type" > "$dir/docs/overview.md"
+    local dir="$1" area="${2:-plugin}" type="${3:-concept}" docs
+    docs="$(repo_of "$dir")/docs"; mkdir -p "$docs"
+    printf -- '---\ntitle: Overview\ndescription: What it does\narea: %s\ntype: %s\n---\n' "$area" "$type" > "$docs/overview.md"
     printf '# Plugin\n\n- `alpha`\n' > "$dir/README.md"
 }
 
@@ -333,11 +382,11 @@ d="$(new_repo guidetype)"; write_plugin "$d"; write_skill "$d" alpha; write_guid
 expect_fail "user guide page with an unknown type" "$d" "type 'tutorial'"
 
 d="$(new_repo guidenofm)"; write_plugin "$d"; write_skill "$d" alpha; write_guide "$d"
-printf '# No frontmatter\n' > "$d/docs/other.md"
+printf '# No frontmatter\n' > "$(repo_of "$d")/docs/other.md"
 expect_fail "user guide page without frontmatter" "$d" "docs/other.md: no frontmatter"
 
 d="$(new_repo guidenodesc)"; write_plugin "$d"; write_skill "$d" alpha; write_guide "$d"
-printf -- '---\ntitle: Other\narea: plugin\ntype: concept\n---\n' > "$d/docs/other.md"
+printf -- '---\ntitle: Other\narea: plugin\ntype: concept\n---\n' > "$(repo_of "$d")/docs/other.md"
 expect_fail "user guide page without description" "$d" "docs/other.md: frontmatter description missing"
 
 wait
