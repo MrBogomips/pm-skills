@@ -1,6 +1,6 @@
 ---
-source: "skills/stakeholder-register/README.md"
-sourceHash: "7c496bdd555b7f01"
+source: "plugins/pm-skills/skills/stakeholder-register/README.md"
+sourceHash: "0169cff318eb4631"
 title: "Guida alla skill stakeholder-register"
 description: "Gestisce STAKEHOLDERS.md, il registro degli stakeholder intesi come ruoli e gruppi, con i livelli di interesse, influenza e coinvolgimento che definisci."
 ---
@@ -44,7 +44,7 @@ Fai la richiesta con parole tue ("registro degli stakeholder", "mappa degli stak
 ## Input e output
 
 - Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`), la sezione `stakeholder-register` di `TAILORING.md`, il registro delle decisioni, il registro del team, il registro delle modifiche, i verbali di riunione e i documenti di progetto, oltre agli strumenti di progetto elencati in `TOOLS.md` per funzionalità (documenti, riunioni).
-- Scrive `STAKEHOLDERS.md` nel formato definito in [`shared/registers/stakeholders.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/stakeholders.md) e, una sola volta e con il tuo consenso, la riga `Stakeholder register` in `PROJECT.md`.
+- Scrive `STAKEHOLDERS.md` nel formato definito in [`shared/registers/stakeholders.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/stakeholders.md) e, una sola volta e con il tuo consenso, la riga `Stakeholder register` in `PROJECT.md`.
 - Riceve in handoff le modifiche da altre skill (ad esempio da `/pm-skills:project-charter`), le verifica secondo le proprie regole e restituisce gli ID assegnati.
 
 ## Requisiti

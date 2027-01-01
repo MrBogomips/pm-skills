@@ -13,7 +13,7 @@ registers are enough to start; the others are created when they are needed.
 ## The first day
 
 1. **Install the plugin** and open Claude Code in the project's folder:
-   [Install and get started](../README.md#installation).
+   [Install and get started](../plugins/pm-skills/README.md#installation).
 2. **Run `/pm-skills:project-setup`.** It reads what is already there, such as the README, the git remotes and the tools it can
 reach, and proposes `PROJECT.md` and `TOOLS.md`. You can stop after any section and go on another day.
 3. **Ask "set up the team register".** If a list of the people already exists, `team-register` imports it. Then, if

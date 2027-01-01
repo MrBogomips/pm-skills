@@ -1,5 +1,5 @@
 {
-  "product": ["../skills/*/SKILL.md", "../agents/*.md"],
+  "product": ["../plugins/pm-skills/skills/*/SKILL.md", "../plugins/pm-skills/agents/*.md"],
   "relations": "src/data/relations.json",
   "otherProducts": [{ "name": "Monday.com" }]
 }

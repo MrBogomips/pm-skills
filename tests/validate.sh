@@ -7,13 +7,13 @@
 # skill without its README.md or its
 # Extension points section, a description over the design limit, a malformed glossary or a skill that does not
 # point to it, and (when PM_SKILLS_FORBIDDEN_TERMS names a local file of terms) client names in the public
-# repository.
+# repository. The plugin lives in plugins/<name>/, because an install copies its whole folder: a plugin, or a folder
+# of one, anywhere else is an error, and so is anything in the plugin's folder that it does not ship.
 #
 # Usage: bash tests/validate.sh [repo-root]    (requires jq; bash 3.2 compatible)
 set -euo pipefail
 
 ROOT="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
-MANIFEST="$ROOT/.claude-plugin/plugin.json"
 RESERVED_PREFIX_RE='^(claude|anthropic|anthropics|cc-plugin)-'
 NAME_RE='^[a-z0-9]+(-[a-z0-9]+)*$'
 SEMVER_RE='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'
@@ -21,6 +21,7 @@ MAX_NAME=64
 MAX_DESCRIPTION=400
 EXTENSION_POINTS_RE='^(format|scale|rules|steps|terms)$'
 GUIDE_AREA_RE='^(plugin|governance|scope|schedule|finance|stakeholders|resources|risk)$'
+SHIPPED_RE='^(\.claude-plugin|skills|agents|hooks|shared|README\.md|LICENSE)$'
 ERRORS=0
 
 error() { echo "ERROR: $*"; ERRORS=$((ERRORS + 1)); }
@@ -69,6 +70,33 @@ check_component() {
     fi
 }
 
+# The plugin is the only folder in plugins/. Sets PLUGIN_DIR, REL (its path in the repository) and MANIFEST.
+find_plugin() {
+    local m d entry count=0
+    for m in "$ROOT"/.claude-plugin/plugin.json "$ROOT"/*/.claude-plugin/plugin.json; do
+        if [[ -f "$m" ]]; then error "PLUGIN OUTSIDE plugins/ ${m#"$ROOT"/}: move the plugin to plugins/<name>/, because its whole folder is installed"; fi
+    done
+    for m in "$ROOT"/.claude-plugin/marketplace.json "$ROOT"/*/.claude-plugin/marketplace.json "$ROOT"/plugins/*/.claude-plugin/marketplace.json; do
+        if [[ -f "$m" ]]; then error "STRAY ${m#"$ROOT"/}: the marketplace lives in its own repository"; fi
+    done
+    for d in skills agents hooks shared; do
+        if [[ -d "$ROOT/$d" ]]; then error "OUTSIDE plugins/ $d/: the plugin does not ship it, move it to plugins/<name>/$d/"; fi
+    done
+    for d in "$ROOT"/plugins/*/; do
+        [[ -d "$d" ]] || continue
+        count=$((count + 1)); PLUGIN_DIR="${d%/}"
+    done
+    [[ $count -eq 1 ]] || fatal "one plugin expected in plugins/, found $count"
+    REL="${PLUGIN_DIR#"$ROOT"/}"
+    MANIFEST="$PLUGIN_DIR/.claude-plugin/plugin.json"
+    for entry in "$PLUGIN_DIR"/* "$PLUGIN_DIR"/.[!.]*; do
+        [[ -e "$entry" ]] || continue
+        entry="$(basename "$entry")"
+        if [[ "$entry" == .DS_Store || "$entry" =~ $SHIPPED_RE ]]; then continue; fi
+        error "NOT SHIPPED $REL/$entry: an install would copy it; keep it outside the plugin, or add it to SHIPPED_RE"
+    done
+}
+
 check_plugin() {
     local name version
     name="$(jq -r '.name // empty' "$MANIFEST")"
@@ -81,13 +109,13 @@ check_plugin() {
     elif [[ "$name" =~ $RESERVED_PREFIX_RE ]]; then
         error "plugin.json: name '$name' starts with a reserved prefix (claude-, anthropic-, anthropics-, cc-plugin-)"
     fi
+    if [[ -n "$name" && "$name" != "$(basename "$PLUGIN_DIR")" ]]; then
+        error "NAME MISMATCH $REL: the plugin's name '$name' differs from the folder '$(basename "$PLUGIN_DIR")'"
+    fi
     if ! [[ "$version" =~ $SEMVER_RE ]]; then error "plugin.json: version '$version' is not semver"; fi
     if [[ -z "$(jq -r '.description // empty' "$MANIFEST")" ]]; then error "plugin.json: description missing"; fi
     if jq -e 'has("skills")' "$MANIFEST" >/dev/null; then
         error "plugin.json: remove the skills field, so Claude Code loads every skill under skills/"
-    fi
-    if [[ -e "$ROOT/.claude-plugin/marketplace.json" ]]; then
-        error "STRAY marketplace.json next to plugin.json: the marketplace lives in its own repository"
     fi
 }
 
@@ -120,16 +148,16 @@ check_extension_points() {
 check_skills() {
     local d
     SKILLS=0
-    for d in "$ROOT"/skills/*/; do
+    for d in "$PLUGIN_DIR"/skills/*/; do
         [[ -d "$d" ]] || continue
         d="${d%/}"
         SKILLS=$((SKILLS + 1))
-        if [[ ! -f "$d/SKILL.md" ]]; then error "MISSING skills/$(basename "$d")/SKILL.md"; continue; fi
-        check_component "$d/SKILL.md" "skills/$(basename "$d")/SKILL.md" "$(basename "$d")"
-        check_extension_points "$d/SKILL.md" "skills/$(basename "$d")/SKILL.md"
-        if [[ ! -f "$d/README.md" ]]; then error "MISSING skills/$(basename "$d")/README.md"; fi
-        if [[ -f "$ROOT/shared/glossary/it.md" ]] && ! grep -qF 'shared/glossary/it.md' "$d/SKILL.md"; then
-            error "skills/$(basename "$d")/SKILL.md: no Italian line pointing to shared/glossary/it.md"
+        if [[ ! -f "$d/SKILL.md" ]]; then error "MISSING $REL/skills/$(basename "$d")/SKILL.md"; continue; fi
+        check_component "$d/SKILL.md" "$REL/skills/$(basename "$d")/SKILL.md" "$(basename "$d")"
+        check_extension_points "$d/SKILL.md" "$REL/skills/$(basename "$d")/SKILL.md"
+        if [[ ! -f "$d/README.md" ]]; then error "MISSING $REL/skills/$(basename "$d")/README.md"; fi
+        if [[ -f "$PLUGIN_DIR/shared/glossary/it.md" ]] && ! grep -qF 'shared/glossary/it.md' "$d/SKILL.md"; then
+            error "$REL/skills/$(basename "$d")/SKILL.md: no Italian line pointing to shared/glossary/it.md"
         fi
     done
 }
@@ -137,23 +165,23 @@ check_skills() {
 check_agents() {
     local f
     AGENTS=0
-    for f in "$ROOT"/agents/*.md; do
+    for f in "$PLUGIN_DIR"/agents/*.md; do
         [[ -f "$f" ]] || continue
         AGENTS=$((AGENTS + 1))
-        check_component "$f" "agents/$(basename "$f")" "$(basename "$f" .md)"
+        check_component "$f" "$REL/agents/$(basename "$f")" "$(basename "$f" .md)"
     done
 }
 
 check_hooks() {
-    local f="$ROOT/hooks/hooks.json" script
+    local f="$PLUGIN_DIR/hooks/hooks.json" script
     [[ -f "$f" ]] || return 0
-    if ! jq empty "$f" 2>/dev/null; then error "hooks/hooks.json: not valid JSON"; return; fi
-    if ! jq -e '.hooks | type == "object"' "$f" >/dev/null 2>&1; then error "hooks/hooks.json: no hooks object"; return; fi
+    if ! jq empty "$f" 2>/dev/null; then error "$REL/hooks/hooks.json: not valid JSON"; return; fi
+    if ! jq -e '.hooks | type == "object"' "$f" >/dev/null 2>&1; then error "$REL/hooks/hooks.json: no hooks object"; return; fi
     if jq -e '.hooks | has("UserPromptSubmit")' "$f" >/dev/null 2>&1; then
-        error "hooks/hooks.json: no UserPromptSubmit hook, it would run on every prompt"
+        error "$REL/hooks/hooks.json: no UserPromptSubmit hook, it would run on every prompt"
     fi
     while IFS= read -r script; do
-        if [[ -n "$script" && ! -f "$ROOT/$script" ]]; then error "hooks/hooks.json: no such script $script"; fi
+        if [[ -n "$script" && ! -f "$PLUGIN_DIR/$script" ]]; then error "$REL/hooks/hooks.json: no such script $script"; fi
     done <<< "$(jq -r '.. | objects | .command // empty | strings' "$f" \
         | grep -oE 'CLAUDE_PLUGIN_ROOT\}?"?/[A-Za-z0-9_./-]+' | sed 's|^[^/]*/||' | grep -E '\.(py|sh)$' || true)"
 }
@@ -162,9 +190,9 @@ check_hooks() {
 # first two filled, and no English term twice in the same file.
 check_glossaries() {
     local f rel problems
-    for f in "$ROOT"/shared/glossary/*.md; do
+    for f in "$PLUGIN_DIR"/shared/glossary/*.md; do
         [[ -f "$f" ]] || continue
-        rel="shared/glossary/$(basename "$f")"
+        rel="$REL/shared/glossary/$(basename "$f")"
         problems="$(awk '
             function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
             /^\|/ {
@@ -189,25 +217,25 @@ check_glossaries() {
 # keeper adds its own declaration line to PROJECT.md).
 check_keepers() {
     local f rel keeper script s
-    for f in "$ROOT"/shared/registers/*.md; do
+    for f in "$PLUGIN_DIR"/shared/registers/*.md; do
         [[ -f "$f" ]] || continue
-        rel="shared/registers/$(basename "$f")"
+        rel="$REL/shared/registers/$(basename "$f")"
         keeper="$(sed -n 's/^Kept by: `\([a-z0-9-]*\)`.*/\1/p' "$f" | head -1)"
         [[ -n "$keeper" ]] || continue
-        if [[ ! -d "$ROOT/skills/$keeper" ]]; then error "$rel: keeper '$keeper' is not a skill of the plugin"; fi
+        if [[ ! -d "$PLUGIN_DIR/skills/$keeper" ]]; then error "$rel: keeper '$keeper' is not a skill of the plugin"; fi
         script="$(grep -oE 'shared/scripts/[a-z_]+_register\.py' "$f" | head -1 | sed 's|.*/||' || true)"
         if [[ -z "$script" || "$script" == "project_register.py" ]]; then continue; fi
-        for s in "$ROOT"/skills/*/SKILL.md; do
+        for s in "$PLUGIN_DIR"/skills/*/SKILL.md; do
             [[ -f "$s" ]] || continue
             if [[ "$(basename "$(dirname "$s")")" == "$keeper" ]]; then continue; fi
             if grep -qE "${script//./\\.}\"? validate" "$s"; then
-                error "skills/$(basename "$(dirname "$s")")/SKILL.md runs $script, but only '$keeper' keeps that register: hand off (shared/handoff.md)"
+                error "$REL/skills/$(basename "$(dirname "$s")")/SKILL.md runs $script, but only '$keeper' keeps that register: hand off (shared/handoff.md)"
             fi
         done
     done
 }
 
-# The user guide in docs/: every page has a frontmatter with title, description, area and type, and README.md, which
+# The user guide in docs/: every page has a frontmatter with title, description, area and type, and the plugin's README.md, which
 # gives the site its list of skills, names every skill of the plugin. Skipped when the repository has no docs/ folder.
 check_user_guide() {
     local f rel title description area type d name
@@ -226,11 +254,11 @@ check_user_guide() {
         fi
         if ! [[ "$type" =~ ^(concept|operational)$ ]]; then error "$rel: type '$type' must be concept or operational"; fi
     done <<< "$(find "$ROOT/docs" -name '*.md' -type f | sort)"
-    if [[ ! -f "$ROOT/README.md" ]]; then error "MISSING README.md: it lists every skill"; return; fi
-    for d in "$ROOT"/skills/*/; do
+    if [[ ! -f "$PLUGIN_DIR/README.md" ]]; then error "MISSING $REL/README.md: it lists every skill"; return; fi
+    for d in "$PLUGIN_DIR"/skills/*/; do
         [[ -d "$d" ]] || continue
         name="$(basename "$d")"
-        if ! grep -qF "\`$name\`" "$ROOT/README.md"; then error "README.md: skill '$name' is not listed"; fi
+        if ! grep -qF "\`$name\`" "$PLUGIN_DIR/README.md"; then error "$REL/README.md: skill '$name' is not listed"; fi
     done
 }
 
@@ -262,6 +290,7 @@ check_forbidden_terms() {
 }
 
 command -v jq >/dev/null 2>&1 || fatal "jq is required (brew install jq / apt-get install jq)"
+find_plugin
 [[ -f "$MANIFEST" ]] || fatal "missing $MANIFEST"
 jq empty "$MANIFEST" 2>/dev/null || fatal "plugin.json is not valid JSON"
 jq -e 'type == "object"' "$MANIFEST" >/dev/null || fatal "plugin.json must be a JSON object"

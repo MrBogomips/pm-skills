@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { FIGURES, forecast } from "../../../scripts/forecast.mjs";
 import { FRIDAY, registers, SAID, todo } from "./week.mjs";
 
-const scripts = fileURLToPath(new URL("../../../../shared/scripts/", import.meta.url));
+const scripts = fileURLToPath(new URL("../../../../plugins/pm-skills/shared/scripts/", import.meta.url));
 const python = (script, ...args) => execFileSync("python3", [join(scripts, script), ...args], { encoding: "utf8" });
 const PROJECT = `# Project
 

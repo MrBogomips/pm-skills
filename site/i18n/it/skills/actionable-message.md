@@ -1,5 +1,5 @@
 ---
-source: "skills/actionable-message/README.md"
+source: "plugins/pm-skills/skills/actionable-message/README.md"
 sourceHash: "a5ffaf3838c36cc1"
 title: "Guida alla skill actionable-message"
 description: "Scrive o riscrive email e messaggi di chat in cui ogni richiesta indica owner, azione, scadenza, riferimenti e contatto; invia solo dopo conferma."

@@ -1,6 +1,6 @@
 ---
-source: "skills/release-plan/README.md"
-sourceHash: "43f173273ea2c4a4"
+source: "plugins/pm-skills/skills/release-plan/README.md"
+sourceHash: "c5a05a0a83e21961"
 title: "Guida alla skill release-plan"
 description: "Crea il piano di rilascio con obiettivo, date al 50/85/95% e ambito diviso in probabile, a rischio e improbabile secondo la previsione del throughput."
 ---
@@ -36,7 +36,7 @@ Chiedi con parole tue ("piano di rilascio", "pianifica il rilascio") oppure eseg
 ## Input e output
 
 - Legge `PROJECT.md` (Definition of Done, Definition of Workflow, convenzioni di denominazione, lingua, registri), `TAILORING.md`, `CHANGES.md`, `DECISIONS.md`, `RISKS.md`, `CAPACITY.md`, l'ultima roadmap e il piano precedente. Legge anche gli strumenti per le issue e i rilasci tramite `TOOLS.md`, usando l'agente `flow-data-scout` per lo storico.
-- Scrive uno snapshot, dopo la tua conferma, nella cartella dei dati di flusso (predefinita: `flow/`) e un piano nella cartella dei documenti della sezione Working documents del progetto, con il nome assegnato tramite `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/release-plan.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/release-plan.md).
+- Scrive uno snapshot, dopo la tua conferma, nella cartella dei dati di flusso (predefinita: `flow/`) e un piano nella cartella dei documenti della sezione Working documents del progetto, con il nome assegnato tramite `shared/scripts/doc_naming.py` e nel formato di [`shared/documents/release-plan.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/release-plan.md).
 - Non modifica nulla negli strumenti.
 
 ## Requisiti

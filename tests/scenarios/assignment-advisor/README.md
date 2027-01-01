@@ -1,6 +1,6 @@
 # Scenarios: assignment-advisor
 
-Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless) in a throwaway git repository. The
+Manual checks of the skill, run with `claude --plugin-dir <repo>/plugins/pm-skills` (or headless) in a throwaway git repository. The
 register is built at run time; never commit real names.
 
 ## Setup

@@ -3,6 +3,7 @@
 The goals, principles and patterns behind every skill, agent and hook of `pm-skills`. Read this file before adding
 or changing one. `AGENTS.md` holds the operational rules (layout, confidentiality, version, verification); this file
 says what to build and why. A rule lives in one of the two files, never in both.
+Paths such as `shared/` and `skills/` are those of the plugin's folder, `plugins/pm-skills/`.
 
 ## Goals
 

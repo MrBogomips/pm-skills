@@ -9,7 +9,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from _support import REPO, SCRIPTS, fixture_text
+from _support import PLUGIN, SCRIPTS, fixture_text
 
 import capacity_register as cr
 import changes_register as ch
@@ -178,7 +178,7 @@ class TailoringRegister(ErrorAssertions):
         self.assertError(tl.parse(text, POINTS)[1], 15, "has no rule")
 
     def test_declared_points_reads_the_skills(self):
-        points = tl.declared_points(REPO)
+        points = tl.declared_points(PLUGIN)
         self.assertIn("risk-register", points)
         self.assertTrue(set(points["risk-register"]) <= set(tl.POINTS))
 

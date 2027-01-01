@@ -6,7 +6,8 @@ The rules for every coding agent working in this repository.
 
 `pm-skills` is one Claude Code plugin: skills, agents and hooks that support everyday project management work on
 any project, optimized for software. It is listed in the `mrbogomips` marketplace, which lives in its own repository
-(`MrBogomips/claude-plugins`) and reads the version from `.claude-plugin/plugin.json`:
+(`MrBogomips/claude-plugins`) and reads the version from
+`plugins/pm-skills/.claude-plugin/plugin.json`:
 `/plugin marketplace add MrBogomips/claude-plugins`, then `/plugin install pm-skills@mrbogomips`. Skills are invoked
 as `/pm-skills:<name>`.
 
@@ -29,21 +30,31 @@ warns when it is not; set it before every pull request.
 
 ## Layout
 
+The plugin lives in `plugins/pm-skills/`, because an install copies the plugin's whole folder and no file can be left
+out. Only what users receive goes there; `tests/validate.sh` refuses anything else in it, and a plugin or a `skills/`,
+`agents/`, `hooks/` or `shared/` folder outside it. The documents of this repository write the paths of the plugin's files
+from that folder: `shared/handoff.md` is `plugins/pm-skills/shared/handoff.md`.
+
 ```
-.claude-plugin/plugin.json          the plugin manifest: no `skills` field, no marketplace.json
-skills/<name>/SKILL.md              one directory per skill, with its README.md and references/ if needed
-agents/<name>.md                    subagents of the plugin
-hooks/hooks.json, hooks/*.py        hooks and their scripts
-shared/registers/<register>.md      the format of each project register: the single source, read by skills
-shared/documents/<type>.md          the format of each document type, and common.md for what they share
-shared/tools/<tool>.md              known pitfalls of a tool reached by several skills or agents
-shared/glossary/<language>.md       the plugin's terms in another language and back (it.md for Italian)
-shared/handoff.md                   the keeper of each register and how other skills hand changes off to it
-shared/integration-contract.md      what a project skill must respect to work with the plugin
-shared/scripts/                     Python stdlib scripts shared by skills and hooks
+plugins/pm-skills/                  the plugin: all that an install copies
+  README.md                         the plugin's page: the site builds its list of skills and install page from it
+  LICENSE                           a copy of the one in the root
+  .claude-plugin/plugin.json        the plugin manifest: no `skills` field, no marketplace.json
+  skills/<name>/SKILL.md            one directory per skill, with its README.md and references/ if needed
+  agents/<name>.md                  subagents of the plugin
+  hooks/hooks.json, hooks/*.py      hooks and their scripts
+  shared/registers/<register>.md    the format of each project register: the single source, read by skills
+  shared/documents/<type>.md        the format of each document type, and common.md for what they share
+  shared/tools/<tool>.md            known pitfalls of a tool reached by several skills or agents
+  shared/glossary/<language>.md     the plugin's terms in another language and back (it.md for Italian)
+  shared/handoff.md                 the keeper of each register and how other skills hand changes off to it
+  shared/integration-contract.md    what a project skill must respect to work with the plugin
+  shared/scripts/                   Python stdlib scripts shared by skills and hooks
+README.md                           what the repository is, with a link to the plugin's page
 tests/                              validate.sh, selftest.sh, Python unit tests, fixtures/, scenarios/
 docs/                               the user guide, which the site publishes: principles, patterns and practices
 .claude/agents/, .claude/skills/    the repository harness: not part of the plugin (below)
+site/                               the website (see site/README.md)
 ```
 
 ## Repository harness
@@ -54,7 +65,7 @@ Two kinds of skills and agents live in this repository, and they never mix:
   this repository.
 - **The harness**: `.claude/agents/` and `.claude/skills/`, which help maintain and evolve the plugin. Claude Code
   loads them in sessions opened in this repository; the plugin never loads them and users never receive them. They
-  follow the writing rules below, but are not listed in `README.md`, the coverage map or the user guide.
+  follow the writing rules below, but are not listed in the plugin's `README.md`, the coverage map or the user guide.
 
 | Harness component | What it does |
 |---|---|
@@ -75,7 +86,7 @@ type: concept           # concept (why and how it works) or operational (how to 
 ---
 ```
 
-The components table of `README.md` lists every skill, and the validator checks that none is missing.
+The components table of the plugin's `README.md` lists every skill, and the validator checks that none is missing.
 `site/src/data/relations.json` says what every skill and agent reads, writes and works with; the site builds "Works with"
 and the view of the relations from it, and `tests/test_relations.py` fails when the plugin and the file differ.
 
@@ -108,16 +119,15 @@ From the repository root (requires `jq`):
 bash tests/selftest.sh                                  # the validator's own tests
 PM_SKILLS_FORBIDDEN_TERMS=<local file> bash tests/validate.sh   # plugin structure and confidentiality
 python3 -m unittest discover -s tests -p 'test_*.py'    # shared scripts and hooks (also with /usr/bin/python3)
-claude plugin validate . --strict                       # manifest schema
+claude plugin validate plugins/pm-skills --strict       # manifest schema
 ```
 
 Skills and agents are checked with the manual scenarios in `tests/scenarios/<component>/`. To try the plugin without
-installing it: `claude --plugin-dir .`.
+installing it: `claude --plugin-dir plugins/pm-skills`.
 
 ## Working documents
 
-- **Authoritative**: `DESIGN.md`, `skills/`, `agents/`, `hooks/`, `shared/`, `docs/` and
-  `.claude-plugin/plugin.json`.
+- **Authoritative**: `DESIGN.md`, `docs/` and `plugins/pm-skills/`.
 - **AI working material** (brainstorms, plans, decision logs) stays in the session scratchpad; nothing is written to
   the repository for it. Tool defaults such as `docs/superpowers/...` follow this rule too.
 

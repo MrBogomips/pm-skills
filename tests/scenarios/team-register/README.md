@@ -1,6 +1,6 @@
 # Scenarios: team-register
 
-Manual checks of the skill, run with `claude --plugin-dir <repo>` (or headless, `claude -p --plugin-dir <repo> --
+Manual checks of the skill, run with `claude --plugin-dir <repo>/plugins/pm-skills` (or headless, `claude -p --plugin-dir <repo>/plugins/pm-skills --
 "<prompt>"`) in a throwaway git repository. The team is invented; never commit real names.
 
 ## Setup

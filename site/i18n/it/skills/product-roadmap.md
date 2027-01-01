@@ -1,6 +1,6 @@
 ---
-source: "skills/product-roadmap/README.md"
-sourceHash: "43dd2562d6ac7eb5"
+source: "plugins/pm-skills/skills/product-roadmap/README.md"
+sourceHash: "f952f519b1c72621"
 title: "Guida alla skill product-roadmap"
 description: "Redige e aggiorna la roadmap di prodotto (Product Goal, temi, orizzonti temporali) collegata a epic e rilasci, distinguendo gli impegni dalle intenzioni."
 ---
@@ -44,7 +44,7 @@ Fai la richiesta con parole tue ("roadmap di prodotto", "aggiorna la roadmap", "
 ## Input e output
 
 - Legge `PROJECT.md` (dichiarato in `AGENTS.md` o `CLAUDE.md`) e la sezione `product-roadmap` di `TAILORING.md`; il registro delle decisioni, il registro delle modifiche e il registro dei rischi; le epic (tramite la funzionalità di gestione delle issue), i rilasci e le milestone (tramite le funzionalità di gestione dei rilasci e del cronoprogramma in `TOOLS.md`), oltre alla roadmap precedente.
-- Scrive la roadmap nel formato di [`shared/documents/product-roadmap.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/product-roadmap.md), con nome e versione secondo le convenzioni del progetto, nella posizione indicata dalla sezione Working documents.
+- Scrive la roadmap nel formato di [`shared/documents/product-roadmap.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/product-roadmap.md), con nome e versione secondo le convenzioni del progetto, nella posizione indicata dalla sezione Working documents.
 
 ## Requisiti
 

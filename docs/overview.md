@@ -39,7 +39,7 @@ The rest is in [Principles](principles.md).
 
 | If… | Start from |
 |---|---|
-| the project starts now | [Install and get started](../README.md#installation), then `project-charter` |
+| the project starts now | [Install and get started](../plugins/pm-skills/README.md#installation), then `project-charter` |
 | the project is already under way | [A project already under way](running-project.md) |
 | you want to see how it works first | [A week with Acme Portal](a-week.md) |
-| you already have a job in mind | [Every skill](../README.md#included-components) |
+| you already have a job in mind | [Every skill](../plugins/pm-skills/README.md#included-components) |

@@ -1,6 +1,6 @@
 ---
-source: "skills/pm-coach/README.md"
-sourceHash: "08d6f22d28295b65"
+source: "plugins/pm-skills/skills/pm-coach/README.md"
+sourceHash: "771641ff1eeafcc8"
 title: "Guida alla skill pm-coach"
 description: "Un coach che legge i registri del progetto, fa qualche domanda e offre consigli ragionati, una risposta diretta o domande socratiche."
 ---
@@ -43,7 +43,7 @@ Esegui `/pm-skills:pm-coach` e descrivi la situazione con parole tue ("come dovr
 
 ## Input e output
 
-- Legge il registro di progetto dichiarato come `` - Project register: `PROJECT.md` `` in `AGENTS.md` (o `CLAUDE.md`), i registri elencati lì che riguardano la domanda, la Definition of Done o la Definition of Workflow quando sono rilevanti e i file che indichi. I formati si trovano in [`shared/registers/`](https://github.com/MrBogomips/pm-skills/tree/main/shared/registers/).
+- Legge il registro di progetto dichiarato come `` - Project register: `PROJECT.md` `` in `AGENTS.md` (o `CLAUDE.md`), i registri elencati lì che riguardano la domanda, la Definition of Done o la Definition of Workflow quando sono rilevanti e i file che indichi. I formati si trovano in [`shared/registers/`](https://github.com/MrBogomips/pm-skills/tree/main/plugins/pm-skills/shared/registers/).
 - Legge la propria sezione in `TAILORING.md`: `rules` (la governance che i consigli devono rispettare) e `terms` (il vocabolario del progetto).
 - Restituisce i consigli solo nella conversazione. Non scrive alcun file e non scrive nulla nei sistemi esterni.
 

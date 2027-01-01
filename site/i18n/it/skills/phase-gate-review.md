@@ -1,6 +1,6 @@
 ---
-source: "skills/phase-gate-review/README.md"
-sourceHash: "9741f9336bcc888c"
+source: "plugins/pm-skills/skills/phase-gate-review/README.md"
+sourceHash: "a4633a744fe92d50"
 title: "Guida alla skill phase-gate-review"
 description: "Gestisce GATES.md, prepara le revisioni dei gate valutando ogni criterio in base alle evidenze e registra l'esito solo dopo che chi decide si è espresso."
 ---
@@ -36,7 +36,7 @@ Formula la richiesta con parole tue ("gate di fase", "go/no-go", "possiamo chiud
 ## Input e output
 
 - Legge `PROJECT.md`, `TAILORING.md`, `GATES.md`, il registro dei rischi, il registro delle modifiche, il registro delle decisioni, il cronoprogramma, il registro del budget, la matrice RACI, il project charter, il piano di rilascio, le revisioni precedenti e gli strumenti `ci`, `releases`, `issues` e `incidents` tramite `TOOLS.md`.
-- Scrive `GATES.md` nel formato di [`shared/registers/gates.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/gates.md), convalidato da `shared/scripts/gates_register.py`, e le revisioni di fase nel formato di [`shared/documents/phase-gate-review.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/phase-gate-review.md).
+- Scrive `GATES.md` nel formato di [`shared/registers/gates.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/gates.md), convalidato da `shared/scripts/gates_register.py`, e le revisioni di fase nel formato di [`shared/documents/phase-gate-review.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/phase-gate-review.md).
 - Salva i documenti di revisione nella cartella della sezione Working documents del progetto, come bozze fino all'emissione.
 - Riceve in handoff le modifiche da altre skill (ad esempio da `/pm-skills:project-charter`), le verifica rispetto alle proprie regole e riporta gli ID dei gate e degli esiti che ha assegnato.
 

@@ -1,6 +1,6 @@
 ---
-source: "skills/schedule-check/README.md"
-sourceHash: "8f08b61af4b62297"
+source: "plugins/pm-skills/skills/schedule-check/README.md"
+sourceHash: "10e7e1e694c75b86"
 title: "Guida alla skill schedule-check"
 description: "Da SCHEDULE.md o dallo strumento di cronoprogramma calcola cammino critico, margine e slittamento sulla baseline approvata col calendario di progetto."
 ---
@@ -44,7 +44,7 @@ Chiedi con parole tue ("cammino critico", "siamo in ritardo", "slittamento rispe
 ## Input e output
 
 - Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), la sezione `schedule-check` di `TAILORING.md`, il registro della capacità (giorni lavorativi), il registro delle modifiche e gli strumenti per cronoprogramma, issue e rilasci elencati in `TOOLS.md`.
-- Scrive `SCHEDULE.md` nel formato di [`shared/registers/schedule.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/schedule.md) e, una sola volta e con il tuo consenso, la riga `Schedule register` in `PROJECT.md`.
+- Scrive `SCHEDULE.md` nel formato di [`shared/registers/schedule.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/schedule.md) e, una sola volta e con il tuo consenso, la riga `Schedule register` in `PROJECT.md`.
 - Non scrive mai nello strumento per il cronoprogramma.
 - Riceve le modifiche in handoff da altre skill (ad esempio da `/pm-skills:wbs-builder`), le verifica secondo le proprie regole e riporta gli ID delle attività o la baseline che ha assegnato.
 

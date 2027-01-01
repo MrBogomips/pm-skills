@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from _support import REPO, SCRIPTS  # noqa: F401  (puts shared/scripts on sys.path)
+from _support import PLUGIN, SCRIPTS  # noqa: F401  (puts shared/scripts on sys.path)
 
 import message_markdown as mm
 import message_render as mr
@@ -187,7 +187,7 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(mr.render_slack(mm.parse("**a****b**")), "*ab*\n")
 
     def test_formats_examples_render(self):
-        text = (REPO / "skills" / "actionable-message" / "references" / "formats.md").read_text(encoding="utf-8")
+        text = (PLUGIN / "skills" / "actionable-message" / "references" / "formats.md").read_text(encoding="utf-8")
         examples = re.findall(r"^```markdown\n(.*?)^```$", text, flags=re.S | re.M)
         self.assertGreaterEqual(len(examples), 3)
         for example in examples:

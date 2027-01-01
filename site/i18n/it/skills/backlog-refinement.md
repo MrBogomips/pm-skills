@@ -1,5 +1,5 @@
 ---
-source: "skills/backlog-refinement/README.md"
+source: "plugins/pm-skills/skills/backlog-refinement/README.md"
 sourceHash: "7bca93de3694ec53"
 title: "Guida alla skill backlog-refinement"
 description: "Verifica che gli elementi in cima al backlog siano pronti, propone come suddividerli, suggerisce un ordine motivato e segnala quelli obsoleti o duplicati."

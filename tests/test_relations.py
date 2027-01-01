@@ -10,7 +10,7 @@ import json
 import re
 import unittest
 
-from _support import REPO
+from _support import PLUGIN, REPO
 
 DATA = json.loads((REPO / "site" / "src" / "data" / "relations.json").read_text(encoding="utf-8"))
 TOOLS = DATA["tools"]
@@ -38,8 +38,8 @@ EVERYWHERE = {"project-setup"}
 
 
 def product():
-    skills = {p.parent.name: p for p in (REPO / "skills").glob("*/SKILL.md")}
-    agents = {p.stem: p for p in (REPO / "agents").glob("*.md")}
+    skills = {p.parent.name: p for p in (PLUGIN / "skills").glob("*/SKILL.md")}
+    agents = {p.stem: p for p in (PLUGIN / "agents").glob("*.md")}
     return {name: re.sub(r"\s+", " ", path.read_text(encoding="utf-8")) for name, path in {**skills, **agents}.items()}
 
 
@@ -60,11 +60,11 @@ def related(entry):
 class RelationsMatchThePlugin(unittest.TestCase):
     def test_every_skill_and_agent_has_an_entry(self):
         self.assertEqual(sorted(TOOLS), sorted(PRODUCT))
-        agents = {p.stem for p in (REPO / "agents").glob("*.md")}
+        agents = {p.stem for p in (PLUGIN / "agents").glob("*.md")}
         self.assertEqual({name for name, entry in TOOLS.items() if entry.get("agent")}, agents)
 
     def test_registers_and_keepers_are_those_of_the_formats(self):
-        rows = re.findall(r"^\| [^|]+ \| `(\w+\.md)` \| `([\w-]+)` \|$", (REPO / "shared" / "handoff.md").read_text(encoding="utf-8"), re.M)
+        rows = re.findall(r"^\| [^|]+ \| `(\w+\.md)` \| `([\w-]+)` \|$", (PLUGIN / "shared" / "handoff.md").read_text(encoding="utf-8"), re.M)
         self.assertEqual({register: r["keeper"] for register, r in REGISTERS.items()}, dict(rows))
         for name, entry in TOOLS.items():
             kept = sorted(register for register, r in REGISTERS.items() if r["keeper"] == name)

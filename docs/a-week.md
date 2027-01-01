@@ -9,7 +9,7 @@ type: operational
 
 Acme Portal is an invented project, in the last weeks before its release. We follow the project manager from Monday to
 Friday: what they write, what they confirm, what they find on disk. The project is already set up; if yours is not, start
-from [Install and get started](../README.md#installation).
+from [Install and get started](../plugins/pm-skills/README.md#installation).
 
 | Day | What they write | Skill | Files that change |
 |---|---|---|---|

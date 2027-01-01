@@ -20,7 +20,7 @@ const page = skillContent("risk-register", README);
 
 const translation = (overrides = {}) =>
   renderTranslation({
-    source: "skills/risk-register/README.md",
+    source: "plugins/pm-skills/skills/risk-register/README.md",
     sourceHash: hashOf(page),
     title: TITLES.it(page.id),
     description: "Tiene RISKS.md, il registro di minacce e opportunità con valutazione, risposta e owner di ciascuna.",
@@ -61,7 +61,7 @@ test("the hash covers the description and the body, not the title", () => {
 
 test("a translation of another file, empty, or with metadata the gates reject, is invalid and falls back", () => {
   const invalid = (text) => translationState(page, text, "it/x.md");
-  assert.deepEqual(invalid(translation({ source: "README.md" })), { state: "invalid", problem: "it/x.md: source README.md, but the page comes from skills/risk-register/README.md" });
+  assert.deepEqual(invalid(translation({ source: "README.md" })), { state: "invalid", problem: "it/x.md: source README.md, but the page comes from plugins/pm-skills/skills/risk-register/README.md" });
   assert.match(invalid(translation({ description: "Troppo corta." })).problem, /it\/x\.md: description of 13 characters/);
   assert.equal(invalid(translation({ body: "" })).problem, "it/x.md: empty body");
   assert.throws(() => parseTranslation(translation({ description: "Troppo corta." }), "it/x.md"), /it\/x\.md: description of 13 characters/);
@@ -87,7 +87,7 @@ test("the translated page has the translation's title and description, Italian l
   const { translation: t } = translationState(page, translation(), "x");
   const out = translatedPage(page, t, "it", undefined);
   assert.match(out, /^---\ntitle: "Guida alla skill risk-register"\ndescription: "Tiene RISKS\.md/);
-  assert.match(out, /\neditUrl: "https:\/\/github\.com\/MrBogomips\/pm-skills\/edit\/main\/skills\/risk-register\/README\.md"\n/);
+  assert.match(out, /\neditUrl: "https:\/\/github\.com\/MrBogomips\/pm-skills\/edit\/main\/plugins\/pm-skills\/skills\/risk-register\/README\.md"\n/);
   assert.match(out, /\[estimate\]\(\/pm-skills\/it\/skills\/estimate\/\)/);
   assert.match(out, /## Perché/);
 });

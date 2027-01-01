@@ -1,6 +1,6 @@
 ---
-source: "skills/lessons-learned/README.md"
-sourceHash: "3ce6742f1695f440"
+source: "plugins/pm-skills/skills/lessons-learned/README.md"
+sourceHash: "6331b5d3e02ffc65"
 title: "Guida alla skill lessons-learned"
 description: "Scrive le lezioni apprese di un progetto o di una fase da retrospettive, gate, decisioni e rischi; sono basate su fatti, mai riferite alle persone."
 ---
@@ -36,7 +36,7 @@ Chiedi con parole tue ("lezioni apprese", "cosa abbiamo imparato") oppure esegui
 ## Input e output
 
 - Legge `PROJECT.md`, `TAILORING.md`, i registri dei gate, delle decisioni, delle modifiche, dei rischi, del budget e del team, il cronoprogramma, le retrospettive, le revisioni di fase e i report di avanzamento del periodo, oltre agli strumenti del progetto tramite `TOOLS.md`.
-- Scrive un documento di lezioni apprese nella cartella della sezione Working documents del progetto; assegna il nome tramite `shared/scripts/doc_naming.py` e usa il formato di [`shared/documents/lessons-learned.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/documents/lessons-learned.md).
+- Scrive un documento di lezioni apprese nella cartella della sezione Working documents del progetto; assegna il nome tramite `shared/scripts/doc_naming.py` e usa il formato di [`shared/documents/lessons-learned.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/documents/lessons-learned.md).
 
 ## Requisiti
 

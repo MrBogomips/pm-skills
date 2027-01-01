@@ -10,7 +10,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from _support import FIXTURES, HOOKS, REPO, fixture_text
+from _support import FIXTURES, HOOKS, PLUGIN, fixture_text
 
 import project_register as pr
 import registers
@@ -33,7 +33,7 @@ def make_project(tmp: str, declaration: str = "- Project register: `PROJECT.md`"
 
 
 def run_hook(script: str, project: Path, payload) -> subprocess.CompletedProcess:
-    env = {**os.environ, "CLAUDE_PROJECT_DIR": str(project), "CLAUDE_PLUGIN_ROOT": str(REPO)}
+    env = {**os.environ, "CLAUDE_PROJECT_DIR": str(project), "CLAUDE_PLUGIN_ROOT": str(PLUGIN)}
     stdin = payload if isinstance(payload, str) else json.dumps(payload)
     return subprocess.run([sys.executable, str(HOOKS / script)], input=stdin, env=env,
                           capture_output=True, text=True)

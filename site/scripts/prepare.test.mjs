@@ -28,9 +28,9 @@ test("rewriteLinks sends files to GitHub and skill READMEs to their pages, leavi
     "[x](../../y.md)",
     "```",
   ].join("\n");
-  const out = rewriteLinks(md, "skills/risk-register");
-  assert.match(out, /\(https:\/\/github\.com\/MrBogomips\/pm-skills\/blob\/main\/shared\/registers\/risks\.md#rules\)/);
-  assert.match(out, /\(https:\/\/github\.com\/MrBogomips\/pm-skills\/tree\/main\/shared\/registers\/\)/);
+  const out = rewriteLinks(md, "plugins/pm-skills/skills/risk-register");
+  assert.match(out, /\(https:\/\/github\.com\/MrBogomips\/pm-skills\/blob\/main\/plugins\/pm-skills\/shared\/registers\/risks\.md#rules\)/);
+  assert.match(out, /\(https:\/\/github\.com\/MrBogomips\/pm-skills\/tree\/main\/plugins\/pm-skills\/shared\/registers\/\)/);
   assert.match(out, /\[coach\]\(\/pm-skills\/skills\/pm-coach\/\)/);
   assert.match(out, /\(https:\/\/example\.com\/x\)/);
   assert.match(out, /\(#usage\)/);
@@ -38,12 +38,12 @@ test("rewriteLinks sends files to GitHub and skill READMEs to their pages, leavi
   assert.match(out, /\[x\]\(\.\.\/\.\.\/y\.md\)/);
 });
 
-test("rewriteLinks resolves links from the repository root", () => {
-  assert.equal(rewriteLinks("[s](skills/estimate/README.md) [g](docs/meetings.md#4-distribute) [d](DESIGN.md)", ""), "[s](/pm-skills/skills/estimate/) [g](/pm-skills/guide/meetings/#4-distribute) [d](https://github.com/MrBogomips/pm-skills/blob/main/DESIGN.md)");
+test("rewriteLinks resolves the links of the plugin's README, in its folder and out of it", () => {
+  assert.equal(rewriteLinks("[s](skills/estimate/README.md) [g](../../docs/meetings.md#4-distribute) [d](../../DESIGN.md)", "plugins/pm-skills"), "[s](/pm-skills/skills/estimate/) [g](/pm-skills/guide/meetings/#4-distribute) [d](https://github.com/MrBogomips/pm-skills/blob/main/DESIGN.md)");
 });
 
 test("rewriteLinks refuses a link that leaves the repository", () => {
-  assert.throws(() => rewriteLinks("[x](../../../etc.md)", "skills/a"), /leaves the repository/);
+  assert.throws(() => rewriteLinks("[x](../../../../../etc.md)", "plugins/pm-skills/skills/a"), /leaves the repository/);
 });
 
 const README = `---
@@ -63,7 +63,7 @@ test("skillPage writes front matter, drops the README title and keeps the body",
   const page = skillPage("risk-register", README, new Date("2026-11-20T10:00:00+01:00"));
   assert.match(page, /^---\ntitle: "The risk-register skill"\n/);
   assert.match(page, /\ndescription: "Keeps RISKS\.md, the register of threats and opportunities with their assessment, response and owner\."\n/);
-  assert.match(page, /\neditUrl: "https:\/\/github\.com\/MrBogomips\/pm-skills\/edit\/main\/skills\/risk-register\/README\.md"\n/);
+  assert.match(page, /\neditUrl: "https:\/\/github\.com\/MrBogomips\/pm-skills\/edit\/main\/plugins\/pm-skills\/skills\/risk-register\/README\.md"\n/);
   assert.match(page, /\nlastUpdated: 2026-11-20T09:00:00\.000Z\n/);
   assert.doesNotMatch(page, /^# risk-register/m);
   assert.match(page, /## Why\n\nBecause\./);
@@ -84,7 +84,7 @@ test("sections splits on level-2 headings only", () => {
 });
 
 test("startPage takes the install and use sections in order and fails on a missing one", () => {
-  const readme = `# p\n\n## Limitations\n\nL\n\n## Installation\n\nI\n\n## Hooks\n\nH\n\n## Quick start\n\nQ [g](docs/index.md)\n\n## Requirements\n\nR\n\n## License\n\nMIT\n`;
+  const readme = `# p\n\n## Limitations\n\nL\n\n## Installation\n\nI\n\n## Hooks\n\nH\n\n## Quick start\n\nQ [g](../../docs/index.md)\n\n## Requirements\n\nR\n\n## License\n\nMIT\n`;
   const page = startPage(readme, undefined);
   const order = START_SECTIONS.map((s) => page.indexOf(`## ${s}\n`));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
@@ -100,7 +100,7 @@ test("checkCatalog names skills missing on either side", () => {
 });
 
 test("skillsIndexPage keeps the components and the agents, with links to the skill pages", () => {
-  const readme = "# p\n\n## Included components\n\n| Skill | Domain |\n|---|---|\n| [`estimate`](skills/estimate/README.md) | Finance |\n\nSee the [guide](docs/index.md).\n\n## Agents\n\n- a\n";
+  const readme = "# p\n\n## Included components\n\n| Skill | Domain |\n|---|---|\n| [`estimate`](skills/estimate/README.md) | Finance |\n\nSee the [guide](../../docs/index.md).\n\n## Agents\n\n- a\n";
   const page = skillsIndexPage(readme, undefined);
   assert.match(page, /\[`estimate`\]\(\/pm-skills\/skills\/estimate\/\)/);
   assert.match(page, /\(\/pm-skills\/guide\/index\/\)/);
@@ -127,7 +127,7 @@ test("sections ignores headings in fenced code, of any fence, and refuses a dupl
 
 test("rewriteLinks leaves tilde and long backtick fences alone", () => {
   const md = "~~~\n[x](../a/README.md) <i>\n~~~\n````md\n[y](../b/README.md)\n````\n[z](../c/README.md)";
-  const out = rewriteLinks(md, "skills/s");
+  const out = rewriteLinks(md, "plugins/pm-skills/skills/s");
   assert.match(out, /\[x\]\(\.\.\/a\/README\.md\) <i>/);
   assert.match(out, /\[y\]\(\.\.\/b\/README\.md\)/);
   assert.match(out, /\[z\]\(\/pm-skills\/skills\/c\/\)/);
@@ -153,7 +153,7 @@ type: operational
 
 # Meetings
 
-See [the inbox](inbox.md), [install](../README.md#installation) and [every skill](../README.md#included-components).
+See [the inbox](inbox.md), [install](../plugins/pm-skills/README.md#installation) and [every skill](../plugins/pm-skills/README.md#included-components).
 
 <!-- site: MeetingDiagram -->
 

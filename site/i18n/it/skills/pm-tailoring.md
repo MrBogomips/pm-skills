@@ -1,6 +1,6 @@
 ---
-source: "skills/pm-tailoring/README.md"
-sourceHash: "807f33ef3a388f3a"
+source: "plugins/pm-skills/skills/pm-tailoring/README.md"
+sourceHash: "db8732750adb4547"
 title: "Guida alla skill pm-tailoring"
 description: "Adatta pm-skills al modo di lavorare del progetto con la modifica più leggera che basti allo scopo."
 ---
@@ -44,7 +44,7 @@ Esegui `/pm-skills:pm-tailoring` e descrivi l'esigenza. La skill si attiva solo 
 ## Input e output
 
 - Legge `PROJECT.md` (indicato in `AGENTS.md` o `CLAUDE.md`), `TAILORING.md`, `TOOLS.md`, la sezione Working documents e i punti di estensione dichiarati da ciascuna skill.
-- Sempre dopo la conferma, scrive le regole in `TAILORING.md` nel formato di [`shared/registers/tailoring.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/registers/tailoring.md), mostra le righe degli strumenti per `TOOLS.md` con il comando `/pm-skills:project-setup`, che esegui tu, salva i formati di progetto come template nel progetto e scrive le skill di progetto in `.claude/skills/` secondo [`shared/integration-contract.md`](https://github.com/MrBogomips/pm-skills/blob/main/shared/integration-contract.md).
+- Sempre dopo la conferma, scrive le regole in `TAILORING.md` nel formato di [`shared/registers/tailoring.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/registers/tailoring.md), mostra le righe degli strumenti per `TOOLS.md` con il comando `/pm-skills:project-setup`, che esegui tu, salva i formati di progetto come template nel progetto e scrive le skill di progetto in `.claude/skills/` secondo [`shared/integration-contract.md`](https://github.com/MrBogomips/pm-skills/blob/main/plugins/pm-skills/shared/integration-contract.md).
 
 ## Requisiti
 

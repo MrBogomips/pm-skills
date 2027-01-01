@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The figures of the forecast on the home page, computed by the plugin's own script (shared/scripts/forecast.py) from the
+// The figures of the forecast on the home page, computed by the plugin's own script (forecast.py) from the
 // invented history of src/components/home/week.mjs. They are committed, so that a build needs no Python; week.test.mjs runs the script
 // again and compares. After a change to the history or to the script: node scripts/forecast.mjs
 import { execFileSync } from "node:child_process";
@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GO_LIVE, ITEMS, SEED, snapshot, WEDNESDAY } from "../src/components/home/week.mjs";
 
-const scripts = fileURLToPath(new URL("../../shared/scripts/", import.meta.url));
+const scripts = fileURLToPath(new URL("../../plugins/pm-skills/shared/scripts/", import.meta.url));
 export const FIGURES = fileURLToPath(new URL("../src/components/home/forecast.json", import.meta.url));
 
 const run = (args) => execFileSync("python3", [join(scripts, "forecast.py"), ...args, "--started", "In Progress", "--finished", "Done", "--seed", String(SEED), "--today", WEDNESDAY], { encoding: "utf8" });
