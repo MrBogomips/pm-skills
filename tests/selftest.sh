@@ -180,9 +180,12 @@ printf '{}' > "$r/.claude-plugin/marketplace.json"
 expect_fail "marketplace.json at the repository root" "$d" "STRAY .claude-plugin/marketplace.json"
 
 for folder in skills agents hooks shared; do
-    d="$(new_repo "root$folder")"; write_plugin "$d"; mkdir -p "$(repo_of "$d")/$folder"
+    d="$(new_repo "root$folder")"; write_plugin "$d"; mkdir -p "$(repo_of "$d")/$folder"; : > "$(repo_of "$d")/$folder/a.md"
     expect_fail "$folder/ at the repository root" "$d" "OUTSIDE plugins/ $folder/"
 done
+
+d="$(new_repo leftcache)"; write_plugin "$d"; r="$(repo_of "$d")"; mkdir -p "$r/shared/scripts/__pycache__"; : > "$r/shared/scripts/__pycache__/a.pyc"
+expect_pass "a root folder left with compiled Python only" "$d"
 
 d="$(new_repo second)"; write_plugin "$d"; r="$(repo_of "$d")"; mkdir -p "$r/plugins/other/.claude-plugin"
 cp "$d/.claude-plugin/plugin.json" "$r/plugins/other/.claude-plugin/plugin.json"

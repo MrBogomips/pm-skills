@@ -79,8 +79,9 @@ find_plugin() {
     for m in "$ROOT"/.claude-plugin/marketplace.json "$ROOT"/*/.claude-plugin/marketplace.json "$ROOT"/plugins/*/.claude-plugin/marketplace.json; do
         if [[ -f "$m" ]]; then error "STRAY ${m#"$ROOT"/}: the marketplace lives in its own repository"; fi
     done
+    # A clone that pulls the move may keep folders with nothing but the compiled Python that git ignores.
     for d in skills agents hooks shared; do
-        if [[ -d "$ROOT/$d" ]]; then error "OUTSIDE plugins/ $d/: the plugin does not ship it, move it to plugins/<name>/$d/"; fi
+        if [[ -d "$ROOT/$d" && -n "$(find "$ROOT/$d" -name __pycache__ -prune -o -type f ! -name .DS_Store -print)" ]]; then error "OUTSIDE plugins/ $d/: the plugin does not ship it, move it to plugins/<name>/$d/"; fi
     done
     for d in "$ROOT"/plugins/*/; do
         [[ -d "$d" ]] || continue

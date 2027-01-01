@@ -31,8 +31,8 @@ warns when it is not; set it before every pull request.
 ## Layout
 
 The plugin lives in `plugins/pm-skills/`, because an install copies the plugin's whole folder and no file can be left
-out. Only what users receive goes there; `tests/validate.sh` refuses anything else in it, and a plugin or a `skills/`,
-`agents/`, `hooks/` or `shared/` folder outside it. The documents of this repository write the paths of the plugin's files
+out. Only what users receive goes there; `tests/validate.sh` refuses any other entry at its
+top level, and a plugin or a `skills/`, `agents/`, `hooks/` or `shared/` folder at the root. The documents of this repository write the paths of the plugin's files
 from that folder: `shared/handoff.md` is `plugins/pm-skills/shared/handoff.md`.
 
 ```
